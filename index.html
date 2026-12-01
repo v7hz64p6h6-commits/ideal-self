@@ -96,4 +96,84 @@ function addTitle(){let n=$("#titleName").value.trim();if(!n)return alert("称�
 function equipTitle(n){S.equippedTitle=decodeURIComponent(n);save()}
 render();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+function localDate(d=new Date()){
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,"0"),
+    String(d.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+function bulkImport(){
+  try{
+    const data=JSON.parse(
+      document.getElementById("bulkData").value
+    );
+    if(!Array.isArray(data)||!data.length)
+      throw new Error("クエストがありません");
+
+    const list=data.map(q=>{
+      const title=String(q.title||"").trim();
+      const xp=Number(q.xp);
+      const char=Number(q.char);
+      const skill=q.skill;
+      const date=q.date||localDate();
+
+      if(!title||
+        !Number.isSafeInteger(xp)||xp<1||
+        !Number.isInteger(char)||char<0||
+        char>=names.length||
+        !skills.includes(skill)||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date))
+        throw new Error("登録内容が不正です");
+
+      return {
+        title,xp,char,skill,date,
+        important:false,
+        consent:false,
+        done:false
+      };
+    });
+
+    let added=0;
+    for(const q of list){
+      const exists=S.quests.some(x=>
+        x.title===q.title&&
+        x.date===q.date&&
+        x.char===q.char
+      );
+      if(!exists){
+        S.quests.push(q);
+        added++;
+      }
+    }
+    save();
+    alert(added+"件のクエストを登録しました");
+  }catch(e){
+    alert("登録できません："+e.message);
+  }
+}
+
+const originalRender=render;
+render=function(){
+  originalRender();
+  if(window.currentTab==="QUESTS"){
+    const panel=document.createElement("div");
+    panel.className="card";
+    panel.innerHTML=`
+      <h3>BULK QUEST IMPORT</h3>
+      <div class="notice">
+        ChatGPTから受け取ったクエストデータを
+        貼り付けてください。
+      </div>
+      <textarea id="bulkData"
+        placeholder="JSONデータを貼り付け"
+        style="min-height:140px"></textarea>
+      <button class="btn" onclick="bulkImport()">
+        クエストを一括登録
+      </button>`;
+    document.getElementById("app").prepend(panel);
+  }
+};
+render();
 </script></body></html>
