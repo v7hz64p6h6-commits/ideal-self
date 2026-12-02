@@ -176,4 +176,130 @@ render=function(){
   }
 };
 render();
+const levelRanks=[
+[1,"NOVICE","◇"],
+[10,"APPRENTICE","⬡"],
+[20,"WARRIOR","⚔"],
+[30,"ELITE","✦"],
+[40,"EXPERT","◆"],
+[50,"MASTER","♜"],
+[60,"GRAND MASTER","♛"],
+[70,"ASCENDANT","⚡"],
+[80,"MYTHIC","★"],
+[90,"IMMORTAL","☀"],
+[100,"LEGEND","♚"]
+];
+
+function getLevelRank(level){
+  return levelRanks.filter(
+    r=>level>=r[0]
+  ).slice(-1)[0]||levelRanks[0];
+}
+
+let previousLevels=S.characters.map(
+  c=>c.level||1
+);
+
+function showLevelUp(name,level){
+  const rank=getLevelRank(level);
+  const overlay=document.createElement("div");
+  overlay.style.cssText=`
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:rgba(0,0,0,.92);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#d8b765;
+  `;
+  overlay.innerHTML=`
+    <div style="padding:30px">
+      <div style="letter-spacing:5px">
+        LEVEL UP
+      </div>
+      <div style="font-size:80px">
+        ${rank[2]}
+      </div>
+      <h2>${esc(name)}</h2>
+      <div style="font-size:48px">
+        LEVEL ${level}
+      </div>
+      <h3>${rank[1]}</h3>
+      <button class="btn">CONTINUE</button>
+    </div>
+  `;
+  overlay.onclick=()=>overlay.remove();
+  document.body.appendChild(overlay);
+  if(overlay.animate){
+    overlay.animate(
+      [{opacity:0},{opacity:1}],
+      {duration:600}
+    );
+  }
+}
+
+const badgeRender=render;
+
+render=function(){
+  badgeRender();
+
+  const levels=S.characters.map(
+    c=>c.level||1
+  );
+
+  S.characters.forEach((c,i)=>{
+    if(levels[i]>previousLevels[i]){
+      showLevelUp(c.name,levels[i]);
+    }
+  });
+
+  previousLevels=levels;
+
+  if(!["STATUS","CHARACTERS"].includes(
+    window.currentTab
+  ))return;
+
+  const panel=document.createElement("div");
+  panel.className="card";
+  panel.innerHTML=`
+    <h3>LEVEL BADGES</h3>
+    ${S.characters.map(c=>{
+      const level=c.level||1;
+      const rank=getLevelRank(level);
+      const unlocked=levelRanks.filter(
+        r=>level>=r[0]
+      );
+      return `
+        <div style="
+          padding:16px 0;
+          border-bottom:1px solid #514329;
+        ">
+          <div style="
+            color:#d8b765;
+            font-size:32px;
+          ">${rank[2]}</div>
+          <strong>${esc(c.name)}</strong>
+          <div style="color:#d8b765">
+            LEVEL ${level} · ${rank[1]}
+          </div>
+          <div style="font-size:12px;
+            margin-top:8px">
+            獲得バッジ
+            ${unlocked.length}/11
+          </div>
+          <div style="color:#d8b765;
+            font-size:24px">
+            ${unlocked.map(r=>r[2]).join(" ")}
+          </div>
+        </div>
+      `;
+    }).join("")}
+  `;
+  document.getElementById("app")
+    .appendChild(panel);
+};
+
+render();
 </script></body></html>
