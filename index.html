@@ -18,7 +18,7 @@ main{padding:12px;max-width:760px;margin:auto}.section{display:none}.section.act
 <nav id="nav"></nav><main id="app"></main>
 <div class="bottom"><span><b id="bottomLevel">LV —</b>PLAYER</span><span><b id="bottomXP">— XP</b>TOTAL EXPERIENCE</span><span><b id="bottomDate">—</b>LOCAL RECORD</span></div>
 <script>
-const $=s=>document.querySelector(s), today=()=>new Date().toISOString().slice(0,10);
+const $=s=>document.querySelector(s), today=()=>new Date(Date.now()+9*60*60*1000).toISOString().slice(0,10);
 const names=[["PLAYER","Your own journey"],["GACKT","Discipline / Aesthetic"],["氷室京介","Dignity / Conviction"],["JOHN WICK","Action / Endurance"],["L","Intelligence / Analysis"],["五条悟","Confidence / Growth"]];
 const skills=["DISCIPLINE","INTELLIGENCE","PHYSICAL","CHARISMA","AESTHETIC","MENTAL"];
 const navs=["STATUS","CHARACTERS","QUESTS","SKILLS","SPECIAL","FINANCE","HISTORY"];
