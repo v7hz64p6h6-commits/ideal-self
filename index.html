@@ -258,7 +258,7 @@ render=function(){
   previousLevels=levels;
 
   if(!["STATUS","CHARACTERS"].includes(
-    window.currentTab
+window.currentTab || "STATUS"
   ))return;
 
   const panel=document.createElement("div");
