@@ -446,7 +446,37 @@ dialog::backdrop{background:#08090bd4}
  #mentorTrial[open] .mentor-actor__figure{animation:none!important;transform:none}
 }
 
-</style></head><body><div id="idealStartup" class="ideal-startup" hidden aria-label="起動画面"><div class="ideal-startup__center"><div class="ideal-startup__crest"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+
+.home-mentor{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:9px;padding:7px 8px 7px 6px;margin:4px 0 11px;border:1px solid #474039;border-radius:9px;background:#181819}
+#homeMentor .mentor-actor{width:64px;height:57px;margin:0;border:0;border-radius:6px;perspective:340px;background:radial-gradient(ellipse,#312721,#151516 72%)}
+#homeMentor .mentor-actor::before{display:none}
+#homeMentor .mentor-actor__halo{width:35px}
+#homeMentor .mentor-actor__figure{width:66px;filter:drop-shadow(-1px 3px 3px #0008);animation:mentor-trial-actor-arrive .65s cubic-bezier(.18,.73,.23,1) both}
+.home-mentor-copy{min-width:0}
+.home-mentor-copy small{display:block;color:#d4b68b;font-size:10px;letter-spacing:.025em}
+.home-mentor-copy small span{color:#a69e8d}
+.mission-console .home-mentor-copy p{color:#e3d9c7;font-size:12px;font-weight:550;line-height:1.35;margin:3px 0 1px}
+.home-mentor-copy strong{display:block;color:#bdb3a1;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.home-streak{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #37363a;padding-top:9px;margin-top:11px;color:#d8c7ac;font-size:12px}
+.home-streak strong{color:#f0d5a8;font-size:17px;font-variant-numeric:tabular-nums}
+.home-streak small{color:#cab99d;font-size:11px}
+.streak-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.streak-metrics div{background:#16171b;border:1px solid #3d3b3e;border-radius:8px;padding:8px 10px}
+.streak-metrics small,.streak-metrics strong{display:block}.streak-metrics strong{color:#ecd1a5;font-size:18px;margin-top:3px}
+.streak-note{font-size:12px;line-height:1.6;color:#b7b0a4;margin-bottom:0}
+.home-video{box-sizing:border-box;display:grid;grid-template-columns:23px minmax(0,1fr) 16px;align-items:center;gap:8px;text-align:left;width:100%;min-height:53px;margin:0 0 8px;padding:8px 11px;background:#18191c;border:1px solid #3d3b39;border-radius:10px;text-decoration:none;color:#e3dacb}
+.home-video small{display:block;font-size:10px;color:#c5aa7d}
+.home-video b{display:block;font-size:12px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.home-video-icon,.home-video-arrow{color:#c9ad80;text-align:center;font-size:14px}
+.home-video:focus-visible{outline:2px solid #e6c978;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#homeMentor .mentor-actor__figure{animation:none!important;transform:none}}
+
+.home-utilities{border-top:1px solid #2f3034;padding-top:10px;margin-top:2px}
+.home-utilities .home-video{margin-bottom:2px}
+.home-utilities .home-help{margin:0;padding:0 3px}
+.home-utilities .home-help>summary{min-height:36px;font-size:11px}
+.home-utilities .home-help .guideSteps{margin-top:2px}
+.home-video-icon::before{content:"";display:inline-block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #c9ad80;vertical-align:middle}</style></head><body><div id="idealStartup" class="ideal-startup" hidden aria-label="起動画面"><div class="ideal-startup__center"><div class="ideal-startup__crest"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
   <path class="ideal-brand-field" d="M40 3 69 20v40L40 77 11 60V20Z" fill="#121110" stroke="#e8c477" stroke-width="1.6"/>
   <path d="M40 8 64 22v36L40 72 16 58V22Z" fill="none" stroke="#a68243" stroke-width=".85"/>
   <path d="M12 33V21L40 4l27 16M12 55v5l28 16 28-16v-5" fill="none" stroke="#fff0ba" stroke-width="1.4"/>
@@ -460,43 +490,8 @@ dialog::backdrop{background:#08090bd4}
   <path d="M24 24h12v3h-3v26h3v3H24v-3h3V27h-3z" fill="#ffe6a4"/>
   <path d="M57 24 54 29H44v8h8l5 5v9l-5 5H39l3-5h9v-9h-8l-5-5v-8l5-5z" fill="#eac679"/>
   <path d="m40 12 2.5 3-2.5 3-2.5-3zm0 50 2.5 3-2.5 3-2.5-3z" fill="#fff0ba"/>
-</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.3.3</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
+</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.3.4</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
 <dialog id="questImport" class="work-dialog" aria-labelledby="questImportTitle"><h2 id="questImportTitle">一括登録の確認</h2><div id="questImportBody"></div><div class="work-actions"><button type="button" onclick="confirmBulk()">この内容で登録</button><button type="button" onclick="this.closest('dialog').close()">戻る</button></div></dialog>
-<dialog id="mentorTrial" class="work-dialog" aria-labelledby="mentorTrialTitle"><h2 id="mentorTrialTitle">今日の試練</h2><div class="mentor-actor" aria-hidden="true">
-  <div class="mentor-actor__halo"></div>
-  <div class="mentor-actor__floor"></div>
-  <div class="mentor-actor__figure">
-  <svg viewBox="0 0 224 172" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="mentorTrialActorCoat" x1="32" y1="105" x2="177" y2="173" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#292526"/><stop offset=".48" stop-color="#121216"/><stop offset="1" stop-color="#07070A"/>
-      </linearGradient>
-      <linearGradient id="mentorTrialActorMask" x1="88" y1="34" x2="137" y2="91" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#343032"/><stop offset=".43" stop-color="#17171C"/><stop offset="1" stop-color="#09090C"/>
-      </linearGradient>
-      <linearGradient id="mentorTrialActorMetal" x1="62" y1="47" x2="167" y2="111" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#9A794E"/><stop offset=".38" stop-color="#EED5A1"/><stop offset="1" stop-color="#51402F"/>
-      </linearGradient>
-    </defs>
-    <path d="M80 103 56 111Q39 116 29 133L12 172H212L197 136Q187 116 168 111L145 102Z" fill="url(#mentorTrialActorCoat)" stroke="#332C2B"/>
-    <path d="M55 112 31 136 17 171M167 112 192 137 207 171" stroke="#6E5341" stroke-opacity=".53"/>
-    <path d="M81 103 65 124 90 139 82 153 108 172H115L89 114Z" fill="#262225" stroke="#71593E" stroke-width=".7"/>
-    <path d="M144 103 160 124 134 139 142 153 116 172H108L135 114Z" fill="#151419" stroke="#574537" stroke-width=".7"/>
-    <path d="M94 79 92 105 111 118 133 105 131 79Z" fill="#1B181B" stroke="#594636"/>
-    <path d="M85 102 95 98 111 111 129 98 139 102 115 137H107Z" fill="#0B0B0F" stroke="#3C3332" stroke-width=".9"/>
-    <path d="M94 107 112 119 131 107M111 120V151" stroke="#554231" stroke-width=".75"/>
-    <path d="M83 51 79 43 88 27 103 18 121 16 139 24 147 38 142 58 134 66 89 60Z" fill="#101014" stroke="#584535" stroke-width=".8"/>
-    <path d="M85 46 96 33 120 28 137 35 142 52 139 72 132 86 118 101 107 102 93 90 85 75 82 57Z" fill="url(#mentorTrialActorMask)" stroke="url(#mentorTrialActorMetal)" stroke-width="1.12"/>
-    <path d="M88 49 99 40 119 36 134 42 135 55 129 74 119 92 108 95 97 85 91 72Z" fill="#131318" fill-opacity=".53"/>
-    <path d="M84 55 98 52 111 58 128 50 140 52M95 81 110 91 130 78" stroke="#C6A875" stroke-opacity=".27" stroke-width=".85"/>
-    <path d="M89 54 101 55M124 55 135 53" stroke="#CFB484" stroke-opacity=".62" stroke-width="1" stroke-linecap="round"/>
-    <path d="M112 60v14l-3 5h6" stroke="#A98B61" stroke-opacity=".32" stroke-width=".7" stroke-linejoin="round"/>
-    <path d="M79 109 68 124 91 137M145 108 157 124 134 137M64 117l-18 7" stroke="url(#mentorTrialActorMetal)" stroke-opacity=".65" stroke-width=".9"/>
-    <path d="M145 139h12l-3 11h-11z" fill="#0A0A0D" stroke="#69523B" stroke-width=".65"/>
-    <path d="m153 138 3 3-3 3-3-3z" fill="#D8B983" fill-opacity=".75"/>
-  </svg>
-  </div>
-</div><p id="mentorTrialSpeech" class="mentor-dialogue"></p><p id="mentorTrialTask" class="mentor-challenge"></p><small class="mentor-disclosure">アプリ独自の創作演出です</small><div class="work-actions"><button type="button" onclick="openMentorQuests()">クエストを開く</button><button type="button" onclick="this.closest('dialog').close()">閉じる</button></div></dialog>
 <dialog id="transactionEdit" class="work-dialog" aria-labelledby="transactionEditTitle"><h2 id="transactionEditTitle">取引を編集</h2><div id="transactionEditBody"></div><div class="work-actions"><button type="button" onclick="saveTransactionEdit()">変更を保存</button><button type="button" onclick="this.closest('dialog').close()">取り消し</button></div></dialog><dialog id="levelup" aria-labelledby="levelup-title"><h2 id="levelup-title">レベルアップ</h2><div class="levelup-medal"></div><div id="levelmsg"></div><button type="button" onclick="this.closest('dialog').close()">閉じる</button></dialog><dialog id="photoDialog"><h2>画像調整</h2><select id="photoMode" onchange="editMode=this.value;loadPhotoEditor()"><option value="main">大型画像</option><option value="icon">円形アイコン</option></select><div id="photoPreview"></div><label>横位置<input id="photox" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>縦位置<input id="photoy" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>拡大<input id="photoz" type="range" min="1" max="3" step=".05" oninput="previewPhoto()"></label><button onclick="savePhoto()">保存</button> <button onclick="this.closest('dialog').close()">取消</button></dialog><script>
 const $=s=>document.querySelector(s),today=()=>new Date(Date.now()+32400000).toISOString().slice(0,10),names=['PLAYER','GACKT','氷室京介','JOHN WICK','L','五条悟'],skills=['DISCIPLINE','INTELLIGENCE','PHYSICAL','CHARISMA','AESTHETIC','MENTAL'],ranks=['NOVICE','APPRENTICE','WARRIOR','ELITE','EXPERT','MASTER','GRAND MASTER','ASCENDANT','MYTHIC','IMMORTAL','LEGEND'],marks=['◇','⬡','⚔','✦','◆','♜','♛','⚡','★','☀','♚'],tabs=['STATUS','QUESTS','REVIEW','FINANCE'];const menuTabs=['CHARACTERS','SKILLS','SPECIAL','HISTORY','VIDEO'];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2),validDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&!isNaN(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x,positive=x=>Number.isSafeInteger(x)&&x>0;
@@ -590,18 +585,67 @@ function missionConsole(qs){
  const action=review?'goTodayReview()':"go('QUESTS')";
  const note=!qs.length?'朝のコードを貼って、今日の任務を登録。':done?confirmed+'件を確定しました。':(confirmed+pending)+' / '+qs.length+'件を報告済み'+(pending?'（確定待ち '+pending+'件）':'');
  const dateLabel=new Intl.DateTimeFormat('ja-JP',{month:'long',day:'numeric',weekday:'short',timeZone:'Asia/Tokyo'}).format(new Date());
- return `<section class="mission-console" aria-labelledby="mission-title"><div class="mission-eyebrow">${dateLabel}</div><h2 id="mission-title">今日のクエスト</h2><p>${note}</p><button type="button" class="mission-primary" onclick="${action}">${label}</button><button type="button" class="trial-link" onclick="openMentorTrial()">今日の試練を見る</button></section>`;
+ return `<section class="mission-console" aria-labelledby="mission-title"><div class="mission-eyebrow">${dateLabel}</div><h2 id="mission-title">今日のクエスト</h2><p>${note}</p>${inlineMentor()}<button type="button" class="mission-primary" onclick="${action}">${label}</button></section>`;
 }
 function featuredTrial(){return S.quests.find(q=>q.char===1&&q.date===today())}
-function openMentorTrial(){
+function inlineMentor(){
  const q=featuredTrial();
- const speech=!q?'今日の試練は、朝のクエストを登録すると届く。まずは準備を整えよう。':q.status==='confirmed'?'やり切ったことを、次の自分の基準にしよう。':q.status==='pending'?'報告は受け取った。夜に振り返り、最後までやり切ろう。':'気品は、誰も見ていないときの選択に表れる。今日はこの一つを、丁寧にやり切ろう。';
- $('#mentorTrialSpeech').textContent=speech;
- $('#mentorTrialTask').textContent=q?q.title:'';
- $('#mentorTrialTask').hidden=!q;
- $('#mentorTrial').showModal();
+ const speech=!q?'準備はいいか。朝のコードを入れよう。':q.status==='confirmed'?'やり切った。それを次の基準にしよう。':q.status==='pending'?'報告は受け取った。夜に振り返ろう。':'今日の一つを、丁寧にやり切ろう。';
+ return `<div id="homeMentor" class="home-mentor"><div class="mentor-actor" aria-hidden="true">
+  <div class="mentor-actor__halo"></div>
+  <div class="mentor-actor__floor"></div>
+  <div class="mentor-actor__figure">
+  <svg viewBox="40 9 144 144" fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mentorTrialActorCoat" x1="32" y1="105" x2="177" y2="173" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#292526"/><stop offset=".48" stop-color="#121216"/><stop offset="1" stop-color="#07070A"/>
+      </linearGradient>
+      <linearGradient id="mentorTrialActorMetal" x1="62" y1="47" x2="167" y2="111" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#9A794E"/><stop offset=".38" stop-color="#EED5A1"/><stop offset="1" stop-color="#51402F"/>
+      </linearGradient>
+    </defs>
+    <path d="M80 103 56 111Q39 116 29 133L12 172H212L197 136Q187 116 168 111L145 102Z" fill="url(#mentorTrialActorCoat)" stroke="#332C2B"/>
+    <path d="M55 112 31 136 17 171M167 112 192 137 207 171" stroke="#6E5341" stroke-opacity=".53"/>
+    <path d="M81 103 65 124 90 139 82 153 108 172H115L89 114Z" fill="#262225" stroke="#71593E" stroke-width=".7"/>
+    <path d="M144 103 160 124 134 139 142 153 116 172H108L135 114Z" fill="#151419" stroke="#574537" stroke-width=".7"/>
+    <path d="M94 79 92 105 111 118 133 105 131 79Z" fill="#1B181B" stroke="#594636"/>
+    <path d="M85 102 95 98 111 111 129 98 139 102 115 137H107Z" fill="#0B0B0F" stroke="#3C3332" stroke-width=".9"/>
+    <path d="M94 107 112 119 131 107M111 120V151" stroke="#554231" stroke-width=".75"/>
+    <path d="M83 51 79 43 88 27 103 18 121 16 139 24 147 38 142 58 134 66 89 60Z" fill="#000"/>
+    <path d="M85 46 96 33 120 28 137 35 142 52 139 72 132 86 118 101 107 102 93 90 85 75 82 57Z" fill="#000"/>
+    <path d="M79 109 68 124 91 137M145 108 157 124 134 137M64 117l-18 7" stroke="url(#mentorTrialActorMetal)" stroke-opacity=".65" stroke-width=".9"/>
+    <path d="M145 139h12l-3 11h-11z" fill="#0A0A0D" stroke="#69523B" stroke-width=".65"/>
+    <path d="m153 138 3 3-3 3-3-3z" fill="#D8B983" fill-opacity=".75"/>
+  </svg>
+  </div>
+</div><div class="home-mentor-copy"><small>今日の試練 <span>・創作メンター</span></small><p>${speech}</p>${q?`<strong>${esc(q.title)}</strong>`:''}</div></div>`;
 }
-function openMentorQuests(){$('#mentorTrial').close();go('QUESTS')}
+function questStreak(){
+ const now=today(),data=new Set();
+ for(const q of [...S.quests,...S.special]){
+  const d=q.kind?(q.reportDate||q.date):q.date;
+  if(q.status==='confirmed'&&validDate(d)&&d<=now)data.add(d);
+ }
+ const sorted=[...data].sort();let max=0,run=0,prev='';
+ for(const d of sorted){run=prev&&dayShift(prev,1)===d?run+1:1;max=Math.max(max,run);prev=d}
+ const starts=data.has(now)?now:dayShift(now,-1);let current=0,d=starts;
+ while(data.has(d)){current++;d=dayShift(d,-1)}
+ return {current,max,doneToday:data.has(now)};
+}
+function homeStreak(){
+ const t=questStreak();
+ return `<div class="home-streak" aria-label="クエストの連続達成 ${t.current}日"><span>連続達成</span><strong>${t.current}<small> 日</small></strong></div>`;
+}
+function streakDetails(){
+ const t=questStreak();
+ return `<div class="streak-metrics"><div><small>現在</small><strong>${t.current} 日</strong></div><div><small>最長</small><strong>${t.max} 日</strong></div></div><p class="streak-note">1日1件以上、クエストを正式確定した日を数えます。${t.doneToday?'今日は達成済みです。':'今日の記録は日付が変わるまで確定できます。'}</p>`;
+}
+function videoForToday(){return getDailyVideo(today())??(today()===launchDayVideo.date?launchDayVideo:null)}
+function homeVideo(){
+ const v=videoForToday(),detail=v?esc(v.title):'朝のコードで動画を追加できます';
+ const inner=`<span class="home-video-icon" aria-hidden="true"></span><span class="home-video-copy"><small>今日の動画</small><b>${detail}</b></span><span class="home-video-arrow" aria-hidden="true">›</span>`;
+ return v?`<a class="home-video" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`:`<button type="button" class="home-video" onclick="go('VIDEO')">${inner}</button>`;
+}
 function growthCompact(c){
  const p=progress(c),r=rank(p.l);
  return `<div class="home-progress"><div class="rank-hero"><button type="button" class="rank-turn" onclick="replayMedal(this)" aria-label="勲章を3Dで見る">${rankEmblem(r,true)}</button></div><div><span class="rank-name">${rankLabels[r]}</span><h2>レベル ${p.l}</h2><div class="bar"><b style="width:${p.l===100?100:100*p.x/p.n}%"></b></div><small>${p.l===100?'最高レベル':p.x+' / '+p.n+' 経験値'}</small></div></div>`;
@@ -610,7 +654,7 @@ function menuView(){
  const lines=[['CHARACTERS','理想像と自分の勲章'],['SKILLS','能力・習慣・実績'],['SPECIAL','節目に挑むときだけ'],['VIDEO','おすすめを1日1本'],['HISTORY','月の記録とバックアップ']];
  return `<section class="menu-page" aria-labelledby="app-menu-title"><h2 id="app-menu-title">メニュー</h2><div class="menu-list">${lines.map(([k,sub])=>`<button type="button" onclick="go('${k}')"><span>${tabLabels[k]}<small>${sub}</small></span></button>`).join('')}</div></section>`;
 }
-function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'||menuTabs.includes(tab)?'page':'false');$('#nav').innerHTML=tabs.map(t=>`<button type="button" class="${t===tab?'active':''}" aria-current="${t===tab?'page':'false'}" onclick="go('${t}')">${tabLabels[t]}</button>`).join('');$('#foot').innerHTML=`<div class="row gold"><b>レベル ${S.characters[0].level}</b><b>${S.characters[0].xp} 経験値</b></div>`;let o='',qs=S.quests.filter(q=>q.date===today());if(tab==='STATUS'){o=missionConsole(qs)+card('自分の成長',growthCompact(S.characters[0]))+'<details class="dashboard-extra"><summary>使い方</summary>'+quickGuide()+'</details>'}if(tab==='MENU'){o=menuView()}if(tab==='VIDEO'){o=dailyVideoView()}if(tab==='CHARACTERS'){const me=S.characters[0];o=card('あなたの成長',player(me)+rankCollection(me))+card('理想像について','<p>5人は最高レベルの理想像です。どの人物を手本にした任務でも、経験値が入るのはプレイヤーだけです。</p>')+S.characters.slice(1).map((_c,i)=>card(nameLabels[i+1],roleModelMarker()+characterIntro(i+1))).join('')+card('あなたの経験値を手動で加算',field('追加する経験値','mx','number')+select('ms',skillLabels)+btn('手動加算','manual()'))}if(tab==='QUESTS'){
+function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'||menuTabs.includes(tab)?'page':'false');$('#nav').innerHTML=tabs.map(t=>`<button type="button" class="${t===tab?'active':''}" aria-current="${t===tab?'page':'false'}" onclick="go('${t}')">${tabLabels[t]}</button>`).join('');$('#foot').innerHTML=`<div class="row gold"><b>レベル ${S.characters[0].level}</b><b>${S.characters[0].xp} 経験値</b></div>`;let o='',qs=S.quests.filter(q=>q.date===today());if(tab==='STATUS'){o=missionConsole(qs)+card('自分の成長',growthCompact(S.characters[0])+homeStreak())+'<div class="home-utilities">'+homeVideo()+'<details class="dashboard-extra home-help"><summary>使い方</summary>'+quickGuide()+'</details></div>'}if(tab==='MENU'){o=menuView()}if(tab==='VIDEO'){o=dailyVideoView()}if(tab==='CHARACTERS'){const me=S.characters[0];o=card('あなたの成長',player(me)+rankCollection(me))+card('理想像について','<p>5人は最高レベルの理想像です。どの人物を手本にした任務でも、経験値が入るのはプレイヤーだけです。</p>')+S.characters.slice(1).map((_c,i)=>card(nameLabels[i+1],roleModelMarker()+characterIntro(i+1))).join('')+card('あなたの経験値を手動で加算',field('追加する経験値','mx','number')+select('ms',skillLabels)+btn('手動加算','manual()'))}if(tab==='QUESTS'){
  const paste=card('朝のコードを一括登録','<label>届いたコードをここに貼り付け<textarea id="bulk" placeholder="一括登録用テキスト" spellcheck="false"></textarea></label><p><small>登録前に内容を確認できます。すでにある任務は追加しません。</small></p>'+btn('一括登録','bulk()'));
  const log=card('クエスト一覧',questGroups());
  const custom='<details class="custom-quest"><summary>自分のクエストを追加（任意）</summary>'+card('自分で作りたいときだけ','<p>朝のコードだけで進めるなら、この欄は使わなくて大丈夫です。</p>'+field('任務名','qt')+field('経験値','qx','number')+field('日付','qd','date',today())+select('qc',nameLabels)+select('qsk',skillLabels)+'<label><input id="qi" type="checkbox">重要任務</label><label><input id="qa" type="checkbox">条件付きペナルティに同意</label>'+btn('登録','addQuest()'))+'</details>';
@@ -625,7 +669,7 @@ function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'|
  field('自己評価（0〜100、任意）','score','number',drafts[reviewDate]?.score??S.reviews[reviewDate]?.score??'')+
  `<label>振り返り<textarea id="note">${esc(drafts[reviewDate]?.note??S.reviews[reviewDate]?.note??'')}</textarea></label>`+reviewExtras()+
  btn('振り返りを保存','saveReviewNote()')+'</details>');
-}if(tab==='SKILLS'){o=card('能力バランス',radar())+card('スキルツリー',tree())+skills.map(s=>card(displaySkill(s),`${S.skills[s]||0} 経験値<div class="bar"><b style="width:${Math.min(100,(S.skills[s]||0)/10)}%"></b></div>`)).join('')+card('クエストの連続達成',autoStreakView())+card('習慣の連続記録',field('習慣名','habit')+btn('今日の達成','habit()')+Object.entries(S.streaks).map(([n,h])=>`<p>${esc(n)} · ${activeStreak(h)}日</p>`).join(''))+card('実績',S.achievements.map(a=>`<p>${esc(displayLabel(awardLabels,a.name))} · ${esc(a.date)}</p>`).join('')+field('実績名','ach')+btn('実績登録','achievement()'))+card('称号',S.titles.map((t,i)=>`<p>${esc(displayLabel(awardLabels,t))} ${S.equippedTitle===t?'装備中':btn('装備',`equip(${i})`)}</p>`).join('')+field('称号','title')+btn('称号登録','titleAdd()'))}if(tab==='SPECIAL'){o=card('ボス戦・実生活の任務',select('kind',[kindLabels.BOSS,kindLabels['REAL LIFE']])+field('任務名','st')+field('期限','sd','date',today())+field('経験値','sx','number')+btn('登録','specialAdd()'))+card('特別任務一覧',S.special.map(q=>bossView(q)+questRow(q,true)).join('')||empty)+card('重要任務のペナルティ','<p>期限経過・事前同意・意図的放棄のみ。初回警告。同一任務の再発は別の実施日で確認。レベルを下げる減点は適用しません。</p>'+S.quests.map((q,i)=>q.important&&q.consent&&q.status==='open'&&q.date<today()&&!S.penalties.some(p=>p.questId===q.id)?`<p>${esc(q.title)} ${btn('判定',`penalty(${i})`)}</p>`:'').join(''))}if(tab==='FINANCE'){let food=S.transactions.filter(x=>x.date===today()&&x.type==='expense'&&(x.category==='食費'||(!x.category&&x.memo==='食費'))).reduce((a,x)=>a+Number(x.amount),0);o=card('今月の家計',finance())+card('今日の食費',`<h2 class="${food>S.settings.dailyBudget?'bad':'gold'}">${food} / ${S.settings.dailyBudget} 円</h2><p>${food>S.settings.dailyBudget?'超過 '+(food-S.settings.dailyBudget):'残り '+(S.settings.dailyBudget-food)} 円</p>`+field('食費上限','budget','number',S.settings.dailyBudget)+btn('保存','budgetSave()'))+card('借入残高',`<h2>${S.debts.every(d=>d.balance!==null)?S.debts.reduce((a,d)=>a+Number(d.balance),0).toLocaleString()+' 円':'未設定（確認済み小計 '+S.debts.reduce((a,d)=>a+(Number(d.balance)||0),0).toLocaleString()+' 円）'}</h2><p>確認済み ${S.debts.filter(d=>d.balance!==null).length}/${S.debts.length}</p>`+S.debts.map((d,i)=>field(esc(d.name),'debt'+i,'number',d.balance??'')).join('')+btn('残高保存','debtsSave()')+btn('返済基準を設定','baseline()'))+card('収入・支出を記録',select('tt',['支出','収入'])+field('金額','ta','number')+select('tc',['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'])+field('内容','tm')+select('tp',['現金','メルカード','PayPayカード','三井住友カード','その他'])+field('日付','td','date',today())+btn('記録','transaction()')+'<p>借入残高は明細を確認して手動更新してください。</p>')+card('取引の一括登録','<textarea id="txbulk" placeholder="取引の一括登録用テキストを貼り付け"></textarea>'+btn('一括登録','bulkTx()')+'<details><summary>入力形式を確認する</summary><p>日付・金額・収支の種類・分類・支払方法・メモを含む形式です。項目名は <code>date, amount, type, category, method, memo</code> のまま使ってください。</p></details>')+card('取引履歴',S.transactions.map((x,i)=>transactionRow(x,i)).reverse().join('')||empty)}if(tab==='HISTORY'){o=card('今週の成長',weeklyProgress())+card('月間レポート',field('対象月','month','month',today().slice(0,7))+btn('集計','report()')+'<div id="result"></div>')+card('設定',btn(S.settings.sound?'効果音を切る':'効果音を入れる','toggleSound()')+btn('効果音を試聴','testSound()'))+card('バックアップ','<p>記録をファイルに書き出して、この端末の外にも控えを残せます。ファイルには入力した記録が含まれます。復元すると今の記録は置き換わるので、先に書き出しておくと安心です。</p>'+btn('書き出す','backup()')+'<label>バックアップ復元<input type="file" accept="application/json" onchange="restore(event)"></label>')+card('最近の記録',S.events.slice(0,100).map(e=>`<div class="item">${esc(e.date)} · ${esc(displayLabel(eventLabels,e.type))} · ${esc(displayName(e.who))}<p>${esc(displayDetail(e))}</p></div>`).join('')||empty)}$('#app').innerHTML=(menuTabs.includes(tab)?'<button type="button" class="menu-return" onclick="go(\'MENU\')">‹ メニューに戻る</button>':'')+o;restoreFormDrafts()}
+}if(tab==='SKILLS'){o=card('能力バランス',radar())+card('スキルツリー',tree())+skills.map(s=>card(displaySkill(s),`${S.skills[s]||0} 経験値<div class="bar"><b style="width:${Math.min(100,(S.skills[s]||0)/10)}%"></b></div>`)).join('')+card('クエストの連続達成',autoStreakView())+card('習慣の連続記録',field('習慣名','habit')+btn('今日の達成','habit()')+Object.entries(S.streaks).map(([n,h])=>`<p>${esc(n)} · ${activeStreak(h)}日</p>`).join(''))+card('実績',S.achievements.map(a=>`<p>${esc(displayLabel(awardLabels,a.name))} · ${esc(a.date)}</p>`).join('')+field('実績名','ach')+btn('実績登録','achievement()'))+card('称号',S.titles.map((t,i)=>`<p>${esc(displayLabel(awardLabels,t))} ${S.equippedTitle===t?'装備中':btn('装備',`equip(${i})`)}</p>`).join('')+field('称号','title')+btn('称号登録','titleAdd()'))}if(tab==='SPECIAL'){o=card('ボス戦・実生活の任務',select('kind',[kindLabels.BOSS,kindLabels['REAL LIFE']])+field('任務名','st')+field('期限','sd','date',today())+field('経験値','sx','number')+btn('登録','specialAdd()'))+card('特別任務一覧',S.special.map(q=>bossView(q)+questRow(q,true)).join('')||empty)+card('重要任務のペナルティ','<p>期限経過・事前同意・意図的放棄のみ。初回警告。同一任務の再発は別の実施日で確認。レベルを下げる減点は適用しません。</p>'+S.quests.map((q,i)=>q.important&&q.consent&&q.status==='open'&&q.date<today()&&!S.penalties.some(p=>p.questId===q.id)?`<p>${esc(q.title)} ${btn('判定',`penalty(${i})`)}</p>`:'').join(''))}if(tab==='FINANCE'){let food=S.transactions.filter(x=>x.date===today()&&x.type==='expense'&&(x.category==='食費'||(!x.category&&x.memo==='食費'))).reduce((a,x)=>a+Number(x.amount),0);o=card('今月の家計',finance())+card('今日の食費',`<h2 class="${food>S.settings.dailyBudget?'bad':'gold'}">${food} / ${S.settings.dailyBudget} 円</h2><p>${food>S.settings.dailyBudget?'超過 '+(food-S.settings.dailyBudget):'残り '+(S.settings.dailyBudget-food)} 円</p>`+field('食費上限','budget','number',S.settings.dailyBudget)+btn('保存','budgetSave()'))+card('借入残高',`<h2>${S.debts.every(d=>d.balance!==null)?S.debts.reduce((a,d)=>a+Number(d.balance),0).toLocaleString()+' 円':'未設定（確認済み小計 '+S.debts.reduce((a,d)=>a+(Number(d.balance)||0),0).toLocaleString()+' 円）'}</h2><p>確認済み ${S.debts.filter(d=>d.balance!==null).length}/${S.debts.length}</p>`+S.debts.map((d,i)=>field(esc(d.name),'debt'+i,'number',d.balance??'')).join('')+btn('残高保存','debtsSave()')+btn('返済基準を設定','baseline()'))+card('収入・支出を記録',select('tt',['支出','収入'])+field('金額','ta','number')+select('tc',['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'])+field('内容','tm')+select('tp',['現金','メルカード','PayPayカード','三井住友カード','その他'])+field('日付','td','date',today())+btn('記録','transaction()')+'<p>借入残高は明細を確認して手動更新してください。</p>')+card('取引の一括登録','<textarea id="txbulk" placeholder="取引の一括登録用テキストを貼り付け"></textarea>'+btn('一括登録','bulkTx()')+'<details><summary>入力形式を確認する</summary><p>日付・金額・収支の種類・分類・支払方法・メモを含む形式です。項目名は <code>date, amount, type, category, method, memo</code> のまま使ってください。</p></details>')+card('取引履歴',S.transactions.map((x,i)=>transactionRow(x,i)).reverse().join('')||empty)}if(tab==='HISTORY'){o=card('今週の成長',weeklyProgress())+card('連続記録',streakDetails())+card('月間レポート',field('対象月','month','month',today().slice(0,7))+btn('集計','report()')+'<div id="result"></div>')+card('設定',btn(S.settings.sound?'効果音を切る':'効果音を入れる','toggleSound()')+btn('効果音を試聴','testSound()'))+card('バックアップ','<p>記録をファイルに書き出して、この端末の外にも控えを残せます。ファイルには入力した記録が含まれます。復元すると今の記録は置き換わるので、先に書き出しておくと安心です。</p>'+btn('書き出す','backup()')+'<label>バックアップ復元<input type="file" accept="application/json" onchange="restore(event)"></label>')+card('最近の記録',S.events.slice(0,100).map(e=>`<div class="item">${esc(e.date)} · ${esc(displayLabel(eventLabels,e.type))} · ${esc(displayName(e.who))}<p>${esc(displayDetail(e))}</p></div>`).join('')||empty)}$('#app').innerHTML=(menuTabs.includes(tab)?'<button type="button" class="menu-return" onclick="go(\'MENU\')">‹ メニューに戻る</button>':'')+o;restoreFormDrafts()}
 function make(q){let x={id:uid(),title:String(q.title||'').trim(),xp:Number(q.xp),char:Number(q.char),skill:q.skill,date:q.date||today(),important:!!q.important,consent:!!q.consent,done:false,status:'open'};if(!x.title||!positive(x.xp)||!Number.isInteger(x.char)||!names[x.char]||!skills.includes(x.skill)||!validDate(x.date)||x.important&&!x.consent)throw Error('入力内容を確認してください');return x}function addQuest(){try{S.quests.push(make({title:val('qt'),xp:val('qx'),char:val('qc'),skill:skills[val('qsk')],date:val('qd'),important:$('#qi').checked,consent:$('#qa').checked}));saveWithDraft('quest')}catch(e){alert(e.message)}}function dailyProgress(qs){
  const pending=qs.filter(q=>q.status==='pending'),done=qs.filter(q=>q.status==='confirmed'),open=qs.length-pending.length-done.length;
  return '<div class="daily-counts"><span><b>'+open+'</b>これから</span><span><b>'+pending.length+'</b>報告済み</span><span><b>'+done.length+'</b>確定済み</span></div><p><small>'+(pending.length?'夜に確定できる経験値：'+pending.reduce((sum,q)=>sum+q.xp,0):qs.length?'チェックした任務は、夜の振り返りで確定できます。':'まだ今日の任務はありません。届いたコードは下から登録できます。')+'</small></p>';
@@ -659,7 +703,7 @@ function stageDailyVideo(day,video){
 }
 const launchDayVideo={date:'2026-12-04',title:'メンタリストDaiGo：先延ばしを圧倒的になくす口癖TOP5',url:'https://www.youtube.com/watch?v=ttv0f_OWCzQ'};
 function dailyVideoView(){
- const saved=getDailyVideo(today());const v=saved??(today()===launchDayVideo.date?launchDayVideo:null);
+ const saved=getDailyVideo(today());const v=videoForToday();
  return card('今日の動画',v?'<div class="daily-video-item"><p class="daily-video-title">'+esc(v.title)+'</p><a class="daily-video-link" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">YouTubeで見る</a></div>':'<p>今日の動画はまだありません。</p>')+
   '<details class="dashboard-extra"><summary>自分で動画を登録</summary>'+card('動画を登録する','<p>クエストと一緒に届いたデータを一括登録するか、ここに動画のリンクを貼り付けてください。</p>'+
    '<label>動画タイトル（任意）<input id="dayVideoTitle" type="text" maxlength="140" value="'+esc(v?.title??'')+'"></label>'+
