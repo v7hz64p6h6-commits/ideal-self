@@ -186,33 +186,225 @@ header.brand-masthead{padding:calc(11px + env(safe-area-inset-top)) 13px 11px}
 .review-info{margin-bottom:11px;color:#d8c6a1;font-size:13px}
 .review-save{margin-bottom:8px}
 #foot{font-size:13px}
-.daily-video-title{color:#f6e8cc;font-size:17px;font-weight:650;line-height:1.5;margin:9px 0 15px;overflow-wrap:anywhere}.daily-video-link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:#e5bb72;color:#241707;border-radius:9px;padding:5px 14px;font-weight:700;text-decoration:none}.daily-video-link:focus-visible{outline:2px solid #ffe2a3;outline-offset:3px}</style></head><body><div id="idealStartup" class="ideal-startup" hidden aria-label="起動画面"><div class="ideal-startup__center"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+.daily-video-title{color:#f6e8cc;font-size:17px;font-weight:650;line-height:1.5;margin:9px 0 15px;overflow-wrap:anywhere}.daily-video-link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:#e5bb72;color:#241707;border-radius:9px;padding:5px 14px;font-weight:700;text-decoration:none}.daily-video-link:focus-visible{outline:2px solid #ffe2a3;outline-offset:3px}
+/* Champagne against graphite; a single page rhythm across narrow screens. */
+:root{--edge:clamp(14px,4.35vw,27px);--surface:#17181b;--gold-quiet:#d5bc8e;--ink-high:#f1eee6;--ink-low:#b7b4ad;--matte-line:#333439;color-scheme:dark}
+body{background:#101114;background:radial-gradient(ellipse at 52% 0,#1c1d21 0,#121316 43%,#101114 88%);color:var(--ink-high)}
+header.brand-masthead{background:#111215;border-color:#2c2d31;padding:calc(13px + env(safe-area-inset-top)) var(--edge) 12px}
+.brand-lockup{gap:10px;max-width:704px}
+.brand-lockup .ideal-brand-mark{width:43px;height:43px;filter:none}
+.brand-lockup h1{color:#e4c99a;font-size:clamp(19px,5.3vw,34px);letter-spacing:.05em}
+.brand-lockup small{color:#a9a6a0}
+.app-menu{border-color:#3e3f44;background:#1a1b1e;color:#dfd9ce;border-radius:8px}
+.app-menu[aria-current=page]{border-color:#8a765a;background:#211e1a;color:#e8d8bc}
+#nav{max-width:758px;padding:3px var(--edge);gap:0;border-color:#2f3034}
+#nav button{position:relative;color:#b4b0a9;min-height:44px;border:0;font-size:12px}
+#nav button.active{color:#ecd7b4;border:0}
+#nav button.active::after{content:"";position:absolute;bottom:0;left:50%;width:22px;height:2px;transform:translateX(-50%);background:#c5a878;border-radius:2px}
+#app{max-width:758px;padding:16px var(--edge) 21px}
+#app>section:first-child,#app>.card:first-child{margin-top:0}
+.card{background:linear-gradient(150deg,#1a1b1f,#151619);border:1px solid #33343a;border-radius:13px;box-shadow:0 4px 14px #0004;padding:16px;margin:12px 0}
+.card h3{color:#e5d9c4;font-size:14px;letter-spacing:.04em}
+.mission-console{padding:19px 16px 16px;margin:0 0 13px;border:1px solid #404149;border-radius:13px;box-shadow:0 5px 17px #0004;background:radial-gradient(ellipse at 93% -8%,#292822 0,transparent 51%),linear-gradient(125deg,#1b1c20,#16171a)}
+.mission-eyebrow{color:#c8b38f;font-size:11px;letter-spacing:.07em;text-transform:none}
+.mission-eyebrow::before{width:17px;height:1px;transform:none;box-shadow:none;background:#a48a62}
+.mission-console h2{font-size:clamp(20px,6vw,27px);font-weight:670;letter-spacing:.035em;color:#f3eee6;margin:8px 0 6px}
+.mission-console p{color:#b7b3aa;margin:0 0 16px;font-size:13px;line-height:1.65}
+.mission-primary,.daily-video-link{border:1px solid #ddc394;background:linear-gradient(118deg,#e1cba7,#c5a779);color:#211b14;box-shadow:inset 0 1px #fff3;min-height:46px;border-radius:8px;letter-spacing:.02em}
+.home-progress{grid-template-columns:71px minmax(0,1fr);gap:14px}
+.home-progress .rank-turn{min-width:70px;min-height:70px}
+.home-progress .rank-emblem--hero{width:68px}
+.home-progress h2{font-size:20px;font-weight:670;color:#e9e4da;letter-spacing:.03em}
+.home-progress .rank-name{color:#c6ac82}.home-progress small{color:var(--ink-low)}
+.bar{background:#393a3f}.bar b{background:#c7ab7d}
+.dashboard-extra>summary{color:#b4afa5}
+.menu-page h2{color:#ede7dc;font-weight:670;letter-spacing:.03em}
+.menu-list{background:#18191c;border-color:#393a3f}
+.menu-list button{color:#e5dfd4}.menu-list button+button{border-color:#34353b}.menu-list button small{color:#b6b1a7}.menu-list button::after{color:#b49a73}
+#foot{background:#131417;border-color:#35353b;color:#d5c4a8}
+#foot .gold{color:#d5c4a8}
+input,select,textarea{background:#121317;color:#eee7dc;border-color:#4c4a49}
+button:not(.mission-primary):not(.rank-turn){border-color:#5d5140}
+#nav button,#nav button.active{border:0}
+.questGroup,.custom-quest,.review-tools{background:#18191c;border-color:#39383a}
+.questGroup summary,.review-tools summary{color:#d9c5a3}
+.questGroup .item,.transaction-actions{border-color:#38383c}
+.groupHead small,.review-info{color:#bfb7aa}
+.work-dialog{background:#191a1e;border-color:#665941}
+.work-dialog h2,.daily-video-title{color:#eee2cf}
+dialog::backdrop{background:#08090bd4}
+#levelup{background:radial-gradient(ellipse at top,#353026,#15161b 63%);border-color:#817359}
+.levelup-medal{margin:9px auto 12px}
+@media(min-width:550px){.mission-console{padding:23px 21px}.card{padding:19px 21px}}
+
+.ideal-startup{
+ --launch-metal:#d6bd8b;--launch-crest-size:clamp(112px,30vw,148px);
+ background:radial-gradient(ellipse 54% 48% at 50% 43%,#211a13 0%,#0e0d0c 54%,#070708 100%);
+ color:#f2e5cb;
+}
+.ideal-startup::before{
+ inset:0;mask-image:none;background:radial-gradient(ellipse 36% 9% at 50% 63%,#c3a16016 0%,transparent 83%);opacity:.6;
+}
+.ideal-startup::after{
+ content:"";position:absolute;inset:clamp(13px,4vw,28px);
+ border:1px solid #d8bd8a19;pointer-events:none;
+ -webkit-mask-image:linear-gradient(155deg,#000,transparent 31%,transparent 74%,#000);
+ mask-image:linear-gradient(155deg,#000,transparent 31%,transparent 74%,#000);
+}
+.ideal-startup__center{
+ position:relative;gap:0;max-width:100%;width:min(100%,560px);
+ padding:24px max(16px,env(safe-area-inset-right)) 54px max(16px,env(safe-area-inset-left));
+ perspective:620px;perspective-origin:50% 41%;
+}
+.ideal-startup__crest{
+ width:var(--launch-crest-size);height:var(--launch-crest-size);
+ position:relative;display:grid;place-items:center;transform-style:preserve-3d;
+ margin:0 auto clamp(19px,6vw,34px);
+ transform:rotateX(4deg) rotateY(-9deg);
+ animation:ideal-launch-depth 1.22s cubic-bezier(.2,.68,.18,1) both;
+}
+.ideal-startup__crest::before,.ideal-startup__crest::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ clip-path:polygon(50% 3.75%,86.25% 25%,86.25% 75%,50% 96.25%,13.75% 75%,13.75% 25%);
+}
+.ideal-startup__crest::before{
+ background:linear-gradient(160deg,#725739,#2a2117 35%,#9a7a51 60%,#36291a 88%);
+ transform:translateZ(-7px) scale(.985);box-shadow:inset 0 0 6px #e1bf83;
+}
+.ideal-startup__crest::after{
+ background:linear-gradient(108deg,transparent 19%,#ffe7b337 44%,#ffedbc6b 48%,transparent 72%);
+ transform:translateZ(7px);
+ opacity:0;animation:ideal-launch-sweep .79s .21s ease-out both;
+}
+.ideal-startup .ideal-startup__crest .ideal-brand-mark{
+ width:100%;height:100%;transform:translateZ(4px);
+ filter:drop-shadow(0 2px 0 #9d8159) drop-shadow(0 4px 0 #4b3825) drop-shadow(0 9px 13px #000b);
+ animation:none;
+}
+.ideal-startup .ideal-brand-mark [stroke="#fff0ba"]{stroke:#f5dfb5}
+.ideal-startup .ideal-brand-mark [fill="#ffe6a4"]{fill:#f5e2b9}
+.ideal-startup .ideal-brand-mark [fill="#eac679"]{fill:#d6b67f}
+.ideal-startup__center>.ideal-brand-mark{
+ width:var(--launch-crest-size);height:auto;margin-bottom:clamp(19px,6vw,34px);
+ animation:ideal-launch-depth 1.22s cubic-bezier(.2,.68,.18,1) both;
+}
+.ideal-startup__title{
+ font-size:clamp(33px,10.3vw,59px);font-weight:600;
+ line-height:1;letter-spacing:.115em;text-indent:.115em;
+ color:#f5e7cd;text-shadow:0 1px 14px #c2a26f20;
+ animation:ideal-launch-type .55s .34s cubic-bezier(.2,.65,.25,1) both;
+}
+.ideal-startup__caption{
+ margin-top:11px;font-size:10px;letter-spacing:.22em;color:#c4ad86;
+ animation:ideal-launch-type .55s .46s cubic-bezier(.2,.65,.25,1) both;
+}
+.ideal-startup__center::after{
+ margin-top:25px;width:76px;height:1px;background:linear-gradient(90deg,transparent,#b69a6d,transparent);opacity:.55;
+ animation:ideal-launch-type .48s .51s ease-out both;
+}
+@keyframes ideal-launch-depth{
+ 0%{transform:translateY(14px) rotateX(21deg) rotateY(-49deg) scale(.92);opacity:0}
+ 24%{opacity:1}
+ 72%{transform:translateY(0) rotateX(2deg) rotateY(9deg) scale(1)}
+ 100%{transform:rotateX(4deg) rotateY(-9deg);opacity:1}
+}
+@keyframes ideal-launch-sweep{0%{opacity:0;clip-path:polygon(12% 25%,29% 13%,38% 83%,19% 80%)}45%{opacity:.5}100%{opacity:0;clip-path:polygon(66% 13%,85% 24%,85% 75%,72% 85%)}}
+@keyframes ideal-launch-type{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .ideal-startup,.ideal-startup *,.ideal-startup__crest::before,.ideal-startup__crest::after,.ideal-startup__center::after{animation:none!important;transition:none!important}
+ .ideal-startup__crest,.ideal-startup__center>.ideal-brand-mark{transform:none}
+}
+@media(max-height:410px) and (orientation:landscape){
+ .ideal-startup{--launch-crest-size:80px}
+ .ideal-startup__center{padding-bottom:22px}
+ .ideal-startup__crest,.ideal-startup__center>.ideal-brand-mark{margin-bottom:14px}
+ .ideal-startup__title{font-size:33px}
+ .ideal-startup__center::after{margin-top:14px}
+}
+
+/* A single short acknowledgement after a quest is successfully reported. */
+.quest-motion-receipt{
+ position:fixed;z-index:24;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;
+ width:max-content;max-width:calc(100vw - 32px);pointer-events:none;
+ transform:translateX(-50%);perspective:330px;
+}
+.quest-motion-panel{
+ display:flex;align-items:center;gap:12px;min-width:min(250px,100%);
+ padding:9px 15px 9px 9px;border:1px solid #b99a59;border-radius:15px;
+ color:#f8e7bb;background:linear-gradient(122deg,#242018,#13110f 78%);
+ box-shadow:0 9px 25px #0009,inset 0 1px #f2dd9b25;
+ animation:quest-motion-panel 1120ms ease-out both;
+}
+.quest-motion-medal{
+ flex:none;display:grid;place-items:center;position:relative;
+ width:41px;height:41px;border:1px solid #e4c57b;border-radius:50%;
+ color:#292015;background:linear-gradient(128deg,#fff0b2 4%,#a67b35 56%,#e4c57d 100%);
+ box-shadow:2px 2px 0 #88662e,4px 3px 0 #523c1b,0 3px 9px #0009;
+ transform-style:preserve-3d;animation:quest-motion-medal 595ms cubic-bezier(.26,.68,.28,1) both;
+}
+.quest-motion-medal svg{width:21px;height:21px;transform:translateZ(3px)}
+.quest-motion-medal::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;transform:translateZ(4px);
+ background:linear-gradient(114deg,transparent 42%,#fff2c765 49%,transparent 56%) 100% 50%/290% 100% no-repeat;
+ animation:quest-motion-shine 590ms 105ms ease-out both;
+}
+.quest-motion-copy{display:grid;line-height:1.35;gap:3px}
+.quest-motion-copy strong{font-size:14px}.quest-motion-copy small{font-size:11px;color:#c6ad78}
+[data-quest-id].quest-motion-highlight{animation:quest-motion-row 700ms ease-out both}
+@keyframes quest-motion-panel{
+ 0%{opacity:0;transform:translateY(-6px) rotateX(13deg) scale(.97)}
+ 19%,78%{opacity:1;transform:none}
+ 100%{opacity:0;transform:translateY(-4px)}
+}
+@keyframes quest-motion-medal{
+ 0%{transform:rotateY(-59deg) rotateX(16deg) scale(.86)}
+ 41%{transform:rotateY(29deg) rotateX(-8deg) scale(1.045)}
+ 73%{transform:rotateY(-8deg)}
+ 100%{transform:rotateY(0deg)}
+}
+@keyframes quest-motion-shine{
+ 0%{background-position:100% 50%;opacity:0}
+ 24%,65%{opacity:.66}
+ 100%{background-position:0% 50%;opacity:0}
+}
+@keyframes quest-motion-row{
+ from{box-shadow:inset 2px 0 #e5be67;background-color:#c6a14914}
+ to{box-shadow:inset 2px 0 transparent;background-color:transparent}
+}
+@media(prefers-reduced-motion:reduce){
+ .quest-motion-panel,.quest-motion-medal,.quest-motion-medal::after,
+ [data-quest-id].quest-motion-highlight{animation:none!important}
+ .quest-motion-medal::after{display:none}
+}
+
+</style></head><body><div id="idealStartup" class="ideal-startup" hidden aria-label="起動画面"><div class="ideal-startup__center"><div class="ideal-startup__crest"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
   <path class="ideal-brand-field" d="M40 3 69 20v40L40 77 11 60V20Z" fill="#121110" stroke="#e8c477" stroke-width="1.6"/>
   <path d="M40 8 64 22v36L40 72 16 58V22Z" fill="none" stroke="#a68243" stroke-width=".85"/>
   <path d="M12 33V21L40 4l27 16M12 55v5l28 16 28-16v-5" fill="none" stroke="#fff0ba" stroke-width="1.4"/>
   <path d="M24 24h12v3h-3v26h3v3H24v-3h3V27h-3z" fill="#ffe6a4"/>
   <path d="M57 24 54 29H44v8h8l5 5v9l-5 5H39l3-5h9v-9h-8l-5-5v-8l5-5z" fill="#eac679"/>
   <path d="m40 12 2.5 3-2.5 3-2.5-3zm0 50 2.5 3-2.5 3-2.5-3z" fill="#fff0ba"/>
-</svg><div class="ideal-startup__title">IDEAL SELF</div><div class="ideal-startup__caption">昨日の自分を、超えていく。</div></div><button type="button" class="launch-skip" onclick="dismissLaunch(true)">スキップ</button></div><header class="brand-masthead"><div class="brand-lockup"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+</svg></div><div class="ideal-startup__title">IDEAL SELF</div><div class="ideal-startup__caption">昨日の自分を、超えていく。</div></div><button type="button" class="launch-skip" onclick="dismissLaunch(true)">スキップ</button></div><header class="brand-masthead"><div class="brand-lockup"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
   <path class="ideal-brand-field" d="M40 3 69 20v40L40 77 11 60V20Z" fill="#121110" stroke="#e8c477" stroke-width="1.6"/>
   <path d="M40 8 64 22v36L40 72 16 58V22Z" fill="none" stroke="#a68243" stroke-width=".85"/>
   <path d="M12 33V21L40 4l27 16M12 55v5l28 16 28-16v-5" fill="none" stroke="#fff0ba" stroke-width="1.4"/>
   <path d="M24 24h12v3h-3v26h3v3H24v-3h3V27h-3z" fill="#ffe6a4"/>
   <path d="M57 24 54 29H44v8h8l5 5v9l-5 5H39l3-5h9v-9h-8l-5-5v-8l5-5z" fill="#eac679"/>
   <path d="m40 12 2.5 3-2.5 3-2.5-3zm0 50 2.5 3-2.5 3-2.5-3z" fill="#fff0ba"/>
-</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.3.1</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
+</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.3.2</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
 <dialog id="questImport" class="work-dialog" aria-labelledby="questImportTitle"><h2 id="questImportTitle">一括登録の確認</h2><div id="questImportBody"></div><div class="work-actions"><button type="button" onclick="confirmBulk()">この内容で登録</button><button type="button" onclick="this.closest('dialog').close()">戻る</button></div></dialog>
 <dialog id="transactionEdit" class="work-dialog" aria-labelledby="transactionEditTitle"><h2 id="transactionEditTitle">取引を編集</h2><div id="transactionEditBody"></div><div class="work-actions"><button type="button" onclick="saveTransactionEdit()">変更を保存</button><button type="button" onclick="this.closest('dialog').close()">取り消し</button></div></dialog><dialog id="levelup" aria-labelledby="levelup-title"><h2 id="levelup-title">レベルアップ</h2><div class="levelup-medal"></div><div id="levelmsg"></div><button type="button" onclick="this.closest('dialog').close()">閉じる</button></dialog><dialog id="photoDialog"><h2>画像調整</h2><select id="photoMode" onchange="editMode=this.value;loadPhotoEditor()"><option value="main">大型画像</option><option value="icon">円形アイコン</option></select><div id="photoPreview"></div><label>横位置<input id="photox" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>縦位置<input id="photoy" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>拡大<input id="photoz" type="range" min="1" max="3" step=".05" oninput="previewPhoto()"></label><button onclick="savePhoto()">保存</button> <button onclick="this.closest('dialog').close()">取消</button></dialog><script>
 const $=s=>document.querySelector(s),today=()=>new Date(Date.now()+32400000).toISOString().slice(0,10),names=['PLAYER','GACKT','氷室京介','JOHN WICK','L','五条悟'],skills=['DISCIPLINE','INTELLIGENCE','PHYSICAL','CHARISMA','AESTHETIC','MENTAL'],ranks=['NOVICE','APPRENTICE','WARRIOR','ELITE','EXPERT','MASTER','GRAND MASTER','ASCENDANT','MYTHIC','IMMORTAL','LEGEND'],marks=['◇','⬡','⚔','✦','◆','♜','♛','⚡','★','☀','♚'],tabs=['STATUS','QUESTS','REVIEW','FINANCE'];const menuTabs=['CHARACTERS','SKILLS','SPECIAL','HISTORY','VIDEO'];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2),validDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&!isNaN(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x,positive=x=>Number.isSafeInteger(x)&&x>0;
-const tabLabels={STATUS:'ホーム',CHARACTERS:'人物',QUESTS:'クエスト',REVIEW:'振り返り',SKILLS:'スキル',SPECIAL:'特別任務',FINANCE:'家計',HISTORY:'履歴・設定',MENU:'メニュー',VIDEO:'今日の動画'};
-const nameLabels=['プレイヤー','ガクト','氷室京介','ジョン・ウィック','エル','五条悟'];
+const tabLabels={STATUS:'ホーム',CHARACTERS:'理想像',QUESTS:'クエスト',REVIEW:'振り返り',SKILLS:'スキル',SPECIAL:'特別任務',FINANCE:'家計',HISTORY:'履歴・設定',MENU:'メニュー',VIDEO:'今日の動画'};
+const nameLabels=['プレイヤー','気品・自制心','美学・信念','冷静・実行力','論理・観察','自信・余裕'];
+const oldNameLabels=['プレイヤー','ガクト','氷室京介','ジョン・ウィック','エル','五条悟'];
 const rankLabels=['新人','見習い','戦士','精鋭','熟練者','達人','大達人','超越者','神話級','不滅','伝説'];
 const kindLabels={BOSS:'ボス戦','REAL LIFE':'実生活の任務'};
 const awardLabels={'FIRST STEP':'最初の一歩','TEN MISSIONS':'任務10件達成','FIFTY MISSIONS':'任務50件達成','LEVEL 10':'レベル10到達','SEVEN DAYS':'7日連続達成','SKILL MASTER':'技能の達人',APPRENTICE:'見習い'};
 const eventLabels={XP:'経験値',QUEST:'クエスト',BOSS:'ボス戦','REAL LIFE':'実生活の任務',PENALTY:'ペナルティ',ACHIEVEMENT:'実績'};
 const displayLabel=(labels,k)=>Object.prototype.hasOwnProperty.call(labels,k)?labels[k]:k;
-const displayName=n=>nameLabels[names.indexOf(n)]??n;
+const displayName=n=>nameLabels[names.indexOf(n)]??nameLabels[oldNameLabels.indexOf(n)]??n;
 const displaySkill=k=>skillLabels[skills.indexOf(k)]??k;
 const displayDetail=e=>e.type==='ACHIEVEMENT'?displayLabel(awardLabels,e.detail):e.type==='XP'||e.type==='PENALTY'?String(e.detail??'').replace(/ XP$/,' 経験値'):e.detail;
 function fresh(){return {schemaVersion:4,characters:names.map(name=>({name,xp:0,level:1,badges:[]})),skills:Object.fromEntries(skills.map(s=>[s,0])),quests:[],special:[],transactions:[],debts:['メルカード','メルカリ借入','PayPayカード','三井住友カード'].map(name=>({name,balance:null})),events:[],streaks:{},titles:[],achievements:[],equippedTitle:'',settings:{dailyBudget:1000},penalties:[],reviews:{},created:today()}}
@@ -237,7 +429,7 @@ function rankCollection(c){
  const current=rank(c.level),highest=rank(c.highestLevel);
  return `<div class="rank-collection" aria-label="バッジ一覧">${rankLabels.map((label,j)=>{const state=j===current?'current':j<=highest?'earned':'locked';return `<div class="rank-tile" data-state="${state}">${rankEmblem(j)}<div><b>${label}</b><small>レベル ${j?j*10:1} · ${state==='current'?'現在':state==='earned'?'獲得済み':'未獲得'}</small></div></div>`}).join('')}</div>`
 }
-function player(c){let p=progress(c),r=rank(p.l);return `<div class="rank-hero"><button type="button" class="rank-turn" onclick="replayMedal(this)" aria-label="勲章を3Dで見る">${rankEmblem(r,true)}<span class="rank-turn-hint">勲章を回す</span></button></div><div class="row"><strong>${esc(displayName(c.name))}</strong><span class="rank-name">${rankLabels[r]}</span></div><h2 class="gold">レベル ${p.l}</h2><div>${c.xp} 経験値</div><div class="bar"><b style="width:${p.l===100?100:100*p.x/p.n}%"></b></div><small>${p.l===100?'最高レベル':p.x+' / '+p.n+' 経験値 · 残り '+(p.n-p.x)+' 経験値'}</small>`}function questRow(q,special=false){let i=(special?S.special:S.quests).indexOf(q);return `<div class="item"><div class="row"><b>${esc(q.title)}</b><small>${esc(q.date)}</small></div><p>${special?esc(displayLabel(kindLabels,q.kind)):nameLabels[q.char]+' · '+esc(displaySkill(q.skill))} · ${q.xp} 経験値 · ${status(q)}</p>${q.status!=='confirmed'?`<label class="questcheck"><input type="checkbox" ${q.status==='pending'?'checked':''} onchange="mark(${i},${special})">${q.status==='pending'?'達成報告済み':'達成を報告'}</label>`:'<span class="good">経験値付与済み</span>'} ${q.status!=='confirmed'?`<button class="deleteSmall" onclick="removeQuest(${i},${special})">削除</button>`:''}</div>`}function stats(date){return nameLabels.map((n,i)=>{let a=S.quests.filter(q=>q.date===date&&q.char===i),b=a.filter(q=>q.status!=='open').length;return `<div class="item">${n}　${b}/${a.length}　${a.length?Math.round(b/a.length*100)+'%':'—'}</div>`}).join('')}
+function player(c){let p=progress(c),r=rank(p.l);return `<div class="rank-hero"><button type="button" class="rank-turn" onclick="replayMedal(this)" aria-label="勲章を3Dで見る">${rankEmblem(r,true)}<span class="rank-turn-hint">勲章を回す</span></button></div><div class="row"><strong>${esc(displayName(c.name))}</strong><span class="rank-name">${rankLabels[r]}</span></div><h2 class="gold">レベル ${p.l}</h2><div>${c.xp} 経験値</div><div class="bar"><b style="width:${p.l===100?100:100*p.x/p.n}%"></b></div><small>${p.l===100?'最高レベル':p.x+' / '+p.n+' 経験値 · 残り '+(p.n-p.x)+' 経験値'}</small>`}function questRow(q,special=false){let i=(special?S.special:S.quests).indexOf(q);return `<div class="item" data-quest-id="${esc(q.id)}"><div class="row"><b>${esc(q.title)}</b><small>${esc(q.date)}</small></div><p>${special?esc(displayLabel(kindLabels,q.kind)):nameLabels[q.char]+' · '+esc(displaySkill(q.skill))} · ${q.xp} 経験値 · ${status(q)}</p>${q.status!=='confirmed'?`<label class="questcheck"><input type="checkbox" ${q.status==='pending'?'checked':''} onchange="mark(${i},${special})">${q.status==='pending'?'達成報告済み':'達成を報告'}</label>`:'<span class="good">経験値付与済み</span>'} ${q.status!=='confirmed'?`<button class="deleteSmall" onclick="removeQuest(${i},${special})">削除</button>`:''}</div>`}function stats(date){return nameLabels.map((n,i)=>{let a=S.quests.filter(q=>q.date===date&&q.char===i),b=a.filter(q=>q.status!=='open').length;return `<div class="item">${n}　${b}/${a.length}　${a.length?Math.round(b/a.length*100)+'%':'—'}</div>`}).join('')}
 function quickGuide(){
  return '<ol class="guideSteps"><li><b>朝：</b>チャットに届いた一括登録用テキストをコピーし、「クエスト」の一括登録欄に貼り付けて「一括登録」を押します。</li><li><b>終わったら：</b>クエスト一覧で「達成を報告」にチェックします。</li><li><b>夜：</b>「振り返り」で「達成報告を正式確定」を押すと経験値が入ります。</li></ol><div class="guideActions">'+btn('クエストを開く','go("QUESTS")')+btn('振り返りを開く','go("REVIEW")')+'</div><p><small>残高の確認・更新は「家計」の「借入残高」へ。記録はこの端末に保存されます。「履歴・設定」からバックアップを書き出せます。</small></p>'
 }
@@ -251,7 +443,7 @@ function missionConsole(qs){
  const done=qs.length>0&&confirmed===qs.length,review=qs.length>0&&!open;
  const label=!qs.length?'今日のコードを登録':done?'振り返りを見る':review?'振り返りで確定する':'クエストを続ける';
  const action=review?'goTodayReview()':"go('QUESTS')";
- const note=!qs.length?'届いたコードを貼ると、今日のクエストがそろいます。':done?confirmed+'件を確定しました。':(confirmed+pending)+' / '+qs.length+'件を報告済み'+(pending?'（確定待ち '+pending+'件）':'');
+ const note=!qs.length?'朝のコードを貼って、今日の任務を登録。':done?confirmed+'件を確定しました。':(confirmed+pending)+' / '+qs.length+'件を報告済み'+(pending?'（確定待ち '+pending+'件）':'');
  const dateLabel=new Intl.DateTimeFormat('ja-JP',{month:'long',day:'numeric',weekday:'short',timeZone:'Asia/Tokyo'}).format(new Date());
  return `<section class="mission-console" aria-labelledby="mission-title"><div class="mission-eyebrow">${dateLabel}</div><h2 id="mission-title">今日のクエスト</h2><p>${note}</p><button type="button" class="mission-primary" onclick="${action}">${label}</button></section>`;
 }
@@ -263,7 +455,7 @@ function menuView(){
  const lines=[['CHARACTERS','理想像と自分の勲章'],['SKILLS','能力・習慣・実績'],['SPECIAL','節目に挑むときだけ'],['VIDEO','おすすめを1日1本'],['HISTORY','月の記録とバックアップ']];
  return `<section class="menu-page" aria-labelledby="app-menu-title"><h2 id="app-menu-title">メニュー</h2><div class="menu-list">${lines.map(([k,sub])=>`<button type="button" onclick="go('${k}')"><span>${tabLabels[k]}<small>${sub}</small></span></button>`).join('')}</div></section>`;
 }
-function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'||menuTabs.includes(tab)?'page':'false');$('#nav').innerHTML=tabs.map(t=>`<button type="button" class="${t===tab?'active':''}" aria-current="${t===tab?'page':'false'}" onclick="go('${t}')">${tabLabels[t]}</button>`).join('');$('#foot').innerHTML=`<div class="row gold"><b>レベル ${S.characters[0].level}</b><b>${S.characters[0].xp} 経験値</b></div>`;let o='',qs=S.quests.filter(q=>q.date===today());if(tab==='STATUS'){o=missionConsole(qs)+card('自分の成長',growthCompact(S.characters[0]))+'<details class="dashboard-extra"><summary>使い方</summary>'+quickGuide()+'</details>'}if(tab==='MENU'){o=menuView()}if(tab==='VIDEO'){o=dailyVideoView()}if(tab==='CHARACTERS'){const me=S.characters[0];o=card('あなたの成長',player(me)+rankCollection(me))+card('理想像について','<p>5人は最高レベルの理想像です。どの人物を手本にした任務でも、経験値が入るのはプレイヤーだけです。</p>')+S.characters.slice(1).map((c,i)=>card(esc(displayName(c.name)),roleModelMarker()+characterIntro(i+1))).join('')+card('あなたの経験値を手動で加算',field('追加する経験値','mx','number')+select('ms',skillLabels)+btn('手動加算','manual()'))}if(tab==='QUESTS'){
+function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'||menuTabs.includes(tab)?'page':'false');$('#nav').innerHTML=tabs.map(t=>`<button type="button" class="${t===tab?'active':''}" aria-current="${t===tab?'page':'false'}" onclick="go('${t}')">${tabLabels[t]}</button>`).join('');$('#foot').innerHTML=`<div class="row gold"><b>レベル ${S.characters[0].level}</b><b>${S.characters[0].xp} 経験値</b></div>`;let o='',qs=S.quests.filter(q=>q.date===today());if(tab==='STATUS'){o=missionConsole(qs)+card('自分の成長',growthCompact(S.characters[0]))+'<details class="dashboard-extra"><summary>使い方</summary>'+quickGuide()+'</details>'}if(tab==='MENU'){o=menuView()}if(tab==='VIDEO'){o=dailyVideoView()}if(tab==='CHARACTERS'){const me=S.characters[0];o=card('あなたの成長',player(me)+rankCollection(me))+card('理想像について','<p>5人は最高レベルの理想像です。どの人物を手本にした任務でも、経験値が入るのはプレイヤーだけです。</p>')+S.characters.slice(1).map((_c,i)=>card(nameLabels[i+1],roleModelMarker()+characterIntro(i+1))).join('')+card('あなたの経験値を手動で加算',field('追加する経験値','mx','number')+select('ms',skillLabels)+btn('手動加算','manual()'))}if(tab==='QUESTS'){
  const paste=card('朝のコードを一括登録','<label>届いたコードをここに貼り付け<textarea id="bulk" placeholder="一括登録用テキスト" spellcheck="false"></textarea></label><p><small>登録前に内容を確認できます。すでにある任務は追加しません。</small></p>'+btn('一括登録','bulk()'));
  const log=card('クエスト一覧',questGroups());
  const custom='<details class="custom-quest"><summary>自分のクエストを追加（任意）</summary>'+card('自分で作りたいときだけ','<p>朝のコードだけで進めるなら、この欄は使わなくて大丈夫です。</p>'+field('任務名','qt')+field('経験値','qx','number')+field('日付','qd','date',today())+select('qc',nameLabels)+select('qsk',skillLabels)+'<label><input id="qi" type="checkbox">重要任務</label><label><input id="qa" type="checkbox">条件付きペナルティに同意</label>'+btn('登録','addQuest()'))+'</details>';
@@ -310,13 +502,14 @@ function stageDailyVideo(day,video){
  const old=S.settings.dailyVideos,days=dailyVideoRecord(old)?old:{};
  S.settings.dailyVideos=Object.fromEntries(Object.entries({...days,[day]:video}).filter(([k,v])=>validDate(k)&&normalizeDailyVideo(v)).sort(([a],[b])=>b.localeCompare(a)).slice(0,90));
 }
+const launchDayVideo={date:'2026-12-04',title:'メンタリストDaiGo：先延ばしを圧倒的になくす口癖TOP5',url:'https://www.youtube.com/watch?v=ttv0f_OWCzQ'};
 function dailyVideoView(){
- const v=getDailyVideo(today());
+ const saved=getDailyVideo(today());const v=saved??(today()===launchDayVideo.date?launchDayVideo:null);
  return card('今日の動画',v?'<div class="daily-video-item"><p class="daily-video-title">'+esc(v.title)+'</p><a class="daily-video-link" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">YouTubeで見る</a></div>':'<p>今日の動画はまだありません。</p>')+
   '<details class="dashboard-extra"><summary>自分で動画を登録</summary>'+card('動画を登録する','<p>クエストと一緒に届いたデータを一括登録するか、ここに動画のリンクを貼り付けてください。</p>'+
    '<label>動画タイトル（任意）<input id="dayVideoTitle" type="text" maxlength="140" value="'+esc(v?.title??'')+'"></label>'+
    '<label>YouTubeのリンク<input id="dayVideoUrl" type="url" inputmode="url" autocomplete="off" maxlength="2048" value="'+esc(v?.url??'')+'"></label>'+
-   btn(v?'今日の動画を更新':'今日の動画を保存','saveDailyVideo()'))+'</details>';
+   btn(saved?'今日の動画を更新':'今日の動画を保存','saveDailyVideo()'))+'</details>';
 }
 function saveDailyVideo(){
  const title=val('dayVideoTitle'),url=val('dayVideoUrl'),day=today();
@@ -362,7 +555,7 @@ function confirmBulk(){
  pendingQuestImport=[];pendingVideoImport=null;questImportText='';$('#questImport').close();
  alert((rows.length?rows.length+'件の任務を登録しました。':'')+(video?'動画を登録しました。':''));
 }
-function mark(i,s){captureReview();let q=(s?S.special:S.quests)[i];if(!q||q.status==='confirmed')return;if(s&&q.kind==='BOSS'&&q.status==='open'&&(q.hp??100)>0)return alert('先に進捗を100%にしてください');if(q.status==='open'&&!s&&q.date>today())return alert('未来の任務です');q.status=q.status==='pending'?'open':'pending';q.reportDate=today();tone(440);save()}function removeQuest(i,s){captureReview();let a=s?S.special:S.quests;if(a[i]?.status!=='confirmed'&&confirm('削除しますか？')){a.splice(i,1);save()}}function saveReviewNote(){
+function mark(i,s){captureReview();let q=(s?S.special:S.quests)[i];if(!q||q.status==='confirmed')return;if(s&&q.kind==='BOSS'&&q.status==='open'&&(q.hp??100)>0)return alert('先に進捗を100%にしてください');if(q.status==='open'&&!s&&q.date>today())return alert('未来の任務です');q.status=q.status==='pending'?'open':'pending';q.reportDate=today();if(save()){tone(440);if(q.status==='pending')showQuestMotion(q.id)}}function removeQuest(i,s){captureReview();let a=s?S.special:S.quests;if(a[i]?.status!=='confirmed'&&confirm('削除しますか？')){a.splice(i,1);save()}}function saveReviewNote(){
  if(reviewDate>today())return alert('未来の日付です。');
  captureReview();writeReviewNote();if(save()){delete drafts[reviewDate];alert('振り返りを保存しました。')}
 }
@@ -424,7 +617,7 @@ const skillLabels=['規律','知性','身体','魅力','美学','精神'];
 function radar(){let vals=skills.map(k=>Math.max(0,Number(S.skills[k])||0)),max=Math.max(100,...vals),point=(i,r)=>[150+Math.sin(i*Math.PI/3)*r,120-Math.cos(i*Math.PI/3)*r],poly=r=>skills.map((_,i)=>point(i,r).join(',')).join(' ');return `<svg viewBox="0 0 300 245" width="100%" role="img" aria-label="能力値レーダーチャート">${[25,50,75,100].map(r=>`<polygon points="${poly(r)}" fill="none" stroke="#514329"/>`).join('')}${skills.map((_,i)=>{let [x,y]=point(i,100),[a,b]=point(i,115);return `<line x1="150" y1="120" x2="${x}" y2="${y}" stroke="#514329"/><text x="${a}" y="${b+4}" text-anchor="middle" fill="#e6c978" font-size="11">${skillLabels[i]}</text>`}).join('')}<polygon points="${vals.map((v,i)=>point(i,100*v/max).join(',')).join(' ')}" fill="#d8b76555" stroke="#d8b765" stroke-width="2"/></svg><small>尺度：0–${max} 経験値（全能力共通）</small>`}
 const branches=[['習慣の基礎','自己統制','規律の達人'],['学習の基礎','論理的思考','知識の統合'],['身体の基礎','継続的鍛錬','身体管理の達人'],['対人の基礎','落ち着いた対話','信頼を築く力'],['身だしなみ','洗練された美学','独自のスタイル'],['感情の理解','柔軟な対応','精神的安定']];
 function tree(){return skills.map((k,i)=>`<div class="branch"><b class="gold">${skillLabels[i]}</b>${[...branches[i],'上級熟達','伝説'].map((n,j)=>{let threshold=[100,300,1000,2000,5000][j],ok=(S.skills[k]||0)>=threshold;return `<div class="node ${ok?'':'locked'}">${ok?'✦':'◇'} ${n}<br><small>${threshold} 経験値 · ${ok?'解放済み':'残り '+Math.max(0,threshold-(S.skills[k]||0))+' 経験値'}</small></div>`}).join('')}</div>`).join('')}
-function portraitImage(i,small=false){let src=S.settings.portraits?.[i],safe=typeof src==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src),t=photoSettings(i,small);return `<span class="${small?'avatar':'portrait'}">${safe?`<img src="${src}" alt="${esc(nameLabels[i])}" style="object-position:${t.x}% ${t.y}%;transform-origin:${t.x}% ${t.y}%;transform:scale(${t.z})">`:esc(['◇','ガ','氷','ジ','エ','五'][i])}</span>`}
+function portraitImage(i,small=false){let src=S.settings.portraits?.[i],safe=typeof src==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src),t=photoSettings(i,small);return `<span class="${small?'avatar':'portrait'}">${safe?`<img src="${src}" alt="${esc(nameLabels[i])}" style="object-position:${t.x}% ${t.y}%;transform-origin:${t.x}% ${t.y}%;transform:scale(${t.z})">`:esc(['◇','✦','◆','⬡','◈','✧'][i])}</span>`}
 function photoSettings(i,small){let t=S.settings.photoAdjust?.[i]?.[small?'icon':'main']||{};return {x:Math.max(0,Math.min(100,Number(t.x??50)||0)),y:Math.max(0,Math.min(100,Number(t.y??50)||0)),z:Math.max(1,Math.min(3,Number(t.z)||1))}}
 function imageTools(i){return `<div class="imageTools"><label>本人画像を選択<input type="file" accept="image/*" onchange="setPortrait(${i},this)"></label>${S.settings.portraits?.[i]?btn('画像位置を調整',`editPhoto(${i})`)+btn('画像を解除',`clearPortrait(${i})`):''}</div>`}
 let editIndex=0,editMode='main';function editPhoto(i){editIndex=i;editMode='main';$('#photoDialog').showModal();loadPhotoEditor()}
@@ -432,7 +625,7 @@ function loadPhotoEditor(){let t=photoSettings(editIndex,editMode==='icon');$('#
 function previewPhoto(){let src=S.settings.portraits[editIndex],x=+val('photox'),y=+val('photoy'),z=+val('photoz');$('#photoPreview').className=editMode==='icon'?'avatar previewIcon':'portrait';$('#photoPreview').innerHTML=`<img src="${src}" alt="" style="object-position:${x}% ${y}%;transform-origin:${x}% ${y}%;transform:scale(${z})">`}
 function savePhoto(){let a=S.settings.photoAdjust||{},b=a[editIndex]||{};b[editMode]={x:+val('photox'),y:+val('photoy'),z:+val('photoz')};a[editIndex]=b;S.settings.photoAdjust=a;if(save())$('#photoDialog').close()}
 async function setPortrait(i,input){try{let f=input.files[0];if(!f)return;let url=URL.createObjectURL(f),im=new Image();try{im.src=url;await im.decode();let c=document.createElement('canvas'),r=Math.min(1,640/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));c.getContext('2d').drawImage(im,0,0,c.width,c.height);let data=c.toDataURL('image/jpeg',.8);S.settings.portraits={...S.settings.portraits,[i]:data};save()}finally{URL.revokeObjectURL(url)}}catch(e){alert('画像を読み込めません：'+e.message)}}function clearPortrait(i){if(confirm('画像を解除しますか？')){delete S.settings.portraits[i];save()}}function roleModelMarker(){return '<div class="role-model-marker">'+rankEmblem(10)+'<div><b>レベル100（最高）</b><small>理想像・固定</small></div></div>'}
-function characterIntro(i){let a=[[],['G','気品・自制心','身だしなみと日々の規律を磨く'],['H','美学・信念','自分の価値観を行動で示す'],['W','冷静・実行力','小さな任務を確実に終える'],['L','論理・観察','根拠を持って考える'],['∞','自信・余裕','実力と他者への配慮を育てる']][i];let q=S.quests.filter(q=>q.char===i&&q.date===today());return `${portraitImage(i)}${imageTools(i)}<p class="gold">${a[1]}</p><p>${a[2]}（創作指針）</p><small>この人物を手本にした今日の確定任務 ${q.filter(x=>x.status==='confirmed').length}/${q.length}</small>`}
+function characterIntro(i){let a=[[],['G','気品・自制心','身だしなみと日々の規律を磨く'],['H','美学・信念','自分の価値観を行動で示す'],['W','冷静・実行力','小さな任務を確実に終える'],['L','論理・観察','根拠を持って考える'],['∞','自信・余裕','実力と他者への配慮を育てる']][i];let q=S.quests.filter(q=>q.char===i&&q.date===today());return `${portraitImage(i)}${imageTools(i)}<p>${a[2]}</p><small>このテーマで今日確定した任務 ${q.filter(x=>x.status==='confirmed').length}/${q.length}</small>`}
 const groupOpen={};function groupToggle(el){if(el.isConnected)groupOpen[el.dataset.group]=el.open}function groupsFor(date){
  const rows=nameLabels.map((n,i)=>{let a=S.quests.filter(q=>q.char===i&&q.date===date);if(!a.length)return '';const done=a.filter(q=>q.status!=='open').length,key=tab+'-'+date+'-'+i;
  return `<details class="questGroup" data-group="${key}" ontoggle="groupToggle(this)" ${(groupOpen[key]??(tab==='QUESTS'))?'open':''}><summary><span class="groupHead"><b>${n}</b><small>${done} / ${a.length}</small></span></summary>${a.map(q=>questRow(q)).join('')}</details>`}).join('');
@@ -455,6 +648,21 @@ function autoRewards(){let count=S.quests.filter(q=>q.status==='confirmed').leng
 function bossView(q){if(q.kind!=='BOSS')return '';let hp=q.status==='confirmed'?0:q.hp??100,i=S.special.indexOf(q);return `<p class="gold">ボスの残り体力 ${hp}%</p><div class="bar bossbar"><b style="width:${hp}%"></b></div>${q.status==='open'?btn('進捗を設定',`bossProgress(${i})`):''}`}
 function bossProgress(i){let q=S.special[i],v=prompt('達成進捗（0〜100%）',String(100-(q.hp??100)));if(v===null||v.trim()===''||!Number.isInteger(+v)||+v<0||+v>100)return;q.hp=100-Number(v);save()}
 function bulkTx(){try{let a=JSON.parse(val('txbulk'));if(!Array.isArray(a)||!a.length)throw Error('配列が必要');let list=a.map(x=>{if(!positive(x.amount)||!validDate(x.date)||!['expense','income'].includes(x.type)||typeof x.category!=='string'||typeof x.method!=='string')throw Error('取引形式が不正');return {date:x.date,amount:x.amount,type:x.type,category:x.category,method:x.method,memo:String(x.memo||x.category)}});if(!confirm(list.length+'件を追加しますか？（同一取引も追加されます）'))return;S.transactions.push(...list);save()}catch(e){alert(e.message)}}
+let questMotionCurrent=null;
+function showQuestMotion(id){
+ if(id===null||id===undefined)return;
+ const row=Array.from(document.querySelectorAll('#app [data-quest-id]')).find(el=>el.dataset.questId===String(id));
+ if(questMotionCurrent)questMotionCurrent.clear();
+ const receipt=document.createElement('div');
+ receipt.className='quest-motion-receipt';receipt.setAttribute('aria-hidden','true');
+ receipt.innerHTML='<div class="quest-motion-panel"><span class="quest-motion-medal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="quest-motion-copy"><strong>達成を報告しました</strong><small>振り返りで経験値を確定</small></span></div>';
+ if(row){row.classList.remove('quest-motion-highlight');void row.offsetWidth;row.classList.add('quest-motion-highlight')}
+ document.body.append(receipt);
+ const effect={clear(){clearTimeout(timer);receipt.remove();row?.classList.remove('quest-motion-highlight');if(questMotionCurrent===effect)questMotionCurrent=null}};
+ questMotionCurrent=effect;
+ const timer=setTimeout(()=>effect.clear(),1150);
+}
+
 let launchTimer,launchExit;const launchPanels=['header.brand-masthead','#nav','#app','#foot'];
 function dismissLaunch(manual=false){
  const screen=$('#idealStartup');if(screen.hidden||screen.classList.contains('is-leaving'))return;
