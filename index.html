@@ -597,6 +597,12 @@ dialog::backdrop{background:#08090bd4}
 .rank-emblem--individual .rank-symbol{stroke-width:2.65}
 .rank-emblem--individual .rank-rays{stroke-width:1.05}
 .rank-emblem--individual .rank-medal-bevel{fill:none;stroke:#fff;stroke-width:.65;stroke-linejoin:round;opacity:.48;pointer-events:none}
+
+#graceShade{position:fixed;inset:0;display:grid;place-items:center;z-index:12001;background:#101010;color:#dec59c;letter-spacing:.12em;font-size:.95rem}
+#lockGraceStatus:empty{display:none}
+.backup-stamp{margin:.7rem 0 .25rem;color:#e9d6b4;font-size:.83rem;font-weight:650}
+.backup-stamp-hint{margin:.2rem 0 .7rem;color:#bbb2a3;font-size:.75rem;line-height:1.45}
+
 </style></head><body>
 <div id="idealStartup" class="ideal-startup" aria-label="起動画面"><div class="ideal-startup__center"><div class="ideal-startup__crest"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
   <path class="ideal-brand-field" d="M40 3 69 20v40L40 77 11 60V20Z" fill="#121110" stroke="#e8c477" stroke-width="1.6"/>
@@ -606,6 +612,7 @@ dialog::backdrop{background:#08090bd4}
   <path d="M57 24 54 29H44v8h8l5 5v9l-5 5H39l3-5h9v-9h-8l-5-5v-8l5-5z" fill="#eac679"/>
   <path d="m40 12 2.5 3-2.5 3-2.5-3zm0 50 2.5 3-2.5 3-2.5-3z" fill="#fff0ba"/>
 </svg></div><div class="ideal-startup__title">IDEAL SELF</div><div class="ideal-startup__caption">昨日の自分を、超えていく。</div></div><button type="button" class="launch-hit" onclick="beginFromTitle()"><span>タップして開始</span></button></div>
+<div id="graceShade" hidden aria-label="アプリを一時的に非表示">IDEAL SELF</div>
 <section id="previewGate" aria-labelledby="previewTitle" hidden>
 <p class="gold">IDEAL SELF</p>
 <h1 id="previewTitle">記録を確認中</h1>
@@ -634,7 +641,7 @@ dialog::backdrop{background:#08090bd4}
   <path d="M24 24h12v3h-3v26h3v3H24v-3h3V27h-3z" fill="#ffe6a4"/>
   <path d="M57 24 54 29H44v8h8l5 5v9l-5 5H39l3-5h9v-9h-8l-5-5v-8l5-5z" fill="#eac679"/>
   <path d="m40 12 2.5 3-2.5 3-2.5-3zm0 50 2.5 3-2.5 3-2.5-3z" fill="#fff0ba"/>
-</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.4.3</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
+</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.4.4</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
 <dialog id="questImport" class="work-dialog" aria-labelledby="questImportTitle"><h2 id="questImportTitle">一括登録の確認</h2><div id="questImportBody"></div><div class="work-actions"><button type="button" onclick="confirmBulk()">この内容で登録</button><button type="button" onclick="this.closest('dialog').close()">戻る</button></div></dialog>
 <dialog id="transactionEdit" class="work-dialog" aria-labelledby="transactionEditTitle"><h2 id="transactionEditTitle">取引を編集</h2><div id="transactionEditBody"></div><div class="work-actions"><button type="button" onclick="saveTransactionEdit()">変更を保存</button><button type="button" onclick="this.closest('dialog').close()">取り消し</button></div></dialog><dialog id="levelup" aria-labelledby="levelup-title"><h2 id="levelup-title">レベルアップ</h2><div class="levelup-medal"></div><div id="levelmsg"></div><button type="button" onclick="this.closest('dialog').close()">閉じる</button></dialog><dialog id="photoDialog"><h2>画像調整</h2><select id="photoMode" onchange="editMode=this.value;loadPhotoEditor()"><option value="main">大型画像</option><option value="icon">円形アイコン</option></select><div id="photoPreview"></div><label>横位置<input id="photox" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>縦位置<input id="photoy" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>拡大<input id="photoz" type="range" min="1" max="3" step=".05" oninput="previewPhoto()"></label><button onclick="savePhoto()">保存</button> <button onclick="this.closest('dialog').close()">取消</button></dialog>
 <dialog class="work-dialog" id="previewRestoreDialog" aria-labelledby="previewRestoreTitle">
@@ -907,8 +914,67 @@ let rewardCount=0,titleCount=0,tab='STATUS',reviewDate=today(),opening=false,bus
 let generation=0;
 const getMessage=()=>$('#previewMessage');
 function statusMessage(s){getMessage().textContent=s}
-const appVisible=()=>mode==='plain'||mode==='unlocked';
+const graceKey='ideal-self-lock-grace-seconds-v1';
+const graceOptions=[['0','すぐにロック（推奨）'],['60','1分後にロック'],['300','5分後にロック']];
+const graceShade=$('#graceShade');
+let backgroundSession=null, backgroundTimer;
+function currentLockGrace(){
+ try{
+  const value=localStorage.getItem(graceKey);
+  return value==='60'||value==='300'?value:'0';
+ }catch{return '0'}
+}
+function lockSettingsView(){
+ if(mode!=='unlocked')return '<p>必要なときだけ設定できます。先にバックアップを書き出してください。</p>'+btn('パスワードを設定','action()');
+ const v=currentLockGrace();
+ return '<p>暗号化は有効です。</p><label for="lockGrace">アプリを離れてからロックするまで<select id="lockGrace" onchange="changeLockGrace(this)">'+graceOptions.map(([value,label])=>'<option value="'+value+'"'+(value===v?' selected':'')+'>'+label+'</option>').join('')+'</select></label><p><small>短時間だけ戻りやすくする設定です。再起動や「今すぐロック」では、待たずにロックします。</small></p><p id="lockGraceStatus" role="status"></p>'+btn('今すぐロック','action()');
+}
+function changeLockGrace(select){
+ if(mode!=='unlocked'||!appVisible()||busy)return;
+ const value=select.value, message=$('#lockGraceStatus');
+ if(!graceOptions.some(([v])=>v===value)){select.value=currentLockGrace();return}
+ try{
+  localStorage.setItem(graceKey,value);
+  if(currentLockGrace()!==value)throw Error('not saved');
+  message.textContent='この端末に設定しました。';
+ }catch{
+  select.value=currentLockGrace();
+  message.textContent='設定できませんでした。';
+ }
+}
+function forgetBackgroundSession(){
+ clearTimeout(backgroundTimer);
+ backgroundSession=null;
+ graceShade.hidden=true;
+}
+function hideProtectedView(){
+ shell.inert=true;shell.hidden=true;
+ questMotionCurrent?.clear();
+ document.querySelectorAll('.rewardToast').forEach(el=>el.remove());
+ graceShade.hidden=false;
+}
+function suspendProtectedView(){
+ if(backgroundSession)return;
+ const delay=Number(currentLockGrace())*1000;
+ if(!delay||busy||opening||lockPending){requestLock();return}
+ backgroundSession={wall:Date.now(),mono:performance.now(),delay};
+ hideProtectedView();
+ backgroundTimer=setTimeout(requestLock,delay);
+}
+function resumeProtectedView(){
+ if(document.visibilityState!=='visible'||!backgroundSession)return;
+ const wall=Date.now()-backgroundSession.wall,mono=performance.now()-backgroundSession.mono;
+ const delay=Math.min(backgroundSession.delay,Number(currentLockGrace())*1000);
+ if(mode!=='unlocked'||busy||opening||lockPending||wall<0||mono<0||Math.max(wall,mono)>=delay){
+  requestLock();return;
+ }
+ forgetBackgroundSession();
+ shell.hidden=false;shell.inert=false;
+}
+
+const appVisible=()=>!backgroundSession&&!lockPending&&(mode==='plain'||mode==='unlocked');
 function showGate(next,message='',conflict=false){
+ forgetBackgroundSession();
  mode=next;shell.inert=true;shell.hidden=true;gate.hidden=false;
  $('#previewTitle').textContent={checking:'記録を確認中',locked:'IDEAL SELF はロック中',setup:'パスワードを設定',error:'記録を開けません'}[next];
  $('#previewForm').hidden=!['setup','locked'].includes(next);
@@ -955,8 +1021,9 @@ function clearApp(){
  for(const sel of ['#app','#nav','#foot','#questImportBody','#transactionEditBody','#photoPreview','#levelmsg','.levelup-medal'])$(sel).replaceChildren();
 }
 function requestLock(){
+ forgetBackgroundSession();
  if(mode==='setup'&&!opening){bootPreview();return}
- if(busy||opening){lockPending=true;shell.hidden=true;shell.inert=true;return}
+ if(busy||opening){lockPending=true;hideProtectedView();return}
  if(mode!=='unlocked')return;
  clearApp();showGate('locked');lockPending=false;
 }
@@ -1010,12 +1077,46 @@ function downloadPreview(raw,protectedFile,suffix=''){
  a.href=u;a.download='ideal-self-'+(protectedFile?'encrypted':'plain')+suffix+'-'+today()+'.json';
  a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
 }
+const backupStampKey='idealSelfLastBackupExportV1';
+let transientBackupStamp=null;
+function readBackupStamp(){
+ if(transientBackupStamp)return transientBackupStamp;
+ try{
+  const stamp=JSON.parse(localStorage.getItem(backupStampKey));
+  if(stamp&&Number.isSafeInteger(stamp.ms)&&stamp.ms>=0&&stamp.ms<=8640000000000000&&typeof stamp.encrypted==='boolean')return stamp;
+ }catch{}
+ return null;
+}
+function backupStampText(){
+ const stamp=readBackupStamp();
+ if(!stamp)return '最終書き出し：記録なし';
+ const time=new Intl.DateTimeFormat('ja-JP',{
+  timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+ }).format(stamp.ms);
+ return '最終書き出し：'+time+'（日本時間・'+(stamp.encrypted?'暗号化済み':'未暗号化')+'）'+(stamp.transient?' · 今回の表示のみ':'');
+}
+function backupStampView(){
+ return '<p id="backupStamp" class="backup-stamp" role="status">'+esc(backupStampText())+'</p><p class="backup-stamp-hint">アプリで書き出しを開始した日時です。保存先にファイルがあるかは別途ご確認ください。</p>';
+}
+function rememberBackupStamp(encrypted){
+ const stamp={ms:Date.now(),encrypted};
+ try{localStorage.setItem(backupStampKey,JSON.stringify(stamp));transientBackupStamp=null}
+ catch{transientBackupStamp={...stamp,transient:true}}
+ const label=$('#backupStamp');if(label)label.textContent=backupStampText();
+}
+
 async function backup(){
  try{
   if(mode==='plain'){
    if(!confirm('暗号化されていないバックアップです。共有せず、安全な場所に保管してください。書き出しますか？'))return;
-   downloadPreview(blocked?expectedRaw:stableData,false);
-  }else downloadPreview(await recordStore.exportProtected(),true);
+   const raw=blocked?expectedRaw:stableData;
+   if(typeof raw!=='string'||!raw)throw Error('書き出せる記録がありません。');
+   downloadPreview(raw,false);
+   if(!blocked)rememberBackupStamp(false);
+  }else{
+   downloadPreview(await recordStore.exportProtected(),true);
+   rememberBackupStamp(true);
+  }
  }catch(e){if(appVisible())alert('書き出し失敗：'+e.message);else statusMessage('暗号化されたバックアップがありません。')}
 }
 async function persist(){
@@ -1055,8 +1156,12 @@ function refreshIfChanged(){
 channel?.addEventListener('message',refreshIfChanged);
 window.addEventListener('storage',e=>{if(e.key==='idealSelfData'&&(mode==='unlocked'||e.newValue==='[IDEAL SELF: encrypted records v1]'))refreshIfChanged()});
 document.addEventListener('visibilitychange',()=>{
- if(document.visibilityState==='hidden'&&(mode==='unlocked'||(mode==='locked'&&opening)))requestLock();
+ if(document.visibilityState==='hidden'){
+  if(mode==='unlocked')suspendProtectedView();
+  else if(mode==='locked'&&opening)requestLock();
+ }else resumeProtectedView();
 });
+window.addEventListener('focus',resumeProtectedView);
 window.addEventListener('pagehide',()=>{if(mode==='unlocked'||opening)requestLock()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&mode==='unlocked')requestLock()});
 
@@ -1305,7 +1410,7 @@ function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'|
  field('自己評価（0〜100、任意）','score','number',drafts[reviewDate]?.score??S.reviews[reviewDate]?.score??'')+
  `<label>振り返り<textarea id="note">${esc(drafts[reviewDate]?.note??S.reviews[reviewDate]?.note??'')}</textarea></label>`+reviewExtras()+
  btn('振り返りを保存','saveReviewNote()')+'</details>')+reviewWeightView();
-}if(tab==='SKILLS'){o=card('能力バランス',radar())+card('スキルツリー',tree())+skills.map(s=>card(displaySkill(s),`${Number(S.skills[s])||0} 経験値<div class="bar"><b style="width:${Math.min(100,(S.skills[s]||0)/10)}%"></b></div>`)).join('')+card('クエストの連続達成',autoStreakView())+card('習慣の連続記録',field('習慣名','habit')+btn('今日の達成','habit()')+Object.entries(S.streaks).map(([n,h])=>`<p>${esc(n)} · ${Number(activeStreak(h))||0}日</p>`).join(''))+card('実績',S.achievements.map(a=>`<p>${esc(displayLabel(awardLabels,a.name))} · ${esc(a.date)}</p>`).join('')+field('実績名','ach')+btn('実績登録','achievement()'))+card('称号',S.titles.map((t,i)=>`<p>${esc(displayLabel(awardLabels,t))} ${S.equippedTitle===t?'装備中':btn('装備',`equip(${i})`)}</p>`).join('')+field('称号','title')+btn('称号登録','titleAdd()'))}if(tab==='SPECIAL'){o=card('ボス戦・実生活の任務',select('kind',[kindLabels.BOSS,kindLabels['REAL LIFE']])+field('任務名','st')+field('期限','sd','date',today())+field('経験値','sx','number')+btn('登録','specialAdd()'))+card('特別任務一覧',S.special.map(q=>bossView(q)+questRow(q,true)).join('')||empty)+card('重要任務のペナルティ','<p>期限経過・事前同意・意図的放棄のみ。初回警告。同一任務の再発は別の実施日で確認。レベルを下げる減点は適用しません。</p>'+S.quests.map((q,i)=>q.important&&q.consent&&q.status==='open'&&q.date<today()&&!S.penalties.some(p=>p.questId===q.id)?`<p>${esc(q.title)} ${btn('判定',`penalty(${i})`)}</p>`:'').join(''))}if(tab==='FINANCE'){let food=S.transactions.filter(x=>x.date===today()&&x.type==='expense'&&(x.category==='食費'||(!x.category&&x.memo==='食費'))).reduce((a,x)=>a+Number(x.amount),0);o=card('今月の家計',finance())+card('今日の食費',`<h2 class="${food>S.settings.dailyBudget?'bad':'gold'}">${food} / ${Number(S.settings.dailyBudget)||0} 円</h2><p>${food>S.settings.dailyBudget?'超過 '+(food-S.settings.dailyBudget):'残り '+(S.settings.dailyBudget-food)} 円</p>`+field('食費上限','budget','number',S.settings.dailyBudget)+btn('保存','budgetSave()'))+card('借入残高',`<h2>${S.debts.every(d=>d.balance!==null)?S.debts.reduce((a,d)=>a+Number(d.balance),0).toLocaleString()+' 円':'未設定（確認済み小計 '+S.debts.reduce((a,d)=>a+(Number(d.balance)||0),0).toLocaleString()+' 円）'}</h2><p>確認済み ${S.debts.filter(d=>d.balance!==null).length}/${S.debts.length}</p>`+S.debts.map((d,i)=>field(esc(d.name),'debt'+i,'number',d.balance??'')).join('')+btn('残高保存','debtsSave()')+btn('返済基準を設定','baseline()'))+card('収入・支出を記録',select('tt',['支出','収入'])+field('金額','ta','number')+select('tc',['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'])+field('内容','tm')+select('tp',paymentMethods)+field('日付','td','date',today())+btn('記録','transaction()')+'<p>借入残高は明細を確認して手動更新してください。</p>')+card('取引の一括登録','<textarea id="txbulk" placeholder="取引の一括登録用テキストを貼り付け"></textarea>'+btn('一括登録','bulkTx()')+'<details><summary>入力形式を確認する</summary><p>日付・金額・収支の種類・分類・支払方法・メモを含む形式です。項目名は <code>date, amount, type, category, method, memo</code> のまま使ってください。</p></details>')+card('取引履歴',S.transactions.map((x,i)=>transactionRow(x,i)).reverse().join('')||empty)}if(tab==='HISTORY'){o=card('今週の成長',weeklyProgress())+card('連続記録',streakDetails())+card('月間レポート',field('対象月','month','month',today().slice(0,7))+btn('集計','report()')+'<div id="result"></div>')+card('設定',btn(S.settings.sound?'効果音を切る':'効果音を入れる','toggleSound()')+btn('効果音を試聴','testSound()'))+card('アプリのロック',mode==='unlocked'?'<p>暗号化は有効です。</p>'+btn('今すぐロック','action()'):'<p>必要なときだけ設定できます。先にバックアップを書き出してください。</p>'+btn('パスワードを設定','action()'))+card('バックアップ','<p>書き出したファイルは大切に保管してください。ロック設定後に書き出すファイルは暗号化されます。復元すると今の記録が置き換わります。</p>'+btn('書き出す','backup()')+'<button type="button" onclick="openPreviewRestore()">復元を開く</button>')+card('最近の記録',S.events.slice(0,100).map(e=>`<div class="item">${esc(e.date)} · ${esc(displayLabel(eventLabels,e.type))} · ${esc(displayName(e.who))}<p>${esc(displayDetail(e))}</p></div>`).join('')||empty)}$('#app').innerHTML=(menuTabs.includes(tab)?'<button type="button" class="menu-return" onclick="go(\'MENU\')">‹ メニューに戻る</button>':'')+o;restoreFormDrafts()}
+}if(tab==='SKILLS'){o=card('能力バランス',radar())+card('スキルツリー',tree())+skills.map(s=>card(displaySkill(s),`${Number(S.skills[s])||0} 経験値<div class="bar"><b style="width:${Math.min(100,(S.skills[s]||0)/10)}%"></b></div>`)).join('')+card('クエストの連続達成',autoStreakView())+card('習慣の連続記録',field('習慣名','habit')+btn('今日の達成','habit()')+Object.entries(S.streaks).map(([n,h])=>`<p>${esc(n)} · ${Number(activeStreak(h))||0}日</p>`).join(''))+card('実績',S.achievements.map(a=>`<p>${esc(displayLabel(awardLabels,a.name))} · ${esc(a.date)}</p>`).join('')+field('実績名','ach')+btn('実績登録','achievement()'))+card('称号',S.titles.map((t,i)=>`<p>${esc(displayLabel(awardLabels,t))} ${S.equippedTitle===t?'装備中':btn('装備',`equip(${i})`)}</p>`).join('')+field('称号','title')+btn('称号登録','titleAdd()'))}if(tab==='SPECIAL'){o=card('ボス戦・実生活の任務',select('kind',[kindLabels.BOSS,kindLabels['REAL LIFE']])+field('任務名','st')+field('期限','sd','date',today())+field('経験値','sx','number')+btn('登録','specialAdd()'))+card('特別任務一覧',S.special.map(q=>bossView(q)+questRow(q,true)).join('')||empty)+card('重要任務のペナルティ','<p>期限経過・事前同意・意図的放棄のみ。初回警告。同一任務の再発は別の実施日で確認。レベルを下げる減点は適用しません。</p>'+S.quests.map((q,i)=>q.important&&q.consent&&q.status==='open'&&q.date<today()&&!S.penalties.some(p=>p.questId===q.id)?`<p>${esc(q.title)} ${btn('判定',`penalty(${i})`)}</p>`:'').join(''))}if(tab==='FINANCE'){let food=S.transactions.filter(x=>x.date===today()&&x.type==='expense'&&(x.category==='食費'||(!x.category&&x.memo==='食費'))).reduce((a,x)=>a+Number(x.amount),0);o=card('今月の家計',finance())+card('今日の食費',`<h2 class="${food>S.settings.dailyBudget?'bad':'gold'}">${food} / ${Number(S.settings.dailyBudget)||0} 円</h2><p>${food>S.settings.dailyBudget?'超過 '+(food-S.settings.dailyBudget):'残り '+(S.settings.dailyBudget-food)} 円</p>`+field('食費上限','budget','number',S.settings.dailyBudget)+btn('保存','budgetSave()'))+card('借入残高',`<h2>${S.debts.every(d=>d.balance!==null)?S.debts.reduce((a,d)=>a+Number(d.balance),0).toLocaleString()+' 円':'未設定（確認済み小計 '+S.debts.reduce((a,d)=>a+(Number(d.balance)||0),0).toLocaleString()+' 円）'}</h2><p>確認済み ${S.debts.filter(d=>d.balance!==null).length}/${S.debts.length}</p>`+S.debts.map((d,i)=>field(esc(d.name),'debt'+i,'number',d.balance??'')).join('')+btn('残高保存','debtsSave()')+btn('返済基準を設定','baseline()'))+card('収入・支出を記録',select('tt',['支出','収入'])+field('金額','ta','number')+select('tc',['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'])+field('内容','tm')+select('tp',paymentMethods)+field('日付','td','date',today())+btn('記録','transaction()')+'<p>借入残高は明細を確認して手動更新してください。</p>')+card('取引の一括登録','<textarea id="txbulk" placeholder="取引の一括登録用テキストを貼り付け"></textarea>'+btn('一括登録','bulkTx()')+'<details><summary>入力形式を確認する</summary><p>日付・金額・収支の種類・分類・支払方法・メモを含む形式です。項目名は <code>date, amount, type, category, method, memo</code> のまま使ってください。</p></details>')+card('取引履歴',S.transactions.map((x,i)=>transactionRow(x,i)).reverse().join('')||empty)}if(tab==='HISTORY'){o=card('今週の成長',weeklyProgress())+card('連続記録',streakDetails())+card('月間レポート',field('対象月','month','month',today().slice(0,7))+btn('集計','report()')+'<div id="result"></div>')+card('設定',btn(S.settings.sound?'効果音を切る':'効果音を入れる','toggleSound()')+btn('効果音を試聴','testSound()'))+card('アプリのロック',lockSettingsView())+card('バックアップ','<p>書き出したファイルは大切に保管してください。ロック設定後に書き出すファイルは暗号化されます。復元すると今の記録が置き換わります。</p>'+backupStampView()+btn('書き出す','backup()')+'<button type="button" onclick="openPreviewRestore()">復元を開く</button>')+card('最近の記録',S.events.slice(0,100).map(e=>`<div class="item">${esc(e.date)} · ${esc(displayLabel(eventLabels,e.type))} · ${esc(displayName(e.who))}<p>${esc(displayDetail(e))}</p></div>`).join('')||empty)}$('#app').innerHTML=(menuTabs.includes(tab)?'<button type="button" class="menu-return" onclick="go(\'MENU\')">‹ メニューに戻る</button>':'')+o;restoreFormDrafts()}
 function make(q){let x={id:uid(),title:String(q.title||'').trim(),xp:Number(q.xp),char:Number(q.char),skill:q.skill,date:q.date||today(),important:!!q.important,consent:!!q.consent,done:false,status:'open'};if(!x.title||!positive(x.xp)||!Number.isInteger(x.char)||!names[x.char]||!skills.includes(x.skill)||!validDate(x.date)||x.important&&!x.consent)throw Error('入力内容を確認してください');return x}async function addQuest(){try{S.quests.push(make({title:val('qt'),xp:val('qx'),char:val('qc'),skill:skills[val('qsk')],date:val('qd'),important:$('#qi').checked,consent:$('#qa').checked}));await saveWithDraft('quest')}catch(e){alert(e.message)}}function dailyProgress(qs){
  const pending=qs.filter(q=>q.status==='pending'),done=qs.filter(q=>q.status==='confirmed'),open=qs.length-pending.length-done.length;
  return '<div class="daily-counts"><span><b>'+open+'</b>これから</span><span><b>'+pending.length+'</b>報告済み</span><span><b>'+done.length+'</b>確定済み</span></div><p><small>'+(pending.length?'夜に確定できる経験値：'+pending.reduce((sum,q)=>sum+q.xp,0):qs.length?'チェックした任務は、夜の振り返りで確定できます。':'まだ今日の任務はありません。届いたコードは下から登録できます。')+'</small></p>';
