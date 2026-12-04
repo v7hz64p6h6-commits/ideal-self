@@ -553,8 +553,60 @@ dialog::backdrop{background:#08090bd4}
 .review-weight-history ul{list-style:none;padding:0;margin:.4rem 0 0}
 .review-weight-history li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:.85rem}
 
+
+.ideal-startup__center{pointer-events:none}
+.ideal-startup .launch-hit{
+ position:absolute;inset:0;z-index:2;display:flex;justify-content:center;align-items:flex-end;
+ width:100%;height:100%;margin:0;border:none;border-radius:0;background:transparent;
+ color:#fae7bf;cursor:pointer;box-shadow:none;touch-action:manipulation;
+ padding:0 max(1rem,env(safe-area-inset-right)) max(2rem,calc(env(safe-area-inset-bottom) + 1.55rem)) max(1rem,env(safe-area-inset-left));
+}
+.ideal-startup .launch-hit span{
+ display:block;padding:.77rem 1.4rem;border:1px solid #b49563;border-radius:999px;
+ background:#1b1712;font-size:.86rem;font-weight:650;letter-spacing:.06em;
+}
+.ideal-startup .launch-hit:focus-visible span{outline:2px solid #e6c994;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){#idealStartup,#idealStartup *{animation:none!important;transition:none!important}}
+/* Highlight a single home stat without competing with the primary quest action. */
+.home-streak.home-streak-header{
+ display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:9px;
+ margin:0 0 10px;padding:9px 12px;min-height:54px;
+ border:1px solid #65533d;border-radius:13px;color:#f1dec0;
+ background:linear-gradient(108deg,#282218 0%,#1e1c17 51%,#171717 100%);
+}
+.home-streak-header__emblem{
+ display:grid;place-items:center;width:32px;height:32px;color:#e5ba79;
+ border:1px solid #685237;border-radius:9px;background:#211b14;
+}
+.home-streak-header__emblem svg{width:24px;height:24px}
+.home-streak-header__copy{min-width:0}
+.home-streak-header__copy h2{margin:0;color:#f2e4cb;font-size:13px;font-weight:700;line-height:1.25}
+.home-streak-header__copy small{display:block;margin-top:2px;color:#cdbd9f;font-size:10px;line-height:1.25}
+.home-streak.home-streak-header strong{
+ color:#f4d59b;font-size:clamp(21px,6vw,28px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.home-streak.home-streak-header strong small{color:#e2c18b;font-size:12px;font-weight:650}
+@media(max-width:350px){.home-streak.home-streak-header{gap:6px;padding:8px;grid-template-columns:31px minmax(0,1fr) auto}.home-streak-header__emblem{width:29px;height:29px}}
+
+
+/* Individual die-cut rank badges; shared light and depth follow each silhouette. */
+.rank-emblem--individual .rank-shell{fill:#15151a;stroke-width:2.25;stroke-linejoin:round}
+.rank-emblem--individual .rank-edge{stroke:currentColor;stroke-width:1.1;stroke-linejoin:round;opacity:.62}
+.rank-emblem--individual .rank-core{fill:#090b10;stroke:currentColor;stroke-width:1;stroke-opacity:.34;stroke-linejoin:round}
+.rank-tile[data-state] .rank-emblem--individual .rank-core{fill:var(--tile-core)}
+.rank-emblem--individual .rank-symbol{stroke-width:2.65}
+.rank-emblem--individual .rank-rays{stroke-width:1.05}
+.rank-emblem--individual .rank-medal-bevel{fill:none;stroke:#fff;stroke-width:.65;stroke-linejoin:round;opacity:.48;pointer-events:none}
 </style></head><body>
-<section id="previewGate" aria-labelledby="previewTitle">
+<div id="idealStartup" class="ideal-startup" aria-label="起動画面"><div class="ideal-startup__center"><div class="ideal-startup__crest"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+  <path class="ideal-brand-field" d="M40 3 69 20v40L40 77 11 60V20Z" fill="#121110" stroke="#e8c477" stroke-width="1.6"/>
+  <path d="M40 8 64 22v36L40 72 16 58V22Z" fill="none" stroke="#a68243" stroke-width=".85"/>
+  <path d="M12 33V21L40 4l27 16M12 55v5l28 16 28-16v-5" fill="none" stroke="#fff0ba" stroke-width="1.4"/>
+  <path d="M24 24h12v3h-3v26h3v3H24v-3h3V27h-3z" fill="#ffe6a4"/>
+  <path d="M57 24 54 29H44v8h8l5 5v9l-5 5H39l3-5h9v-9h-8l-5-5v-8l5-5z" fill="#eac679"/>
+  <path d="m40 12 2.5 3-2.5 3-2.5-3zm0 50 2.5 3-2.5 3-2.5-3z" fill="#fff0ba"/>
+</svg></div><div class="ideal-startup__title">IDEAL SELF</div><div class="ideal-startup__caption">昨日の自分を、超えていく。</div></div><button type="button" class="launch-hit" onclick="beginFromTitle()"><span>タップして開始</span></button></div>
+<section id="previewGate" aria-labelledby="previewTitle" hidden>
 <p class="gold">IDEAL SELF</p>
 <h1 id="previewTitle">記録を確認中</h1>
 
@@ -562,7 +614,7 @@ dialog::backdrop{background:#08090bd4}
 <div id="previewHint" hidden><p>推測されにくい16文字以上のパスフレーズを選んでください。忘れると暗号化した記録は開けません。パスフレーズはこの画面だけに入力してください。</p>
 <p>設定後は起動時とバックグラウンドに移ったときにロックされます。端末外にある以前のバックアップは暗号化されません。</p></div>
 <label>パスフレーズ<input id="previewPassword" type="password" required maxlength="512" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
-<label id="previewAgainLabel" hidden>パスフレーズ（確認）<input id="previewPasswordAgain" type="password" maxlength="512" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<label id="previewAgainLabel" hidden>パスフレーズ（確認）<input id="previewPasswordAgain" type="password" maxlength="512" autocomplete="new-password" autocapitalize="none" spellcheck="false"></label>
 <label id="previewConfirm" hidden><input type="checkbox"> バックアップを保存し、このアプリの別の画面はすべて閉じました</label>
 <button id="previewSubmit" type="submit">解除する</button>
 <button id="previewCancel" type="button" onclick="bootPreview()">戻る</button>
@@ -575,21 +627,14 @@ dialog::backdrop{background:#08090bd4}
 <button type="button" onclick="exportConflict('legacy')">古い画面の記録を書き出す</button>
 </div>
 <button id="previewExport" hidden type="button" onclick="backup()">暗号化バックアップを書き出す</button>
-</section><div id="previewApp" hidden inert><div id="idealStartup" class="ideal-startup" hidden aria-label="起動画面"><div class="ideal-startup__center"><div class="ideal-startup__crest"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+</section><div id="previewApp" hidden inert><header class="brand-masthead"><div class="brand-lockup"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
   <path class="ideal-brand-field" d="M40 3 69 20v40L40 77 11 60V20Z" fill="#121110" stroke="#e8c477" stroke-width="1.6"/>
   <path d="M40 8 64 22v36L40 72 16 58V22Z" fill="none" stroke="#a68243" stroke-width=".85"/>
   <path d="M12 33V21L40 4l27 16M12 55v5l28 16 28-16v-5" fill="none" stroke="#fff0ba" stroke-width="1.4"/>
   <path d="M24 24h12v3h-3v26h3v3H24v-3h3V27h-3z" fill="#ffe6a4"/>
   <path d="M57 24 54 29H44v8h8l5 5v9l-5 5H39l3-5h9v-9h-8l-5-5v-8l5-5z" fill="#eac679"/>
   <path d="m40 12 2.5 3-2.5 3-2.5-3zm0 50 2.5 3-2.5 3-2.5-3z" fill="#fff0ba"/>
-</svg></div><div class="ideal-startup__title">IDEAL SELF</div><div class="ideal-startup__caption">昨日の自分を、超えていく。</div></div><button type="button" class="launch-skip" onclick="dismissLaunch(true)">スキップ</button></div><header class="brand-masthead"><div class="brand-lockup"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
-  <path class="ideal-brand-field" d="M40 3 69 20v40L40 77 11 60V20Z" fill="#121110" stroke="#e8c477" stroke-width="1.6"/>
-  <path d="M40 8 64 22v36L40 72 16 58V22Z" fill="none" stroke="#a68243" stroke-width=".85"/>
-  <path d="M12 33V21L40 4l27 16M12 55v5l28 16 28-16v-5" fill="none" stroke="#fff0ba" stroke-width="1.4"/>
-  <path d="M24 24h12v3h-3v26h3v3H24v-3h3V27h-3z" fill="#ffe6a4"/>
-  <path d="M57 24 54 29H44v8h8l5 5v9l-5 5H39l3-5h9v-9h-8l-5-5v-8l5-5z" fill="#eac679"/>
-  <path d="m40 12 2.5 3-2.5 3-2.5-3zm0 50 2.5 3-2.5 3-2.5-3z" fill="#fff0ba"/>
-</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.4.2</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
+</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.4.3</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
 <dialog id="questImport" class="work-dialog" aria-labelledby="questImportTitle"><h2 id="questImportTitle">一括登録の確認</h2><div id="questImportBody"></div><div class="work-actions"><button type="button" onclick="confirmBulk()">この内容で登録</button><button type="button" onclick="this.closest('dialog').close()">戻る</button></div></dialog>
 <dialog id="transactionEdit" class="work-dialog" aria-labelledby="transactionEditTitle"><h2 id="transactionEditTitle">取引を編集</h2><div id="transactionEditBody"></div><div class="work-actions"><button type="button" onclick="saveTransactionEdit()">変更を保存</button><button type="button" onclick="this.closest('dialog').close()">取り消し</button></div></dialog><dialog id="levelup" aria-labelledby="levelup-title"><h2 id="levelup-title">レベルアップ</h2><div class="levelup-medal"></div><div id="levelmsg"></div><button type="button" onclick="this.closest('dialog').close()">閉じる</button></dialog><dialog id="photoDialog"><h2>画像調整</h2><select id="photoMode" onchange="editMode=this.value;loadPhotoEditor()"><option value="main">大型画像</option><option value="icon">円形アイコン</option></select><div id="photoPreview"></div><label>横位置<input id="photox" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>縦位置<input id="photoy" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>拡大<input id="photoz" type="range" min="1" max="3" step=".05" oninput="previewPhoto()"></label><button onclick="savePhoto()">保存</button> <button onclick="this.closest('dialog').close()">取消</button></dialog>
 <dialog class="work-dialog" id="previewRestoreDialog" aria-labelledby="previewRestoreTitle">
@@ -870,6 +915,7 @@ function showGate(next,message='',conflict=false){
  $('#previewConfirm').hidden=next!=='setup';
  $('#previewHint').hidden=next!=='setup';
  $('#previewPasswordAgain').required=next==='setup';
+ $('#previewPassword').autocomplete=next==='setup'?'new-password':'current-password';
  $('#previewAgainLabel').hidden=next!=='setup';
  $('#previewCancel').hidden=next!=='setup';
  $('#previewSubmit').textContent=next==='setup'?'設定してロック':'解除する';
@@ -891,22 +937,16 @@ function enter(raw,session){
  render();
  if(blocked)alert('既存の記録を読み込めません。上書きを停止しています。書き出して保存するか、正しいバックアップを復元してください。');
 }
-let firstLaunch=true;
 async function bootPreview(){
  showGate('checking');
  try{
   const info=await recordStore.probe();
-  if(info.mode==='locked'){showGate('locked','',info.conflict);firstLaunch=false;return}
+  if(info.mode==='locked'){showGate('locked','',info.conflict);return}
   enter(info.raw,null);
-  if(firstLaunch&&!blocked)startLaunch();
-  firstLaunch=false;
  }catch(e){showGate('error','記録は変更していません。 '+e.message)}
 }
 function clearApp(){
  generation++;S=null;stableData=null;vaultState=null;expectedRaw=null;
- clearTimeout(launchTimer);clearTimeout(launchExit);
- $('#idealStartup').hidden=true;$('#idealStartup').classList.remove('is-leaving');
- for(const sel of launchPanels)$(sel).inert=false;
  reviewDate=today();tab='STATUS';pendingQuestImport=[];pendingVideoImport=null;questImportText='';
  questMotionCurrent?.clear();
  document.querySelectorAll('.rewardToast').forEach(el=>el.remove());
@@ -1140,9 +1180,10 @@ function scheduleDayTick(){
  dayRefreshTimer=setTimeout(()=>{updateVisibleDay();scheduleDayTick()},86400000-sinceJstMidnight+100);
 }
 function go(t){captureReview();syncDay();tab=t;render();scrollTo(0,0)}function rank(l){return l===100?10:Math.floor(l/10)}const rankMetals=['#e0e9ff','#e1a574','#8ad3ad','#f1aa82','#8fbefa','#e9989c','#d9acec','#adabff','#7ed8de','#f5e3a1','#ffcc61'];
-const rankSymbols=["M32 20 44 32 32 44 20 32Z M32 27 37 32 32 37 27 32Z","M32 20 43 26 43 38 32 44 21 38 21 26Z M26 34 32 28 38 34","M20 24 32 29 44 24 44 31 32 37 20 31Z M22 36 32 41 42 36","M32 19 35 28 44 32 35 36 32 45 29 36 20 32 29 28Z","M24 21H40L45 29 32 45 19 29Z M19 29H45 M27 21 25 29 32 45 39 29 37 21","M23 23 32 19 41 23V33C41 38 37 42 32 45 27 42 23 38 23 33Z M27 32 31 36 37 28","M21 24 27 31 32 21 37 31 43 24 40 41H24Z M25 36H39","M33 19 22 34H31L30 45 42 29H33Z","M32 19 36 27 45 28 39 34 40 43 32 39 24 43 25 34 19 28 28 27Z","M32 20V16 M32 48V44 M20 32H16 M48 32H44 M23 23 20 20 M44 44 41 41 M23 41 20 44 M44 20 41 23 M32 24A8 8 0 1 0 32 40 8 8 0 0 0 32 24Z","M20 23 26 29 32 20 38 29 44 23 41 39H23Z M24 43H40 M32 29 35 33 32 37 29 33Z"];
+const individualRankArt=[["M32,3 57,27 60,32 57,37 32,61 7,37 4,32 7,27Z","M32,7.93 52.75,27.85 55.24,32 52.75,36.15 32,56.07 11.25,36.15 8.76,32 11.25,27.85Z","M32,11.41 49.75,28.45 51.88,32 49.75,35.55 32,52.59 14.25,35.55 12.12,32 14.25,28.45Z","M32,4.74 55.5,27.3 58.32,32 55.5,36.7 32,59.26 8.5,36.7 5.68,32 8.5,27.3Z","M32 19Q34 28 43 32Q34 34 32 45Q30 34 21 32Q30 29 32 19Z","M32 10v4M32 50v4","polygon(50.000% 4.688%,89.062% 42.188%,93.750% 50.000%,89.062% 57.812%,50.000% 95.312%,10.938% 57.812%,6.250% 50.000%,10.938% 42.188%)"],["M15,6 49,6 57,14 57,52 50,59 14,59 7,52 7,14Z","M17.89,10.42 46.11,10.42 52.75,17.06 52.75,48.6 46.94,54.41 17.06,54.41 11.25,48.6 11.25,17.06Z","M19.93,13.54 44.07,13.54 49.75,19.22 49.75,46.2 44.78,51.17 19.22,51.17 14.25,46.2 14.25,19.22Z","M16.02,7.56 47.98,7.56 55.5,15.08 55.5,50.8 48.92,57.38 15.08,57.38 8.5,50.8 8.5,15.08Z","M32 26Q26 20 20 23v18q7-3 12 3q5-6 12-3V23q-6-3-12 3v18","M14 17h3m30 0h3m-36 31h3m30 0h3","polygon(23.438% 9.375%,76.562% 9.375%,89.062% 21.875%,89.062% 81.250%,78.125% 92.188%,21.875% 92.188%,10.938% 81.250%,10.938% 21.875%)"],["M9,10 55,10 56,27 51,44 42,54 32,61 22,54 13,44 8,27Z","M12.91,13.74 51.09,13.74 51.92,27.85 47.77,41.96 40.3,50.26 32,56.07 23.7,50.26 16.23,41.96 12.08,27.85Z","M15.67,16.38 48.33,16.38 49.04,28.45 45.49,40.52 39.1,47.62 32,52.59 24.9,47.62 18.51,40.52 14.96,28.45Z","M10.38,11.32 53.62,11.32 54.56,27.3 49.86,43.28 41.4,52.68 32,59.26 22.6,52.68 14.14,43.28 9.44,27.3Z","m22 28 10 8 10-8M22 36l10 8 10-8","M17 17h30","polygon(14.062% 15.625%,85.938% 15.625%,87.500% 42.188%,79.688% 68.750%,65.625% 84.375%,50.000% 95.312%,34.375% 84.375%,20.312% 68.750%,12.500% 42.188%)"],["M32,3 61,35 53,40 50,48 44,49 32,60 20,49 14,48 11,40 3,35Z","M32,7.93 56.07,34.49 49.43,38.64 46.94,45.28 41.96,46.11 32,55.24 22.04,46.11 17.06,45.28 14.57,38.64 7.93,34.49Z","M32,11.41 52.59,34.13 46.91,37.68 44.78,43.36 40.52,44.07 32,51.88 23.48,44.07 19.22,43.36 17.09,37.68 11.41,34.13Z","M32,4.74 59.26,34.82 51.74,39.52 48.92,47.04 43.28,47.98 32,58.32 20.72,47.98 15.08,47.04 12.26,39.52 4.74,34.82Z","M32 20 44 39 32 34 20 39Z M32 34v12","m12 36 7-8m33 8-7-8","polygon(50.000% 4.688%,95.312% 54.688%,82.812% 62.500%,78.125% 75.000%,68.750% 76.562%,50.000% 93.750%,31.250% 76.562%,21.875% 75.000%,17.188% 62.500%,4.688% 54.688%)"],["M17,6 47,6 61,32 47,58 17,58 3,32Z","M19.55,10.42 44.45,10.42 56.07,32 44.45,53.58 19.55,53.58 7.93,32Z","M21.35,13.54 42.65,13.54 52.59,32 42.65,50.46 21.35,50.46 11.41,32Z","M17.9,7.56 46.1,7.56 59.26,32 46.1,56.44 17.9,56.44 4.74,32Z","M25 23h14l6 8-13 15-13-15Z M19 31h26m-19 0 6 15 6-15","M22 13h20m-20 38h20","polygon(26.562% 9.375%,73.438% 9.375%,95.312% 50.000%,73.438% 90.625%,26.562% 90.625%,4.688% 50.000%)"],["M13,7 51,7 60,17 56,25 56,47 45,57 19,57 8,47 8,25 4,17Z","M16.23,11.25 47.77,11.25 55.24,19.55 51.92,26.19 51.92,44.45 42.79,52.75 21.21,52.75 12.08,44.45 12.08,26.19 8.76,19.55Z","M18.51,14.25 45.49,14.25 51.88,21.35 49.04,27.03 49.04,42.65 41.23,49.75 22.77,49.75 14.96,42.65 14.96,27.03 12.12,21.35Z","M14.14,8.5 49.86,8.5 58.32,17.9 54.56,25.42 54.56,46.1 44.22,55.5 19.78,55.5 9.44,46.1 9.44,25.42 5.68,17.9Z","M41 26a12 12 0 1 0 1 13M32 27v13m-6-7h12","M15 17h34m-27 33h20","polygon(20.312% 10.938%,79.688% 10.938%,93.750% 26.562%,87.500% 39.062%,87.500% 73.438%,70.312% 89.062%,29.688% 89.062%,12.500% 73.438%,12.500% 39.062%,6.250% 26.562%)"],["M32,4 40,8 49,8 52,15 58,18 57,23 61,29 58,36 59,42 51,45 49,52 41,53 32,59 23,53 15,52 13,45 5,42 6,36 3,29 7,23 6,18 12,15 15,8 24,8Z","M32,8.76 38.64,12.08 46.11,12.08 48.6,17.89 53.58,20.38 52.75,24.53 56.07,29.51 53.58,35.32 54.41,40.3 47.77,42.79 46.11,48.6 39.47,49.43 32,54.41 24.53,49.43 17.89,48.6 16.23,42.79 9.59,40.3 10.42,35.32 7.93,29.51 11.25,24.53 10.42,20.38 15.4,17.89 17.89,12.08 25.36,12.08Z","M32,12.12 37.68,14.96 44.07,14.96 46.2,19.93 50.46,22.06 49.75,25.61 52.59,29.87 50.46,34.84 51.17,39.1 45.49,41.23 44.07,46.2 38.39,46.91 32,51.17 25.61,46.91 19.93,46.2 18.51,41.23 12.83,39.1 13.54,34.84 11.41,29.87 14.25,25.61 13.54,22.06 17.8,19.93 19.93,14.96 26.32,14.96Z","M32,5.68 39.52,9.44 47.98,9.44 50.8,16.02 56.44,18.84 55.5,23.54 59.26,29.18 56.44,35.76 57.38,41.4 49.86,44.22 47.98,50.8 40.46,51.74 32,57.38 23.54,51.74 16.02,50.8 14.14,44.22 6.62,41.4 7.56,35.76 4.74,29.18 8.5,23.54 7.56,18.84 13.2,16.02 16.02,9.44 24.48,9.44Z","m20 27 12-7 12 7ZM23 31v12m9-12v12m9-12v12M20 44h24","m11 24 7 4m35-4-7 4m-35 9 7-2m35 2-7-2","polygon(50.000% 6.250%,62.500% 12.500%,76.562% 12.500%,81.250% 23.438%,90.625% 28.125%,89.062% 35.938%,95.312% 45.312%,90.625% 56.250%,92.188% 65.625%,79.688% 70.312%,76.562% 81.250%,64.062% 82.812%,50.000% 92.188%,35.938% 82.812%,23.438% 81.250%,20.312% 70.312%,7.812% 65.625%,9.375% 56.250%,4.688% 45.312%,10.938% 35.938%,9.375% 28.125%,18.750% 23.438%,23.438% 12.500%,37.500% 12.500%)"],["M32,4 41,15 61,11 55,22 62,22 55,32 46,35 46,46 32,59 18,46 18,35 9,32 2,22 9,22 3,11 23,15Z","M32,8.76 39.47,17.89 56.07,14.57 51.09,23.7 56.9,23.7 51.09,32 43.62,34.49 43.62,43.62 32,54.41 20.38,43.62 20.38,34.49 12.91,32 7.1,23.7 12.91,23.7 7.93,14.57 24.53,17.89Z","M32,12.12 38.39,19.93 52.59,17.09 48.33,24.9 53.3,24.9 48.33,32 41.94,34.13 41.94,41.94 32,51.17 22.06,41.94 22.06,34.13 15.67,32 10.7,24.9 15.67,24.9 11.41,17.09 25.61,19.93Z","M32,5.68 40.46,16.02 59.26,12.26 53.62,22.6 60.2,22.6 53.62,32 45.16,34.82 45.16,45.16 32,57.38 18.84,45.16 18.84,34.82 10.38,32 3.8,22.6 10.38,22.6 4.74,12.26 23.54,16.02Z","m24 37 16-15-2 11 4 1-16 9 2-7Z","m8 20 14 3m-7 6 8 2m33-11-14 3m7 6-8 2m-19 15-4 4","polygon(50.000% 6.250%,64.062% 23.438%,95.312% 17.188%,85.938% 34.375%,96.875% 34.375%,85.938% 50.000%,71.875% 54.688%,71.875% 71.875%,50.000% 92.188%,28.125% 71.875%,28.125% 54.688%,14.062% 50.000%,3.125% 34.375%,14.062% 34.375%,4.688% 17.188%,35.938% 23.438%)"],["M32,3 38,8 45,6 49,13 56,15 56,22 61,28 58,34 60,41 54,46 52,53 45,54 39,60 32,57 25,60 19,54 12,53 10,46 4,41 6,34 3,28 8,22 8,15 15,13 19,6 26,8Z","M32,7.93 36.98,12.08 42.79,10.42 46.11,16.23 51.92,17.89 51.92,23.7 56.07,28.68 53.58,33.66 55.24,39.47 50.26,43.62 48.6,49.43 42.79,50.26 37.81,55.24 32,52.75 26.19,55.24 21.21,50.26 15.4,49.43 13.74,43.62 8.76,39.47 10.42,33.66 7.93,28.68 12.08,23.7 12.08,17.89 17.89,16.23 21.21,10.42 27.02,12.08Z","M32,11.41 36.26,14.96 41.23,13.54 44.07,18.51 49.04,19.93 49.04,24.9 52.59,29.16 50.46,33.42 51.88,38.39 47.62,41.94 46.2,46.91 41.23,47.62 36.97,51.88 32,49.75 27.03,51.88 22.77,47.62 17.8,46.91 16.38,41.94 12.12,38.39 13.54,33.42 11.41,29.16 14.96,24.9 14.96,19.93 19.93,18.51 22.77,13.54 27.74,14.96Z","M32,4.74 37.64,9.44 44.22,7.56 47.98,14.14 54.56,16.02 54.56,22.6 59.26,28.24 56.44,33.88 58.32,40.46 52.68,45.16 50.8,51.74 44.22,52.68 38.58,58.32 32,55.5 25.42,58.32 19.78,52.68 13.2,51.74 11.32,45.16 5.68,40.46 7.56,33.88 4.74,28.24 9.44,22.6 9.44,16.02 16.02,14.14 19.78,7.56 26.36,9.44Z","M27 20a13 13 0 1 0 14 20 14 14 0 0 1-14-20Z M39 21v10m-5-5h10","M17 18l2-2m28 2-2-2m-28 28 2 2m28-2-2 2","polygon(50.000% 4.688%,59.375% 12.500%,70.312% 9.375%,76.562% 20.312%,87.500% 23.438%,87.500% 34.375%,95.312% 43.750%,90.625% 53.125%,93.750% 64.062%,84.375% 71.875%,81.250% 82.812%,70.312% 84.375%,60.938% 93.750%,50.000% 89.062%,39.062% 93.750%,29.688% 84.375%,18.750% 82.812%,15.625% 71.875%,6.250% 64.062%,9.375% 53.125%,4.688% 43.750%,12.500% 34.375%,12.500% 23.438%,23.438% 20.312%,29.688% 9.375%,40.625% 12.500%)"],["M32,2 38,10 48,6 51,16 59,17 55,27 62,32 55,38 59,47 50,48 48,58 38,54 32,62 26,54 16,58 14,48 5,47 9,38 2,32 9,27 5,17 14,16 16,6 26,10Z","M32,7.1 36.98,13.74 45.28,10.42 47.77,18.72 54.41,19.55 51.09,27.85 56.9,32 51.09,36.98 54.41,44.45 46.94,45.28 45.28,53.58 36.98,50.26 32,56.9 27.02,50.26 18.72,53.58 17.06,45.28 9.59,44.45 12.91,36.98 7.1,32 12.91,27.85 9.59,19.55 17.06,18.72 18.72,10.42 27.02,13.74Z","M32,10.7 36.26,16.38 43.36,13.54 45.49,20.64 51.17,21.35 48.33,28.45 53.3,32 48.33,36.26 51.17,42.65 44.78,43.36 43.36,50.46 36.26,47.62 32,53.3 27.74,47.62 20.64,50.46 19.22,43.36 12.83,42.65 15.67,36.26 10.7,32 15.67,28.45 12.83,21.35 19.22,20.64 20.64,13.54 27.74,16.38Z","M32,3.8 37.64,11.32 47.04,7.56 49.86,16.96 57.38,17.9 53.62,27.3 60.2,32 53.62,37.64 57.38,46.1 48.92,47.04 47.04,56.44 37.64,52.68 32,60.2 26.36,52.68 16.96,56.44 15.08,47.04 6.62,46.1 10.38,37.64 3.8,32 10.38,27.3 6.62,17.9 15.08,16.96 16.96,7.56 26.36,11.32Z","M32 43q-8-3-13-15l10 5 3-12 3 12 10-5q-5 12-13 15Zm0 0v4","M32 11v5m0 32v5m-21-21h5m32 0h5","polygon(50.000% 3.125%,59.375% 15.625%,75.000% 9.375%,79.688% 25.000%,92.188% 26.562%,85.938% 42.188%,96.875% 50.000%,85.938% 59.375%,92.188% 73.438%,78.125% 75.000%,75.000% 90.625%,59.375% 84.375%,50.000% 96.875%,40.625% 84.375%,25.000% 90.625%,21.875% 75.000%,7.812% 73.438%,14.062% 59.375%,3.125% 50.000%,14.062% 42.188%,7.812% 26.562%,21.875% 25.000%,25.000% 9.375%,40.625% 15.625%)"],["M32,3 41,12 48,7 52,18 60,16 61,30 55,40 54,51 46,57 32,61 18,57 10,51 9,40 3,30 4,16 12,18 16,7 23,12Z","M32,7.93 39.47,15.4 45.28,11.25 48.6,20.38 55.24,18.72 56.07,30.34 51.09,38.64 50.26,47.77 43.62,52.75 32,56.07 20.38,52.75 13.74,47.77 12.91,38.64 7.93,30.34 8.76,18.72 15.4,20.38 18.72,11.25 24.53,15.4Z","M32,11.41 38.39,17.8 43.36,14.25 46.2,22.06 51.88,20.64 52.59,30.58 48.33,37.68 47.62,45.49 41.94,49.75 32,52.59 22.06,49.75 16.38,45.49 15.67,37.68 11.41,30.58 12.12,20.64 17.8,22.06 20.64,14.25 25.61,17.8Z","M32,4.74 40.46,13.2 47.04,8.5 50.8,18.84 58.32,16.96 59.26,30.12 53.62,39.52 52.68,49.86 45.16,55.5 32,59.26 18.84,55.5 11.32,49.86 10.38,39.52 4.74,30.12 5.68,16.96 13.2,18.84 16.96,8.5 23.54,13.2Z","M20 31l7 5 5-9 5 9 7-5-3 13H23Z M25 48h14M32 17v6m-3-3h6","m17 16 4 7m26-7-4 7M15 48l4-3m30 3-4-3","polygon(50.000% 4.688%,64.062% 18.750%,75.000% 10.938%,81.250% 28.125%,93.750% 25.000%,95.312% 46.875%,85.938% 62.500%,84.375% 79.688%,71.875% 89.062%,50.000% 95.312%,28.125% 89.062%,15.625% 79.688%,14.062% 62.500%,4.688% 46.875%,6.250% 25.000%,18.750% 28.125%,25.000% 10.938%,35.938% 18.750%)"]];
 function rankEmblem(r,hero=false){
- return `<span class="rank-emblem ${hero?'rank-emblem--hero':'rank-emblem--mini'}" style="--rank-metal:${rankMetals[r]}" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path class="rank-shell" d="M32 2 53 9 61 24 58 44 45 57 32 62 19 57 6 44 3 24 11 9Z"/><path class="rank-edge" d="M32 6 50 12 57 25 54 42 43 53 32 57 21 53 10 42 7 25 14 12Z"/><circle class="rank-core" cx="32" cy="32" r="19"/><path class="rank-rays" d="M12 22l4-6m36 6-4-6M13 44l5 5m33-5-5 5M27 8l5-2 5 2M27 54l5 2 5-2"/><path class="rank-symbol" d="${rankSymbols[r]}"/></svg></span>`
+ const [shell,rim,core,bevel,symbol,rays,depth]=individualRankArt[r]||individualRankArt[0];
+ return `<span class="rank-emblem rank-emblem--individual ${hero?'rank-emblem--hero':'rank-emblem--mini'}" style="--rank-metal:${rankMetals[r]||rankMetals[0]};--medal-shape:${depth}" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path class="rank-shell" d="${shell}"/><path class="rank-medal-bevel" d="${bevel}"/><path class="rank-edge" d="${rim}"/><path class="rank-core" d="${core}"/><path class="rank-rays" d="${rays}"/><path class="rank-symbol" d="${symbol}"/></svg></span>`
 }
 function rankCollection(c){
  const current=rank(c.level),highest=rank(c.highestLevel);
@@ -1213,8 +1254,16 @@ function questStreak(){
 }
 function homeStreak(){
  const t=questStreak();
- return `<div class="home-streak" aria-label="クエストの連続達成 ${t.current}日"><span>連続達成</span><strong>${t.current}<small> 日</small></strong></div>`;
+ const state=t.doneToday?'今日も達成済み':t.current?'昨日まで継続中':'今日の達成からスタート';
+ return `<section class="home-streak home-streak-header" aria-labelledby="homeStreakLabel">
+  <span class="home-streak-header__emblem" aria-hidden="true">
+   <svg viewBox="0 0 32 32" fill="none" focusable="false"><path d="M16 2.5 27.5 9v14L16 29.5 4.5 23V9Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 17.5c-1.4-4 2.9-4.7 4.6-9 1.2 2.9 1.8 4.3 1.3 6.2 1.1-.6 1.5-1.7 1.8-2.5 1.3 1.6 2.2 3.2 2.2 5.5a6 6 0 1 1-11.9 0c0-.8.1-1.5.4-2.2l1.6 2Z" fill="currentColor"/><path d="M16.2 22.4c1.7 0 2.6-1.1 2.6-2.3 0-1.2-.7-1.9-1.2-2.5 0 1.5-1.7 1.8-1.7 2.7-.6-.3-.8-.8-.9-1.3-.7.7-1 1.2-1 1.8 0 .8.7 1.6 2.2 1.6Z" fill="#282116"/></svg>
+  </span>
+  <div class="home-streak-header__copy"><h2 id="homeStreakLabel">クエストの連続達成</h2><small>${state}</small></div>
+  <strong>${t.current}<small> 日</small></strong>
+ </section>`;
 }
+
 function streakDetails(){
  const t=questStreak();
  return `<div class="streak-metrics"><div><small>現在</small><strong>${t.current} 日</strong></div><div><small>最長</small><strong>${t.max} 日</strong></div></div><p class="streak-note">1日1件以上、クエストを正式確定した日を数えます。${t.doneToday?'今日は達成済みです。':'今日の記録は日付が変わるまで確定できます。'}</p>`;
@@ -1241,7 +1290,7 @@ function menuView(){
  const lines=[['CHARACTERS','理想像と自分の勲章'],['SKILLS','能力・習慣・実績'],['SPECIAL','節目に挑むときだけ'],['VIDEO','おすすめを1日1本'],['HISTORY','月の記録とバックアップ']];
  return `<section class="menu-page" aria-labelledby="app-menu-title"><h2 id="app-menu-title">メニュー</h2><div class="menu-list">${lines.map(([k,sub])=>`<button type="button" onclick="go('${k}')"><span>${tabLabels[k]}<small>${sub}</small></span></button>`).join('')}</div></section>`;
 }
-function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'||menuTabs.includes(tab)?'page':'false');$('#nav').innerHTML=tabs.map(t=>`<button type="button" class="${t===tab?'active':''}" aria-current="${t===tab?'page':'false'}" onclick="go('${t}')">${tabLabels[t]}</button>`).join('');$('#foot').innerHTML=`<div class="row gold"><b>レベル ${S.characters[0].level}</b><b>${S.characters[0].xp} 経験値</b></div>`;let o='',qs=S.quests.filter(q=>q.date===today());if(tab==='STATUS'){o=missionConsole(qs)+card('自分の成長',growthCompact(S.characters[0])+homeBadgeRoadmap(S.characters[0])+homeStreak())+'<div class="home-utilities">'+homeVideo()+homeLatestWeight()+'<details class="dashboard-extra home-help"><summary>使い方</summary>'+quickGuide()+'</details></div>'}if(tab==='MENU'){o=menuView()}if(tab==='VIDEO'){o=dailyVideoView()}if(tab==='CHARACTERS'){const me=S.characters[0];o=card('あなたの成長',player(me)+rankCollection(me))+card('理想像について','<p>5人は最高レベルの理想像です。どの人物を手本にした任務でも、経験値が入るのはプレイヤーだけです。</p>')+S.characters.slice(1).map((_c,i)=>card(nameLabels[i+1],roleModelMarker()+characterIntro(i+1))).join('')+card('あなたの経験値を手動で加算',field('追加する経験値','mx','number')+select('ms',skillLabels)+btn('手動加算','manual()'))}if(tab==='QUESTS'){
+function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'||menuTabs.includes(tab)?'page':'false');$('#nav').innerHTML=tabs.map(t=>`<button type="button" class="${t===tab?'active':''}" aria-current="${t===tab?'page':'false'}" onclick="go('${t}')">${tabLabels[t]}</button>`).join('');$('#foot').innerHTML=`<div class="row gold"><b>レベル ${S.characters[0].level}</b><b>${S.characters[0].xp} 経験値</b></div>`;let o='',qs=S.quests.filter(q=>q.date===today());if(tab==='STATUS'){o=homeStreak()+missionConsole(qs)+card('自分の成長',growthCompact(S.characters[0])+homeBadgeRoadmap(S.characters[0]))+'<div class="home-utilities">'+homeVideo()+homeLatestWeight()+'<details class="dashboard-extra home-help"><summary>使い方</summary>'+quickGuide()+'</details></div>'}if(tab==='MENU'){o=menuView()}if(tab==='VIDEO'){o=dailyVideoView()}if(tab==='CHARACTERS'){const me=S.characters[0];o=card('あなたの成長',player(me)+rankCollection(me))+card('理想像について','<p>5人は最高レベルの理想像です。どの人物を手本にした任務でも、経験値が入るのはプレイヤーだけです。</p>')+S.characters.slice(1).map((_c,i)=>card(nameLabels[i+1],roleModelMarker()+characterIntro(i+1))).join('')+card('あなたの経験値を手動で加算',field('追加する経験値','mx','number')+select('ms',skillLabels)+btn('手動加算','manual()'))}if(tab==='QUESTS'){
  const paste=card('朝のコードを一括登録','<label>届いたコードをここに貼り付け<textarea id="bulk" placeholder="一括登録用テキスト" spellcheck="false"></textarea></label><p><small>登録前に内容を確認できます。すでにある任務は追加しません。</small></p>'+btn('一括登録','bulk()'));
  const log=card('クエスト一覧',questGroups());
  const custom='<details class="custom-quest"><summary>自分のクエストを追加（任意）</summary>'+card('自分で作りたいときだけ','<p>朝のコードだけで進めるなら、この欄は使わなくて大丈夫です。</p>'+field('任務名','qt')+field('経験値','qx','number')+field('日付','qd','date',today())+select('qc',nameLabels)+select('qsk',skillLabels)+'<label><input id="qi" type="checkbox">重要任務</label><label><input id="qa" type="checkbox">条件付きペナルティに同意</label>'+btn('登録','addQuest()'))+'</details>';
@@ -1512,19 +1561,13 @@ function showQuestMotion(id,gain,before,after){
  const timer=setTimeout(()=>effect.clear(),matchMedia('(prefers-reduced-motion: reduce)').matches?1850:1720);
 }
 
-let launchTimer,launchExit;const launchPanels=['header.brand-masthead','#nav','#app','#foot'];
-function dismissLaunch(manual=false){
- const screen=$('#idealStartup');if(screen.hidden||screen.classList.contains('is-leaving'))return;
- clearTimeout(launchTimer);screen.classList.add('is-leaving');
- launchExit=setTimeout(()=>{screen.hidden=true;screen.classList.remove('is-leaving');for(const s of launchPanels)$(s).inert=false;if(manual)$('#nav button.active')?.focus({preventScroll:true})},manual?80:180);
+function beginFromTitle(){
+ const screen=$('#idealStartup');
+ if(screen.hidden)return;
+ screen.hidden=true;
+ void bootPreview();
 }
-function startLaunch(){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.visibilityState==='hidden')return;
- const screen=$('#idealStartup');screen.hidden=false;for(const s of launchPanels)$(s).inert=true;
- launchTimer=setTimeout(dismissLaunch,2000);
- window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!screen.hidden){e.preventDefault();dismissLaunch(true)}});
-}
-void bootPreview();scheduleDayTick();
+scheduleDayTick();
 document.addEventListener('input',rememberFormInput);
 document.addEventListener('change',rememberFormInput);
 window.addEventListener('focus',updateVisibleDay);
