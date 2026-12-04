@@ -490,7 +490,34 @@ dialog::backdrop{background:#08090bd4}
 .home-badge-list>summary:focus-visible{outline:2px solid #e7c994;outline-offset:2px;border-radius:4px}
 .home-badge-list>.rank-collection{margin:0 0 10px}
 @media(max-width:360px){.home-badge-list .rank-tile{grid-template-columns:30px minmax(0,1fr);gap:5px}.home-badge-list .rank-emblem{width:30px}.home-badge-list .rank-tile small{word-break:keep-all;overflow-wrap:normal}}
-</style></head><body><div id="idealStartup" class="ideal-startup" hidden aria-label="起動画面"><div class="ideal-startup__center"><div class="ideal-startup__crest"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+[hidden]{display:none!important}
+#previewGate{max-width:28rem;margin: max(3rem, env(safe-area-inset-top)) auto 2rem;padding:1rem}
+#previewGate label{display:block;margin:.8rem 0}#previewGate input[type=password]{display:block;width:100%}
+#previewNotice{margin:.55rem auto;padding:0 1rem;max-width:70rem;display:flex;justify-content:space-between;gap:.6rem;align-items:center}
+#previewMessage{min-height:1.35em}#previewHint{overflow-wrap:anywhere}
+</style></head><body>
+<section id="previewGate" aria-labelledby="previewTitle">
+<p class="gold">IDEAL SELF</p>
+<h1 id="previewTitle">記録を確認中</h1>
+
+<form id="previewForm" hidden>
+<div id="previewHint" hidden><p>推測されにくい16文字以上のパスフレーズを選んでください。忘れると暗号化した記録は開けません。パスフレーズはこの画面だけに入力してください。</p>
+<p>設定後は起動時とバックグラウンドに移ったときにロックされます。端末外にある以前のバックアップは暗号化されません。</p></div>
+<label>パスフレーズ<input id="previewPassword" type="password" required maxlength="512" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<label id="previewAgainLabel" hidden>パスフレーズ（確認）<input id="previewPasswordAgain" type="password" maxlength="512" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<label id="previewConfirm" hidden><input type="checkbox"> バックアップを保存し、このアプリの別の画面はすべて閉じました</label>
+<button id="previewSubmit" type="submit">解除する</button>
+<button id="previewCancel" type="button" onclick="bootPreview()">戻る</button>
+</form>
+<p id="previewMessage" role="status" aria-live="polite"></p>
+<button id="previewRetry" hidden type="button" onclick="bootPreview()">再確認</button>
+<div id="previewConflict" hidden>
+<p>古い画面で変更された記録も残っています。パスフレーズを入力して、2つの記録を別々に暗号化して書き出せます。どちらも自動で上書きしません。</p>
+<button type="button" onclick="exportConflict('protected')">保護した記録を書き出す</button>
+<button type="button" onclick="exportConflict('legacy')">古い画面の記録を書き出す</button>
+</div>
+<button id="previewExport" hidden type="button" onclick="backup()">暗号化バックアップを書き出す</button>
+</section><div id="previewApp" hidden inert><div id="idealStartup" class="ideal-startup" hidden aria-label="起動画面"><div class="ideal-startup__center"><div class="ideal-startup__crest"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
   <path class="ideal-brand-field" d="M40 3 69 20v40L40 77 11 60V20Z" fill="#121110" stroke="#e8c477" stroke-width="1.6"/>
   <path d="M40 8 64 22v36L40 72 16 58V22Z" fill="none" stroke="#a68243" stroke-width=".85"/>
   <path d="M12 33V21L40 4l27 16M12 55v5l28 16 28-16v-5" fill="none" stroke="#fff0ba" stroke-width="1.4"/>
@@ -504,9 +531,255 @@ dialog::backdrop{background:#08090bd4}
   <path d="M24 24h12v3h-3v26h3v3H24v-3h3V27h-3z" fill="#ffe6a4"/>
   <path d="M57 24 54 29H44v8h8l5 5v9l-5 5H39l3-5h9v-9h-8l-5-5v-8l5-5z" fill="#eac679"/>
   <path d="m40 12 2.5 3-2.5 3-2.5-3zm0 50 2.5 3-2.5 3-2.5-3z" fill="#fff0ba"/>
-</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.3.5</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
+</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.4.0</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
 <dialog id="questImport" class="work-dialog" aria-labelledby="questImportTitle"><h2 id="questImportTitle">一括登録の確認</h2><div id="questImportBody"></div><div class="work-actions"><button type="button" onclick="confirmBulk()">この内容で登録</button><button type="button" onclick="this.closest('dialog').close()">戻る</button></div></dialog>
-<dialog id="transactionEdit" class="work-dialog" aria-labelledby="transactionEditTitle"><h2 id="transactionEditTitle">取引を編集</h2><div id="transactionEditBody"></div><div class="work-actions"><button type="button" onclick="saveTransactionEdit()">変更を保存</button><button type="button" onclick="this.closest('dialog').close()">取り消し</button></div></dialog><dialog id="levelup" aria-labelledby="levelup-title"><h2 id="levelup-title">レベルアップ</h2><div class="levelup-medal"></div><div id="levelmsg"></div><button type="button" onclick="this.closest('dialog').close()">閉じる</button></dialog><dialog id="photoDialog"><h2>画像調整</h2><select id="photoMode" onchange="editMode=this.value;loadPhotoEditor()"><option value="main">大型画像</option><option value="icon">円形アイコン</option></select><div id="photoPreview"></div><label>横位置<input id="photox" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>縦位置<input id="photoy" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>拡大<input id="photoz" type="range" min="1" max="3" step=".05" oninput="previewPhoto()"></label><button onclick="savePhoto()">保存</button> <button onclick="this.closest('dialog').close()">取消</button></dialog><script>
+<dialog id="transactionEdit" class="work-dialog" aria-labelledby="transactionEditTitle"><h2 id="transactionEditTitle">取引を編集</h2><div id="transactionEditBody"></div><div class="work-actions"><button type="button" onclick="saveTransactionEdit()">変更を保存</button><button type="button" onclick="this.closest('dialog').close()">取り消し</button></div></dialog><dialog id="levelup" aria-labelledby="levelup-title"><h2 id="levelup-title">レベルアップ</h2><div class="levelup-medal"></div><div id="levelmsg"></div><button type="button" onclick="this.closest('dialog').close()">閉じる</button></dialog><dialog id="photoDialog"><h2>画像調整</h2><select id="photoMode" onchange="editMode=this.value;loadPhotoEditor()"><option value="main">大型画像</option><option value="icon">円形アイコン</option></select><div id="photoPreview"></div><label>横位置<input id="photox" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>縦位置<input id="photoy" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>拡大<input id="photoz" type="range" min="1" max="3" step=".05" oninput="previewPhoto()"></label><button onclick="savePhoto()">保存</button> <button onclick="this.closest('dialog').close()">取消</button></dialog>
+<dialog class="work-dialog" id="previewRestoreDialog" aria-labelledby="previewRestoreTitle">
+<h2 id="previewRestoreTitle">バックアップを復元</h2>
+<p>内容を確認してから復元します。暗号化されていないバックアップの場合、パスフレーズは入力不要です。</p>
+<form id="previewRestoreForm">
+<label>バックアップファイル<input id="previewRestoreFile" type="file" accept=".json,application/json" required></label>
+<label>暗号化バックアップのパスフレーズ<input id="previewRestorePassword" type="password" maxlength="512" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<p id="previewRestoreStatus" role="status" aria-live="polite"></p>
+<div class="work-actions"><button id="previewRestoreSubmit" type="submit">内容を確認</button><button type="button" onclick="this.closest('dialog').close()">戻る</button></div>
+</form></dialog>
+</div><script>
+// Standalone primitive only; no persistence, network, DOM, or dependency access.
+const IdealVaultCrypto = (() => {
+ const version=1, iterations=600000, kind='ideal-self-vault', maxCipherBytes=8*1024*1024+16;
+ const enc=new TextEncoder(), dec=new TextDecoder('utf-8',{fatal:true});
+ const aad=enc.encode(kind+':v1:PBKDF2-SHA256:600000:AES-256-GCM');
+ const random=n=>globalThis.crypto.getRandomValues(new Uint8Array(n));
+ function b64(bytes){
+  const chunks=[];
+  for(let i=0;i<bytes.length;i+=8192)chunks.push(String.fromCharCode(...bytes.subarray(i,i+8192)));
+  return btoa(chunks.join(''));
+ }
+ function unb64(s,max,exact){
+  if(typeof s!=='string'||s.length>Math.ceil(max/3)*4||s.length%4||
+    !/^[A-Za-z0-9+/]*={0,2}$/.test(s))throw Error('保護データの形式が不正です');
+  const raw=atob(s);
+  if(raw.length>max||(exact!==undefined&&raw.length!==exact)||btoa(raw)!==s)throw Error('保護データの形式が不正です');
+  return Uint8Array.from(raw,c=>c.charCodeAt(0));
+ }
+ function read(raw){
+  if(typeof raw!=='string'||raw.length>Math.ceil(maxCipherBytes/3)*4+1024)throw Error('保護データの形式が不正です');
+  const h=JSON.parse(raw);
+  if(!h||typeof h!=='object'||Array.isArray(h)||Object.keys(h).sort().join(',')!=='ciphertext,iv,kind,salt,version'||
+    h.kind!==kind||h.version!==version)throw Error('未対応の保護データです');
+  const salt=unb64(h.salt,16,16), iv=unb64(h.iv,12,12), ciphertext=unb64(h.ciphertext,maxCipherBytes);
+  if(ciphertext.byteLength<=16)throw Error('保護データの形式が不正です');
+  return {salt,iv,ciphertext};
+ }
+ function validateForSetup(p){
+  if(typeof p!=='string'||p.length>512||[...p.trim()].length<16||
+    /^[\d\s]+$/u.test(p)||new Set([...p.trim()]).size<5)
+   throw Error('数字だけは使わず、推測されにくい16文字以上のパスフレーズを選んでください');
+ }
+ async function derive(p,salt){
+  if(typeof p!=='string'||!p.length||p.length>512)throw Error('パスフレーズを確認してください');
+  const bytes=enc.encode(p);
+  let input;
+  try{input=await crypto.subtle.importKey('raw',bytes,'PBKDF2',false,['deriveKey'])}
+  finally{bytes.fill(0)}
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations,hash:'SHA-256'},input,
+   {name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ }
+ function session(key,salt){
+  return Object.freeze({
+   async seal(plaintext){
+    if(typeof plaintext!=='string'||!plaintext.length)throw Error('保存データの形式が不正です');
+    const bytes=enc.encode(plaintext);
+    if(bytes.length>maxCipherBytes-16){bytes.fill(0);throw Error('記録のサイズが上限を超えています')}
+    const iv=random(12);
+    try{
+     const ciphertext=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad,tagLength:128},key,bytes));
+     return JSON.stringify({kind,version,salt:b64(salt),iv:b64(iv),ciphertext:b64(ciphertext)});
+    }finally{bytes.fill(0)}
+   }
+  });
+ }
+ return Object.freeze({
+  validateForSetup,
+  async create(p){
+   validateForSetup(p);
+   const salt=random(16);
+   return session(await derive(p,salt),salt);
+  },
+  async unlock(raw,p){
+   const {salt,iv,ciphertext}=read(raw);
+   const key=await derive(p,salt);
+   let bytes;
+   try{
+    bytes=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:aad,tagLength:128},key,ciphertext));
+    return {plaintext:dec.decode(bytes),session:session(key,salt)};
+   }catch{throw Error('パスフレーズが違うか、保護データが破損しています')}
+   finally{bytes?.fill(0)}
+  }
+ });
+})();
+// Local integration candidate. Do not load into the live app yet.
+function createIdealRecordStore(validate) {
+ const legacy='idealSelfData', marker='[IDEAL SELF: encrypted records v1]';
+ const dbName='ideal-self-encrypted-v1', lockName='ideal-self-record-writer-v1';
+ const incompatible=()=>Error('保護記録を確認できません。上書きは行いません。');
+ const conflict=()=>Object.assign(Error('別の画面が記録を変更しました。両方の記録を保持しています。'),{code:'record-conflict'});
+ const legacyRaw=()=>localStorage.getItem(legacy);
+ const writer=fn=>{
+   if(!globalThis.isSecureContext||!navigator.locks?.request) throw Error('この端末では安全な保存に必要な機能を利用できません。');
+   return navigator.locks.request(lockName,fn);
+ };
+ async function db(){
+  return new Promise((resolve,reject)=>{
+   let blocked=false;
+   const req=indexedDB.open(dbName,1);
+   req.onupgradeneeded=()=>{if(blocked)req.transaction.abort();else req.result.createObjectStore('records')};
+   req.onerror=()=>reject(req.error);
+   req.onblocked=()=>{blocked=true;reject(incompatible())};
+   req.onsuccess=()=>{const d=req.result;if(blocked)d.close();else {d.onversionchange=()=>d.close();resolve(d)}};
+  });
+ }
+ function check(r){
+  if(r!==null&&(!r||r.format!==1||!['staged','active'].includes(r.phase)
+     ||!Number.isSafeInteger(r.revision)||r.revision<1||typeof r.raw!=='string'))throw incompatible();
+  return r;
+ }
+ function checkedRaw(raw){
+  if(typeof raw!=='string')throw incompatible();
+  validate(JSON.parse(raw));
+  return raw;
+ }
+ async function transact(update){
+  const d=await db();
+  try{
+   return await new Promise((resolve,reject)=>{
+    let t;
+    if(update) {
+     try{t=d.transaction('records','readwrite',{durability:'strict'})}
+     catch(e){if(!(e instanceof TypeError))throw e;t=d.transaction('records','readwrite')}
+    }else t=d.transaction('records','readonly');
+    const s=t.objectStore('records'), get=s.get('current');
+    let result,reason;
+    get.onsuccess=()=>{
+     try{
+      if(get.result===null)throw incompatible();
+      const old=check(get.result===undefined?null:get.result);
+      result=update?update(old):old;
+      if(update)s.put(check(result),'current');
+     }catch(e){reason=e;t.abort()}
+    };
+    t.oncomplete=()=>resolve(result);
+    t.onabort=()=>reject(reason??t.error??incompatible());
+   });
+  }finally{d.close()}
+ }
+ const next=(prior,phase,raw)=>({format:1,revision:(prior?.revision??0)+1,phase,raw});
+ const same=(a,b)=>a===null||b===null?a===b:a.format===b.format&&a.revision===b.revision&&a.phase===b.phase&&a.raw===b.raw;
+ const cas=(prior,value)=>transact(current=>{if(!same(current,prior))throw conflict();return value});
+ const state=(record,session,raw,legacyConflict=false)=>Object.freeze({record,session,raw,legacyConflict});
+ async function probe(){
+  const r=await transact();
+  const raw=legacyRaw();
+  if(r)return {mode:'locked',phase:r.phase,conflict:r.phase==='active'&&raw!==null&&raw!==marker};
+  if(raw===marker)throw incompatible();
+  return {mode:'plain',raw};
+ }
+ function commitPlain(previous,raw){
+  checkedRaw(raw);
+  return writer(async()=>{
+   if(await transact()||legacyRaw()!==previous||previous===marker)throw conflict();
+   localStorage.setItem(legacy,raw);
+   if(legacyRaw()!==raw)throw conflict();
+   return raw;
+  });
+ }
+ async function finish(r,session,payload){
+  if(!payload||payload.kind!=='ideal-self-migration'||!Object.hasOwn(payload,'source'))throw incompatible();
+  const {source,raw}=payload;
+  if(source!==null)checkedRaw(source);
+  checkedRaw(raw);
+  if(source!==null&&source!==raw)throw incompatible();
+  const sealed=await session.seal(raw);
+  const before=legacyRaw();
+  if(before!==marker&&before!==source)throw conflict();
+  if(before!==marker)localStorage.setItem(legacy,marker);
+  if(legacyRaw()!==marker)throw conflict();
+  const updated=await cas(r,next(r,'active',sealed));
+  return state(updated,session,raw,legacyRaw()!==marker);
+ }
+ function enable(password,previous,emptyRaw){
+  return writer(async()=>{
+   if(await transact()||legacyRaw()!==previous||previous===marker)throw conflict();
+   const raw=checkedRaw(previous??emptyRaw);
+   const session=await IdealVaultCrypto.create(password);
+   // A non-empty record need only be represented once inside the staged ciphertext.
+   const packed=JSON.stringify({kind:'ideal-self-migration',source:previous,empty:previous===null?raw:null});
+   const sealed=await session.seal(packed);
+   const verified=await IdealVaultCrypto.unlock(sealed,password);
+   if(verified.plaintext!==packed||legacyRaw()!==previous)throw conflict();
+   const r=await cas(null,next(null,'staged',sealed));
+   return finish(r,session,{kind:'ideal-self-migration',source:previous,raw});
+  });
+ }
+ function unlock(password){
+  return writer(async()=>{
+   const r=await transact();
+   if(!r)throw incompatible();
+   const {plaintext,session}=await IdealVaultCrypto.unlock(r.raw,password);
+   if(r.phase==='staged'){
+    const p=JSON.parse(plaintext);
+    if(!p||!Object.hasOwn(p,'source')||!Object.hasOwn(p,'empty')||(p.source!==null&&p.empty!==null))throw incompatible();
+    const finished=await finish(r,session,{kind:p.kind,source:p.source,raw:p.source??p.empty});
+    if(finished.legacyConflict)throw conflict();
+    return finished;
+   }
+   if(legacyRaw()!==marker)throw conflict();
+   return state(r,session,checkedRaw(plaintext));
+  });
+ }
+ function commitProtected(previous,raw){
+  checkedRaw(raw);
+  return writer(async()=>{
+   if(legacyRaw()!==marker)throw conflict();
+   const sealed=await previous.session.seal(raw);
+   if(legacyRaw()!==marker)throw conflict();
+   const r=await cas(previous.record,next(previous.record,'active',sealed));
+   return state(r,previous.session,raw,legacyRaw()!==marker);
+  });
+ }
+ async function exportProtected(){
+  const r=await transact();
+  if(!r||r.phase!=='active')throw incompatible();
+  return r.raw;
+ }
+ async function inspectBackup(ciphertext,password){
+  const snapshot=await IdealVaultCrypto.unlock(ciphertext,password);
+  return checkedRaw(snapshot.plaintext);
+ }
+ async function restoreToEmpty(ciphertext,previousPassword,newPassword){
+  const raw=await inspectBackup(ciphertext,previousPassword);
+  return enable(newPassword,null,raw);
+ }
+ function sealConflictCopy(password,which){
+  if(!['protected','legacy'].includes(which))throw incompatible();
+  return writer(async()=>{
+   const previous=await transact(), unprotected=legacyRaw();
+   if(!previous||unprotected===marker||unprotected===null)throw incompatible();
+   const {plaintext,session}=await IdealVaultCrypto.unlock(previous.raw,password);
+   let raw=plaintext;
+   if(previous.phase==='staged'){
+    const stored=JSON.parse(plaintext);
+    if(!stored||stored.kind!=='ideal-self-migration')throw incompatible();
+    raw=stored.source??stored.empty;
+   }
+   const encrypted=await session.seal(checkedRaw(which==='legacy'?unprotected:raw));
+   if(legacyRaw()!==unprotected||!same(await transact(),previous))throw conflict();
+   return encrypted;
+  });
+ }
+ return Object.freeze({probe,commitPlain,enable,unlock,commitProtected,exportProtected,inspectBackup,restoreToEmpty,sealConflictCopy});
+}
+</script><script>
 const $=s=>document.querySelector(s),today=()=>new Date(Date.now()+32400000).toISOString().slice(0,10),names=['PLAYER','GACKT','氷室京介','JOHN WICK','L','五条悟'],skills=['DISCIPLINE','INTELLIGENCE','PHYSICAL','CHARISMA','AESTHETIC','MENTAL'],ranks=['NOVICE','APPRENTICE','WARRIOR','ELITE','EXPERT','MASTER','GRAND MASTER','ASCENDANT','MYTHIC','IMMORTAL','LEGEND'],marks=['◇','⬡','⚔','✦','◆','♜','♛','⚡','★','☀','♚'],tabs=['STATUS','QUESTS','REVIEW','FINANCE'];const menuTabs=['CHARACTERS','SKILLS','SPECIAL','HISTORY','VIDEO'];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2),validDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&!isNaN(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x,positive=x=>Number.isSafeInteger(x)&&x>0;
 const tabLabels={STATUS:'ホーム',CHARACTERS:'理想像',QUESTS:'クエスト',REVIEW:'振り返り',SKILLS:'スキル',SPECIAL:'特別任務',FINANCE:'家計',HISTORY:'履歴・設定',MENU:'メニュー',VIDEO:'今日の動画'};
@@ -522,17 +795,249 @@ const displaySkill=k=>skillLabels[skills.indexOf(k)]??k;
 const displayDetail=e=>e.type==='ACHIEVEMENT'?displayLabel(awardLabels,e.detail):e.type==='XP'||e.type==='PENALTY'?String(e.detail??'').replace(/ XP$/,' 経験値'):e.detail;
 function fresh(){return {schemaVersion:4,characters:names.map(name=>({name,xp:0,level:1,badges:[]})),skills:Object.fromEntries(skills.map(s=>[s,0])),quests:[],special:[],transactions:[],debts:['メルカード','メルカリ借入','PayPayカード','三井住友カード'].map(name=>({name,balance:null})),events:[],streaks:{},titles:[],achievements:[],equippedTitle:'',settings:{dailyBudget:1000},penalties:[],reviews:{},created:today()}}
 function migrate(d){if(!d||!Array.isArray(d.characters)||d.characters.length!==6||!Array.isArray(d.quests)||d.characters.some(c=>!Number.isSafeInteger(c.xp)||c.xp<0))throw Error('データ形式が不正です');let s={...fresh(),...d};for(const k of ['quests','special','transactions','debts','events','titles','achievements','penalties'])if(!Array.isArray(s[k]))throw Error(k);s.settings={dailyBudget:1000,...s.settings};s.quests.forEach(q=>{if(!positive(q.xp)||!Number.isInteger(q.char)||!names[q.char]||!skills.includes(q.skill)||!validDate(q.date))throw Error('クエスト形式が不正です');q.id=q.id||uid();q.status=q.done||q.status==='confirmed'?'confirmed':q.status==='pending'?'pending':'open'});s.special.forEach(q=>{q.id=q.id||uid();q.status=q.done||q.status==='confirmed'?'confirmed':q.status==='pending'?'pending':'open'});s.schemaVersion=4;return s}
-let S,blocked=false,expectedRaw=null;try{expectedRaw=localStorage.getItem('idealSelfData');S=expectedRaw?migrate(JSON.parse(expectedRaw)):fresh()}catch(e){S=fresh();blocked=true;alert('既存データを読み込めません。上書きを停止しました。「履歴・設定」からバックアップを復元してください。')}
-let stableData=JSON.stringify(S);let rewardCount=S.achievements.length,titleCount=S.titles.length;let tab='STATUS',reviewDate=today();const need=l=>Math.ceil(l/10)*100;function progress(c){let x=c.xp,l=1;while(l<100&&x>=need(l)){x-=need(l);l++}return {l,x,n:need(l)}}function sync(){S.characters.forEach(c=>{c.level=progress(c).l;c.highestLevel=Math.max(c.highestLevel||1,c.level)})}function persist(){
- if(localStorage.getItem('idealSelfData')!==expectedRaw)throw Error('別の画面で記録が更新されています。この画面を開き直してからやり直してください。');
- sync();autoRewards();let next=JSON.stringify(S);
- localStorage.setItem('idealSelfData',next);expectedRaw=next;stableData=next;
+const recordStore=createIdealRecordStore(validateBackup);
+const shell=$('#previewApp'), gate=$('#previewGate');
+const canBroadcast=typeof BroadcastChannel==='function';
+const channel=canBroadcast?new BroadcastChannel('ideal-self-protected-writes-v1'):null;
+let S=null, stableData=null, expectedRaw=null, vaultState=null, blocked=false;
+let rewardCount=0,titleCount=0,tab='STATUS',reviewDate=today(),opening=false,busy=false,lockPending=false,mode='checking';
+let generation=0;
+const getMessage=()=>$('#previewMessage');
+function statusMessage(s){getMessage().textContent=s}
+const appVisible=()=>mode==='plain'||mode==='unlocked';
+function showGate(next,message='',conflict=false){
+ mode=next;shell.inert=true;shell.hidden=true;gate.hidden=false;
+ $('#previewTitle').textContent={checking:'記録を確認中',locked:'IDEAL SELF はロック中',setup:'パスワードを設定',error:'記録を開けません'}[next];
+ $('#previewForm').hidden=!['setup','locked'].includes(next);
+ $('#previewConfirm').hidden=next!=='setup';
+ $('#previewHint').hidden=next!=='setup';
+ $('#previewPasswordAgain').required=next==='setup';
+ $('#previewAgainLabel').hidden=next!=='setup';
+ $('#previewCancel').hidden=next!=='setup';
+ $('#previewSubmit').textContent=next==='setup'?'設定してロック':'解除する';
+ $('#previewRetry').hidden=next!=='error';
+ $('#previewExport').hidden=next==='checking'||next==='setup'||conflict;
+ $('#previewConflict').hidden=!conflict;
+ $('#previewPassword').value='';$('#previewPasswordAgain').value='';$('#previewConfirm input').checked=false;
+ statusMessage(message);
 }
-function save(){
- if(blocked){S=JSON.parse(stableData);render();alert('保存停止中：履歴・設定からバックアップを復元してください。');return false}
- try{persist()}catch(e){S=JSON.parse(stableData);render();alert('保存できませんでした。今回の変更は反映していません。\n'+e.message);return false}
- render();rewardNotice();return true
-}function event(type,who,detail,amount,questDate){S.events.unshift({date:today(),type,who,detail,amount,questDate})}function award(i,x,s){S.characters[i].xp+=x;if(s)S.skills[s]=(S.skills[s]||0)+x;event('XP',names[i],'+'+x+' XP',x)}
+function enter(raw,session){
+ let next;blocked=false;
+ try{next=raw===null?fresh():validateBackup(JSON.parse(raw))}
+ catch(e){if(session)throw e;next=fresh();blocked=true}
+ S=next;vaultState=session;expectedRaw=session?null:raw;stableData=JSON.stringify(next);
+ rewardCount=next.achievements.length;titleCount=next.titles.length;
+ mode=session?'unlocked':'plain';
+ tab='STATUS';reviewDate=today();
+ gate.hidden=true;shell.inert=false;shell.hidden=false;
+ render();
+ if(blocked)alert('既存の記録を読み込めません。上書きを停止しています。書き出して保存するか、正しいバックアップを復元してください。');
+}
+let firstLaunch=true;
+async function bootPreview(){
+ showGate('checking');
+ try{
+  const info=await recordStore.probe();
+  if(info.mode==='locked'){showGate('locked','',info.conflict);firstLaunch=false;return}
+  enter(info.raw,null);
+  if(firstLaunch&&!blocked)startLaunch();
+  firstLaunch=false;
+ }catch(e){showGate('error','記録は変更していません。 '+e.message)}
+}
+function clearApp(){
+ generation++;S=null;stableData=null;vaultState=null;expectedRaw=null;
+ clearTimeout(launchTimer);clearTimeout(launchExit);
+ $('#idealStartup').hidden=true;$('#idealStartup').classList.remove('is-leaving');
+ for(const sel of launchPanels)$(sel).inert=false;
+ reviewDate=today();tab='STATUS';pendingQuestImport=[];pendingVideoImport=null;questImportText='';
+ questMotionCurrent?.clear();
+ document.querySelectorAll('.rewardToast').forEach(el=>el.remove());
+ for(const o of [drafts,formDrafts])for(const k of Object.keys(o))delete o[k];
+ shell.querySelectorAll('dialog[open]').forEach(d=>d.close());
+ for(const sel of ['#app','#nav','#foot','#questImportBody','#transactionEditBody','#photoPreview','#levelmsg','.levelup-medal'])$(sel).replaceChildren();
+}
+function requestLock(){
+ if(mode==='setup'&&!opening){bootPreview();return}
+ if(busy||opening){lockPending=true;shell.hidden=true;shell.inert=true;return}
+ if(mode!=='unlocked')return;
+ clearApp();showGate('locked');lockPending=false;
+}
+function closeIfPending(){
+ if(lockPending&&!busy&&!opening){
+  lockPending=false;
+  if(mode==='unlocked')requestLock();
+  else if(mode==='plain')void bootPreview();
+ }
+}
+function action(){
+ if(mode==='unlocked'){requestLock();return}
+ if(mode==='plain'&&!busy&&!blocked)showGate('setup');
+ else if(blocked)alert('正常なバックアップを復元してから設定してください。');
+}
+$('#previewForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(opening)return;
+ const setup=mode==='setup', pw=$('#previewPassword').value;
+ if(setup&&(!$('#previewConfirm input').checked||pw!==$('#previewPasswordAgain').value)){
+  statusMessage('同じパスフレーズを2回入力し、確認欄にチェックを入れてください。');return;
+ }
+ if(!setup&&mode!=='locked')return;
+ opening=true;$('#previewSubmit').disabled=true;$('#previewCancel').disabled=true;
+ $('#previewPassword').value='';$('#previewPasswordAgain').value='';statusMessage('確認しています…');
+ try{
+  if(setup){
+   const result=await recordStore.enable(pw,expectedRaw,stableData);
+   channel?.postMessage('enabled');
+   clearApp();showGate('locked',result.legacyConflict?'古い画面からの書き込みを検出しました。':'ロックを設定しました。',result.legacyConflict);
+  }else{
+   const result=await recordStore.unlock(pw);
+   if(result.legacyConflict||lockPending||document.visibilityState==='hidden')showGate('locked');
+   else enter(result.raw,result);
+  }
+ }catch(err){
+  let check;
+  try{check=await recordStore.probe()}catch{}
+  if(check?.mode==='locked'){
+   clearApp();showGate('locked',err.message,check.conflict||err.code==='record-conflict');
+  }else if(setup&&check?.mode==='plain'){
+   showGate('setup',err.message);
+  }else {clearApp();showGate('error',err.message)}
+ }finally{
+  opening=false;$('#previewSubmit').disabled=false;$('#previewCancel').disabled=false;closeIfPending();
+ }
+});
+const backupLabel='ideal-self-encrypted-backup-v1';
+function downloadPreview(raw,protectedFile,suffix=''){
+ if(protectedFile)raw=JSON.stringify({type:backupLabel,payload:raw});
+ const u=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');
+ a.href=u;a.download='ideal-self-'+(protectedFile?'encrypted':'plain')+suffix+'-'+today()+'.json';
+ a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+async function backup(){
+ try{
+  if(mode==='plain'){
+   if(!confirm('暗号化されていないバックアップです。共有せず、安全な場所に保管してください。書き出しますか？'))return;
+   downloadPreview(blocked?expectedRaw:stableData,false);
+  }else downloadPreview(await recordStore.exportProtected(),true);
+ }catch(e){if(appVisible())alert('書き出し失敗：'+e.message);else statusMessage('暗号化されたバックアップがありません。')}
+}
+async function persist(){
+ sync();autoRewards();
+ const raw=JSON.stringify(S);
+ if(mode==='unlocked'&&vaultState){
+  vaultState=await recordStore.commitProtected(vaultState,raw);
+  if(vaultState.legacyConflict)lockPending=true;
+  channel?.postMessage('saved');
+ }else if(mode==='plain')expectedRaw=await recordStore.commitPlain(expectedRaw,raw);
+ else throw Error('ロック解除が必要です。');
+ stableData=raw;
+}
+async function save(){
+ if(!appVisible()||busy)return false;
+ if(blocked){S=JSON.parse(stableData);render();alert('保存を停止しています。正しいバックアップを復元してください。');return false}
+ busy=true;shell.inert=true;
+ const mine=generation;
+ try{
+  await persist();
+  if(lockPending||mine!==generation)return false;
+  render();rewardNotice();return true;
+ }catch(e){
+  if(mine===generation&&S&&!lockPending){
+   S=JSON.parse(stableData);render();
+   alert('保存できませんでした。今回の変更は反映していません。\n'+e.message);
+  }
+  return false;
+ }finally{busy=false;if(appVisible())shell.inert=false;closeIfPending()}
+}
+function refreshIfChanged(){
+ if(mode==='unlocked')requestLock();
+ else if((mode==='plain'||mode==='setup')&&!opening&&!busy){
+  ++generation;bootPreview();
+ }else if(mode==='plain'&&busy){lockPending=true}
+}
+channel?.addEventListener('message',refreshIfChanged);
+window.addEventListener('storage',e=>{if(e.key==='idealSelfData'&&(mode==='unlocked'||e.newValue==='[IDEAL SELF: encrypted records v1]'))refreshIfChanged()});
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden'&&(mode==='unlocked'||(mode==='locked'&&opening)))requestLock();
+});
+window.addEventListener('pagehide',()=>{if(mode==='unlocked'||opening)requestLock()});
+window.addEventListener('pageshow',e=>{if(e.persisted&&mode==='unlocked')requestLock()});
+
+const restoreDialog=$('#previewRestoreDialog'),restoreForm=$('#previewRestoreForm');
+let restoreEpoch=0;
+function openPreviewRestore(){
+ if(!appVisible())return;
+ if(!busy&&!restoreDialog.open){
+  restoreForm.reset();$('#previewRestoreStatus').textContent='';restoreDialog.showModal();
+ }
+}
+restoreDialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+restoreDialog.addEventListener('close',()=>{restoreEpoch++;restoreForm.reset();$('#previewRestoreStatus').textContent=''});
+restoreForm.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!appVisible()||busy||!restoreDialog.open)return;
+ const file=$('#previewRestoreFile').files?.[0], password=$('#previewRestorePassword').value;
+ $('#previewRestorePassword').value='';
+ const out=$('#previewRestoreStatus');
+ if(!file||file.size>12*1024*1024){out.textContent='12 MB以内のバックアップファイルを選んでください。';return}
+ const mine=++restoreEpoch, lockGeneration=generation;
+ const controls=[...restoreForm.querySelectorAll('input,button')];
+ for(const el of controls)el.disabled=true;
+ busy=true;
+ out.textContent='バックアップを確認中…';
+ let committing=false;
+ try{
+  const parsed=JSON.parse(await file.text());
+  const encrypted=parsed?.type===backupLabel;
+  if(encrypted&&typeof parsed.payload!=='string')throw Error('暗号化バックアップの形式が不正です。');
+  if(encrypted&&mode==='plain'&&expectedRaw!==null)throw Error('すでに記録があります。ロックを設定・解除してから復元してください。');
+  const raw=encrypted?await recordStore.inspectBackup(parsed.payload,password):JSON.stringify(validateBackup(parsed));
+  if(restoreEpoch!==mine||generation!==lockGeneration||lockPending||!restoreDialog.open)return;
+  const candidate=validateBackup(JSON.parse(raw));
+  if(!confirm('バックアップを復元しますか？\n'+candidate.characters[0].xp+'経験値・クエスト '+candidate.quests.length+'件・取引 '+candidate.transactions.length+'件で置き換えます。')){out.textContent='復元を取り消しました。';return}
+  committing=true;
+  if(mode==='unlocked'){
+   const nextVault=await recordStore.commitProtected(vaultState,raw);
+   vaultState=nextVault;
+   if(nextVault.legacyConflict)lockPending=true;
+   channel?.postMessage('saved');
+  }else if(encrypted){
+   const nextVault=await recordStore.restoreToEmpty(parsed.payload,password,password);
+   channel?.postMessage('enabled');
+   clearApp();showGate('locked','暗号化したまま復元しました。バックアップのパスフレーズで解除できます。',nextVault.legacyConflict);
+   return;
+  }else expectedRaw=await recordStore.commitPlain(expectedRaw,raw);
+  blocked=false;
+  if(lockPending||generation!==lockGeneration)return;
+  S=candidate;stableData=raw;
+  rewardCount=S.achievements.length;titleCount=S.titles.length;
+  for(const o of [drafts,formDrafts])for(const k of Object.keys(o))delete o[k];
+  restoreDialog.close();
+  render();
+  alert('バックアップを復元しました。');
+ }catch(err){
+  if(restoreEpoch===mine&&!lockPending)
+   out.textContent=(committing?'保存できませんでした。':'内容を確認できませんでした。')+' 現在の記録は変更していません。 '+err.message;
+ }finally{
+  for(const el of controls)el.disabled=false;
+  busy=false;closeIfPending();
+ }
+});
+
+async function exportConflict(which){
+ if(mode!=='locked'||opening||$('#previewConflict').hidden)return;
+ const input=$('#previewPassword'),pw=input.value;input.value='';
+ if(!pw){statusMessage('パスフレーズを入力してください。');return}
+ opening=true;$('#previewSubmit').disabled=true;
+ try{
+  const encrypted=await recordStore.sealConflictCopy(pw,which);
+  if(lockPending||document.visibilityState==='hidden')return;
+  downloadPreview(encrypted,true,'-'+which);
+  statusMessage('暗号化して書き出しました。画面内の記録は変更していません。');
+ }catch(e){statusMessage(e.message)}
+ finally{opening=false;$('#previewSubmit').disabled=false;closeIfPending()}
+}
+
+const need=l=>Math.ceil(l/10)*100;function progress(c){let x=c.xp,l=1;while(l<100&&x>=need(l)){x-=need(l);l++}return {l,x,n:need(l)}}function sync(){S.characters.forEach(c=>{c.level=progress(c).l;c.highestLevel=Math.max(c.highestLevel||1,c.level)})}function event(type,who,detail,amount,questDate){S.events.unshift({date:today(),type,who,detail,amount,questDate})}function award(i,x,s){S.characters[i].xp+=x;if(s)S.skills[s]=(S.skills[s]||0)+x;event('XP',names[i],'+'+x+' XP',x)}
 const card=(t,b)=>`<section class="card"><h3>${t}</h3>${b}</section>`,btn=(t,f)=>`<button type="button" onclick="${esc(f)}">${t}</button>`,field=(t,id,type='text',v='')=>`<label>${t}<input id="${id}" type="${type}" value="${esc(v)}"></label>`,select=(id,a)=>`<select id="${id}">${a.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('')}</select>`,val=id=>$('#'+id).value,empty='<p>記録なし</p>',status=q=>q.status==='confirmed'?'確定済み':q.status==='pending'?'達成報告済み':'未達成';const formDrafts=Object.create(null);
 const formKeys={
  bulk:'code',qt:'quest',qx:'quest',qd:'quest',qc:'quest',qsk:'quest',qi:'quest',qa:'quest',
@@ -556,15 +1061,16 @@ function restoreFormDrafts(){
   }
  }
 }
-function saveWithDraft(key){
+async function saveWithDraft(key){
  const cached=formDrafts[key];delete formDrafts[key];
- if(save())return true;
+ if(await save())return true;
  if(cached){formDrafts[key]=cached;restoreFormDrafts()}
  return false;
 }
 let viewDay=today(),dayRefreshTimer;
 function syncDay(){const current=today();if(current!==viewDay){if(reviewDate===viewDay)reviewDate=current;viewDay=current}}
 function updateVisibleDay(){
+ if(!appVisible()||busy)return;
  if(viewDay===today()||document.visibilityState==='hidden'||document.querySelector('dialog[open]'))return;
  const focused=document.activeElement;if(focused?.matches('#app input,#app textarea,#app select'))return;
  captureReview();syncDay();render();
@@ -583,7 +1089,7 @@ function rankCollection(c){
  const current=rank(c.level),highest=rank(c.highestLevel);
  return `<div class="rank-collection" aria-label="バッジ一覧">${rankLabels.map((label,j)=>{const state=j===current?'current':j<=highest?'earned':'locked';return `<div class="rank-tile" data-state="${state}">${rankEmblem(j)}<div><b>${label}</b><small>レベル ${j?j*10:1} · ${state==='current'?'現在':state==='earned'?'獲得済み':'未獲得'}</small></div></div>`}).join('')}</div>`
 }
-function player(c){let p=progress(c),r=rank(p.l);return `<div class="rank-hero"><button type="button" class="rank-turn" onclick="replayMedal(this)" aria-label="勲章を3Dで見る">${rankEmblem(r,true)}<span class="rank-turn-hint">勲章を回す</span></button></div><div class="row"><strong>${esc(displayName(c.name))}</strong><span class="rank-name">${rankLabels[r]}</span></div><h2 class="gold">レベル ${p.l}</h2><div>${c.xp} 経験値</div><div class="bar"><b style="width:${p.l===100?100:100*p.x/p.n}%"></b></div><small>${p.l===100?'最高レベル':p.x+' / '+p.n+' 経験値 · 残り '+(p.n-p.x)+' 経験値'}</small>`}function questRow(q,special=false){let i=(special?S.special:S.quests).indexOf(q);return `<div class="item" data-quest-id="${esc(q.id)}">${!special&&q.id===featuredTrial()?.id?'<span class="trial-tag">今日の試練</span>':''}<div class="row"><b>${esc(q.title)}</b><small>${esc(q.date)}</small></div><p>${special?esc(displayLabel(kindLabels,q.kind)):nameLabels[q.char]+' · '+esc(displaySkill(q.skill))} · ${q.xp} 経験値 · ${status(q)}</p>${q.status!=='confirmed'?`<label class="questcheck"><input type="checkbox" ${q.status==='pending'?'checked':''} onchange="mark(${i},${special})">${q.status==='pending'?'達成報告済み':'達成を報告'}</label>`:'<span class="good">経験値付与済み</span>'} ${q.status!=='confirmed'?`<button class="deleteSmall" onclick="removeQuest(${i},${special})">削除</button>`:''}</div>`}function stats(date){return nameLabels.map((n,i)=>{let a=S.quests.filter(q=>q.date===date&&q.char===i),b=a.filter(q=>q.status!=='open').length;return `<div class="item">${n}　${b}/${a.length}　${a.length?Math.round(b/a.length*100)+'%':'—'}</div>`}).join('')}
+function player(c){let p=progress(c),r=rank(p.l);return `<div class="rank-hero"><button type="button" class="rank-turn" onclick="replayMedal(this)" aria-label="勲章を3Dで見る">${rankEmblem(r,true)}<span class="rank-turn-hint">勲章を回す</span></button></div><div class="row"><strong>${esc(displayName(c.name))}</strong><span class="rank-name">${rankLabels[r]}</span></div><h2 class="gold">レベル ${p.l}</h2><div>${c.xp} 経験値</div><div class="bar"><b style="width:${p.l===100?100:100*p.x/p.n}%"></b></div><small>${p.l===100?'最高レベル':p.x+' / '+p.n+' 経験値 · 残り '+(p.n-p.x)+' 経験値'}</small>`}function questRow(q,special=false){let i=(special?S.special:S.quests).indexOf(q);return `<div class="item" data-quest-id="${esc(q.id)}">${!special&&q.id===featuredTrial()?.id?'<span class="trial-tag">今日の試練</span>':''}<div class="row"><b>${esc(q.title)}</b><small>${esc(q.date)}</small></div><p>${special?esc(displayLabel(kindLabels,q.kind)):nameLabels[q.char]+' · '+esc(displaySkill(q.skill))} · ${Number(q.xp)||0} 経験値 · ${status(q)}</p>${q.status!=='confirmed'?`<label class="questcheck"><input type="checkbox" ${q.status==='pending'?'checked':''} onchange="mark(${i},${special})">${q.status==='pending'?'達成報告済み':'達成を報告'}</label>`:'<span class="good">経験値付与済み</span>'} ${q.status!=='confirmed'?`<button class="deleteSmall" onclick="removeQuest(${i},${special})">削除</button>`:''}</div>`}function stats(date){return nameLabels.map((n,i)=>{let a=S.quests.filter(q=>q.date===date&&q.char===i),b=a.filter(q=>q.status!=='open').length;return `<div class="item">${n}　${b}/${a.length}　${a.length?Math.round(b/a.length*100)+'%':'—'}</div>`}).join('')}
 function quickGuide(){
  return '<ol class="guideSteps"><li><b>朝：</b>チャットに届いた一括登録用テキストをコピーし、「クエスト」の一括登録欄に貼り付けて「一括登録」を押します。</li><li><b>終わったら：</b>クエスト一覧で「達成を報告」にチェックします。</li><li><b>夜：</b>「振り返り」で「達成報告を正式確定」を押すと経験値が入ります。</li></ol><div class="guideActions">'+btn('クエストを開く','go("QUESTS")')+btn('振り返りを開く','go("REVIEW")')+'</div><p><small>残高の確認・更新は「家計」の「借入残高」へ。記録はこの端末に保存されます。「履歴・設定」からバックアップを書き出せます。</small></p>'
 }
@@ -683,7 +1189,7 @@ function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'|
  o=card('今日の進み具合',dailyProgress(qs))+(qs.length?log+paste:paste+log)+custom;
 }if(tab==='REVIEW'){
  const a=S.quests.filter(q=>q.date===reviewDate),b=S.special.filter(q=>q.status==='pending'&&q.reportDate===reviewDate),pending=[...a,...b].filter(q=>q.status==='pending');
- o=card('夜の振り返り',`<p class="review-info">${esc(reviewDate)} · 確定待ち ${pending.length}件 · ${pending.reduce((n,q)=>n+q.xp,0)} 経験値</p>`+
+ o=card('夜の振り返り',`<p class="review-info">${esc(reviewDate)} · 確定待ち ${pending.length}件 · ${pending.reduce((n,q)=>n+(Number(q.xp)||0),0)} 経験値</p>`+
  (pending.length?'<div class="review-save"><button type="button" class="mission-primary" onclick="finalize()">達成報告を正式確定</button></div>':'')+
  '<details class="review-tools"><summary>任務の内容を見る</summary>'+groupsFor(reviewDate)+b.map(q=>questRow(q,true)).join('')+'</details>'+
  '<details class="review-tools"><summary>日付を変える</summary>'+field('対象日','rd','date',reviewDate)+btn('日付を変更','setReviewDate()')+'</details>'+
@@ -691,8 +1197,8 @@ function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'|
  field('自己評価（0〜100、任意）','score','number',drafts[reviewDate]?.score??S.reviews[reviewDate]?.score??'')+
  `<label>振り返り<textarea id="note">${esc(drafts[reviewDate]?.note??S.reviews[reviewDate]?.note??'')}</textarea></label>`+reviewExtras()+
  btn('振り返りを保存','saveReviewNote()')+'</details>');
-}if(tab==='SKILLS'){o=card('能力バランス',radar())+card('スキルツリー',tree())+skills.map(s=>card(displaySkill(s),`${S.skills[s]||0} 経験値<div class="bar"><b style="width:${Math.min(100,(S.skills[s]||0)/10)}%"></b></div>`)).join('')+card('クエストの連続達成',autoStreakView())+card('習慣の連続記録',field('習慣名','habit')+btn('今日の達成','habit()')+Object.entries(S.streaks).map(([n,h])=>`<p>${esc(n)} · ${activeStreak(h)}日</p>`).join(''))+card('実績',S.achievements.map(a=>`<p>${esc(displayLabel(awardLabels,a.name))} · ${esc(a.date)}</p>`).join('')+field('実績名','ach')+btn('実績登録','achievement()'))+card('称号',S.titles.map((t,i)=>`<p>${esc(displayLabel(awardLabels,t))} ${S.equippedTitle===t?'装備中':btn('装備',`equip(${i})`)}</p>`).join('')+field('称号','title')+btn('称号登録','titleAdd()'))}if(tab==='SPECIAL'){o=card('ボス戦・実生活の任務',select('kind',[kindLabels.BOSS,kindLabels['REAL LIFE']])+field('任務名','st')+field('期限','sd','date',today())+field('経験値','sx','number')+btn('登録','specialAdd()'))+card('特別任務一覧',S.special.map(q=>bossView(q)+questRow(q,true)).join('')||empty)+card('重要任務のペナルティ','<p>期限経過・事前同意・意図的放棄のみ。初回警告。同一任務の再発は別の実施日で確認。レベルを下げる減点は適用しません。</p>'+S.quests.map((q,i)=>q.important&&q.consent&&q.status==='open'&&q.date<today()&&!S.penalties.some(p=>p.questId===q.id)?`<p>${esc(q.title)} ${btn('判定',`penalty(${i})`)}</p>`:'').join(''))}if(tab==='FINANCE'){let food=S.transactions.filter(x=>x.date===today()&&x.type==='expense'&&(x.category==='食費'||(!x.category&&x.memo==='食費'))).reduce((a,x)=>a+Number(x.amount),0);o=card('今月の家計',finance())+card('今日の食費',`<h2 class="${food>S.settings.dailyBudget?'bad':'gold'}">${food} / ${S.settings.dailyBudget} 円</h2><p>${food>S.settings.dailyBudget?'超過 '+(food-S.settings.dailyBudget):'残り '+(S.settings.dailyBudget-food)} 円</p>`+field('食費上限','budget','number',S.settings.dailyBudget)+btn('保存','budgetSave()'))+card('借入残高',`<h2>${S.debts.every(d=>d.balance!==null)?S.debts.reduce((a,d)=>a+Number(d.balance),0).toLocaleString()+' 円':'未設定（確認済み小計 '+S.debts.reduce((a,d)=>a+(Number(d.balance)||0),0).toLocaleString()+' 円）'}</h2><p>確認済み ${S.debts.filter(d=>d.balance!==null).length}/${S.debts.length}</p>`+S.debts.map((d,i)=>field(esc(d.name),'debt'+i,'number',d.balance??'')).join('')+btn('残高保存','debtsSave()')+btn('返済基準を設定','baseline()'))+card('収入・支出を記録',select('tt',['支出','収入'])+field('金額','ta','number')+select('tc',['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'])+field('内容','tm')+select('tp',['現金','メルカード','PayPayカード','三井住友カード','その他'])+field('日付','td','date',today())+btn('記録','transaction()')+'<p>借入残高は明細を確認して手動更新してください。</p>')+card('取引の一括登録','<textarea id="txbulk" placeholder="取引の一括登録用テキストを貼り付け"></textarea>'+btn('一括登録','bulkTx()')+'<details><summary>入力形式を確認する</summary><p>日付・金額・収支の種類・分類・支払方法・メモを含む形式です。項目名は <code>date, amount, type, category, method, memo</code> のまま使ってください。</p></details>')+card('取引履歴',S.transactions.map((x,i)=>transactionRow(x,i)).reverse().join('')||empty)}if(tab==='HISTORY'){o=card('今週の成長',weeklyProgress())+card('連続記録',streakDetails())+card('月間レポート',field('対象月','month','month',today().slice(0,7))+btn('集計','report()')+'<div id="result"></div>')+card('設定',btn(S.settings.sound?'効果音を切る':'効果音を入れる','toggleSound()')+btn('効果音を試聴','testSound()'))+card('バックアップ','<p>記録をファイルに書き出して、この端末の外にも控えを残せます。ファイルには入力した記録が含まれます。復元すると今の記録は置き換わるので、先に書き出しておくと安心です。</p>'+btn('書き出す','backup()')+'<label>バックアップ復元<input type="file" accept="application/json" onchange="restore(event)"></label>')+card('最近の記録',S.events.slice(0,100).map(e=>`<div class="item">${esc(e.date)} · ${esc(displayLabel(eventLabels,e.type))} · ${esc(displayName(e.who))}<p>${esc(displayDetail(e))}</p></div>`).join('')||empty)}$('#app').innerHTML=(menuTabs.includes(tab)?'<button type="button" class="menu-return" onclick="go(\'MENU\')">‹ メニューに戻る</button>':'')+o;restoreFormDrafts()}
-function make(q){let x={id:uid(),title:String(q.title||'').trim(),xp:Number(q.xp),char:Number(q.char),skill:q.skill,date:q.date||today(),important:!!q.important,consent:!!q.consent,done:false,status:'open'};if(!x.title||!positive(x.xp)||!Number.isInteger(x.char)||!names[x.char]||!skills.includes(x.skill)||!validDate(x.date)||x.important&&!x.consent)throw Error('入力内容を確認してください');return x}function addQuest(){try{S.quests.push(make({title:val('qt'),xp:val('qx'),char:val('qc'),skill:skills[val('qsk')],date:val('qd'),important:$('#qi').checked,consent:$('#qa').checked}));saveWithDraft('quest')}catch(e){alert(e.message)}}function dailyProgress(qs){
+}if(tab==='SKILLS'){o=card('能力バランス',radar())+card('スキルツリー',tree())+skills.map(s=>card(displaySkill(s),`${Number(S.skills[s])||0} 経験値<div class="bar"><b style="width:${Math.min(100,(S.skills[s]||0)/10)}%"></b></div>`)).join('')+card('クエストの連続達成',autoStreakView())+card('習慣の連続記録',field('習慣名','habit')+btn('今日の達成','habit()')+Object.entries(S.streaks).map(([n,h])=>`<p>${esc(n)} · ${Number(activeStreak(h))||0}日</p>`).join(''))+card('実績',S.achievements.map(a=>`<p>${esc(displayLabel(awardLabels,a.name))} · ${esc(a.date)}</p>`).join('')+field('実績名','ach')+btn('実績登録','achievement()'))+card('称号',S.titles.map((t,i)=>`<p>${esc(displayLabel(awardLabels,t))} ${S.equippedTitle===t?'装備中':btn('装備',`equip(${i})`)}</p>`).join('')+field('称号','title')+btn('称号登録','titleAdd()'))}if(tab==='SPECIAL'){o=card('ボス戦・実生活の任務',select('kind',[kindLabels.BOSS,kindLabels['REAL LIFE']])+field('任務名','st')+field('期限','sd','date',today())+field('経験値','sx','number')+btn('登録','specialAdd()'))+card('特別任務一覧',S.special.map(q=>bossView(q)+questRow(q,true)).join('')||empty)+card('重要任務のペナルティ','<p>期限経過・事前同意・意図的放棄のみ。初回警告。同一任務の再発は別の実施日で確認。レベルを下げる減点は適用しません。</p>'+S.quests.map((q,i)=>q.important&&q.consent&&q.status==='open'&&q.date<today()&&!S.penalties.some(p=>p.questId===q.id)?`<p>${esc(q.title)} ${btn('判定',`penalty(${i})`)}</p>`:'').join(''))}if(tab==='FINANCE'){let food=S.transactions.filter(x=>x.date===today()&&x.type==='expense'&&(x.category==='食費'||(!x.category&&x.memo==='食費'))).reduce((a,x)=>a+Number(x.amount),0);o=card('今月の家計',finance())+card('今日の食費',`<h2 class="${food>S.settings.dailyBudget?'bad':'gold'}">${food} / ${Number(S.settings.dailyBudget)||0} 円</h2><p>${food>S.settings.dailyBudget?'超過 '+(food-S.settings.dailyBudget):'残り '+(S.settings.dailyBudget-food)} 円</p>`+field('食費上限','budget','number',S.settings.dailyBudget)+btn('保存','budgetSave()'))+card('借入残高',`<h2>${S.debts.every(d=>d.balance!==null)?S.debts.reduce((a,d)=>a+Number(d.balance),0).toLocaleString()+' 円':'未設定（確認済み小計 '+S.debts.reduce((a,d)=>a+(Number(d.balance)||0),0).toLocaleString()+' 円）'}</h2><p>確認済み ${S.debts.filter(d=>d.balance!==null).length}/${S.debts.length}</p>`+S.debts.map((d,i)=>field(esc(d.name),'debt'+i,'number',d.balance??'')).join('')+btn('残高保存','debtsSave()')+btn('返済基準を設定','baseline()'))+card('収入・支出を記録',select('tt',['支出','収入'])+field('金額','ta','number')+select('tc',['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'])+field('内容','tm')+select('tp',['現金','メルカード','PayPayカード','三井住友カード','その他'])+field('日付','td','date',today())+btn('記録','transaction()')+'<p>借入残高は明細を確認して手動更新してください。</p>')+card('取引の一括登録','<textarea id="txbulk" placeholder="取引の一括登録用テキストを貼り付け"></textarea>'+btn('一括登録','bulkTx()')+'<details><summary>入力形式を確認する</summary><p>日付・金額・収支の種類・分類・支払方法・メモを含む形式です。項目名は <code>date, amount, type, category, method, memo</code> のまま使ってください。</p></details>')+card('取引履歴',S.transactions.map((x,i)=>transactionRow(x,i)).reverse().join('')||empty)}if(tab==='HISTORY'){o=card('今週の成長',weeklyProgress())+card('連続記録',streakDetails())+card('月間レポート',field('対象月','month','month',today().slice(0,7))+btn('集計','report()')+'<div id="result"></div>')+card('設定',btn(S.settings.sound?'効果音を切る':'効果音を入れる','toggleSound()')+btn('効果音を試聴','testSound()'))+card('アプリのロック',mode==='unlocked'?'<p>暗号化は有効です。</p>'+btn('今すぐロック','action()'):'<p>必要なときだけ設定できます。先にバックアップを書き出してください。</p>'+btn('パスワードを設定','action()'))+card('バックアップ','<p>書き出したファイルは大切に保管してください。ロック設定後に書き出すファイルは暗号化されます。復元すると今の記録が置き換わります。</p>'+btn('書き出す','backup()')+'<button type="button" onclick="openPreviewRestore()">復元を開く</button>')+card('最近の記録',S.events.slice(0,100).map(e=>`<div class="item">${esc(e.date)} · ${esc(displayLabel(eventLabels,e.type))} · ${esc(displayName(e.who))}<p>${esc(displayDetail(e))}</p></div>`).join('')||empty)}$('#app').innerHTML=(menuTabs.includes(tab)?'<button type="button" class="menu-return" onclick="go(\'MENU\')">‹ メニューに戻る</button>':'')+o;restoreFormDrafts()}
+function make(q){let x={id:uid(),title:String(q.title||'').trim(),xp:Number(q.xp),char:Number(q.char),skill:q.skill,date:q.date||today(),important:!!q.important,consent:!!q.consent,done:false,status:'open'};if(!x.title||!positive(x.xp)||!Number.isInteger(x.char)||!names[x.char]||!skills.includes(x.skill)||!validDate(x.date)||x.important&&!x.consent)throw Error('入力内容を確認してください');return x}async function addQuest(){try{S.quests.push(make({title:val('qt'),xp:val('qx'),char:val('qc'),skill:skills[val('qsk')],date:val('qd'),important:$('#qi').checked,consent:$('#qa').checked}));await saveWithDraft('quest')}catch(e){alert(e.message)}}function dailyProgress(qs){
  const pending=qs.filter(q=>q.status==='pending'),done=qs.filter(q=>q.status==='confirmed'),open=qs.length-pending.length-done.length;
  return '<div class="daily-counts"><span><b>'+open+'</b>これから</span><span><b>'+pending.length+'</b>報告済み</span><span><b>'+done.length+'</b>確定済み</span></div><p><small>'+(pending.length?'夜に確定できる経験値：'+pending.reduce((sum,q)=>sum+q.xp,0):qs.length?'チェックした任務は、夜の振り返りで確定できます。':'まだ今日の任務はありません。届いたコードは下から登録できます。')+'</small></p>';
 }
@@ -732,7 +1238,7 @@ function dailyVideoView(){
    '<label>YouTubeのリンク<input id="dayVideoUrl" type="url" inputmode="url" autocomplete="off" maxlength="2048" value="'+esc(v?.url??'')+'"></label>'+
    btn(saved?'今日の動画を更新':'今日の動画を保存','saveDailyVideo()'))+'</details>';
 }
-function saveDailyVideo(){
+async function saveDailyVideo(){
  const title=val('dayVideoTitle'),url=val('dayVideoUrl'),day=today();
  const video=normalizeDailyVideo({title:title.trim()||'今日の動画',url});
  if(!video)return alert('YouTubeの動画リンクとタイトルを確認してください。');
@@ -740,7 +1246,7 @@ function saveDailyVideo(){
  if(sameDailyVideo(old,video))return alert('この動画は登録済みです。');
  if(old&&!confirm('今日の動画を置き換えますか？'))return;
  stageDailyVideo(day,video);
- if(!saveWithDraft('video')){const t=$('#dayVideoTitle'),u=$('#dayVideoUrl');if(t)t.value=title;if(u)u.value=url;}
+ if(!await saveWithDraft('video')){const t=$('#dayVideoTitle'),u=$('#dayVideoUrl');if(t)t.value=title;if(u)u.value=url;}
 }
 let pendingQuestImport=[],pendingVideoImport=null,questImportText='';
 const questKey=q=>JSON.stringify([q.title,q.date,q.char]);
@@ -766,23 +1272,23 @@ function bulk(){
   $('#questImport').showModal();
  }catch(e){alert(e.message)}
 }
-function confirmBulk(){
+async function confirmBulk(){
  const rows=newQuestRows(pendingQuestImport),item=pendingVideoImport;
  const video=item&&!sameDailyVideo(getDailyVideo(item.date),item.video)?item:null;
  if(!rows.length&&!video){$('#questImport').close();return alert('追加できる新しい任務や動画はありません。');}
  for(const q of rows)S.quests.push(q);
  if(video)stageDailyVideo(video.date,video.video);
- if(!saveWithDraft('code')){const input=$('#bulk');if(input)input.value=questImportText;return}
+ if(!await saveWithDraft('code')){const input=$('#bulk');if(input)input.value=questImportText;return}
  pendingQuestImport=[];pendingVideoImport=null;questImportText='';$('#questImport').close();
  alert((rows.length?rows.length+'件の任務を登録しました。':'')+(video?'動画を登録しました。':''));
 }
-function mark(i,s){captureReview();let q=(s?S.special:S.quests)[i];if(!q||q.status==='confirmed')return;if(s&&q.kind==='BOSS'&&q.status==='open'&&(q.hp??100)>0)return alert('先に進捗を100%にしてください');if(q.status==='open'&&!s&&q.date>today())return alert('未来の任務です');q.status=q.status==='pending'?'open':'pending';q.reportDate=today();if(save()){tone(440);if(q.status==='pending')showQuestMotion(q.id)}}function removeQuest(i,s){captureReview();let a=s?S.special:S.quests;if(a[i]?.status!=='confirmed'&&confirm('削除しますか？')){a.splice(i,1);save()}}function saveReviewNote(){
+async function mark(i,s){captureReview();let q=(s?S.special:S.quests)[i];if(!q||q.status==='confirmed')return;if(s&&q.kind==='BOSS'&&q.status==='open'&&(q.hp??100)>0)return alert('先に進捗を100%にしてください');if(q.status==='open'&&!s&&q.date>today())return alert('未来の任務です');q.status=q.status==='pending'?'open':'pending';q.reportDate=today();if(await save()){tone(440);if(q.status==='pending')showQuestMotion(q.id)}}async function removeQuest(i,s){captureReview();let a=s?S.special:S.quests;if(a[i]?.status!=='confirmed'&&confirm('削除しますか？')){a.splice(i,1);await save()}}async function saveReviewNote(){
  if(reviewDate>today())return alert('未来の日付です。');
- captureReview();writeReviewNote();if(save()){delete drafts[reviewDate];alert('振り返りを保存しました。')}
+ captureReview();writeReviewNote();if(await save()){delete drafts[reviewDate];alert('振り返りを保存しました。')}
 }
 function writeReviewNote(){S.reviews[reviewDate]={...S.reviews[reviewDate],note:val('note'),extras:readExtras(),score:val('score')===''?null:Math.max(0,Math.min(100,Number(val('score')))),date:today()}}
-function finalize(){if(reviewDate>today())return alert('未来の日付です');let a=S.quests.filter(q=>q.date===reviewDate&&q.status==='pending'),b=S.special.filter(q=>q.reportDate===reviewDate&&q.status==='pending');if(!confirm('報告済みの任務を確定しますか？'))return;captureReview();let before=S.characters[0].level;for(let q of a){award(0,q.xp,q.skill);q.done=true;q.status='confirmed';event('QUEST',names[q.char],q.title,undefined,q.date)}for(let q of b){award(0,q.xp,q.kind==='BOSS'?'MENTAL':'DISCIPLINE');q.done=true;q.status='confirmed';event(q.kind,'PLAYER',q.title)}writeReviewNote();if(!save())return;delete drafts[reviewDate];tone(660);let me=S.characters[0];if(me.level>before){tone(880);$('#levelmsg').textContent='プレイヤー レベル '+me.level;$('.levelup-medal').innerHTML=rankEmblem(rank(me.level),true);$('#levelup').showModal()}}function manual(){let x=+val('mx');if(!positive(x)||!confirm('あなたの経験値を手動で加算しますか？'))return;award(0,x,skills[val('ms')]);save()}function specialAdd(){let title=val('st').trim(),xp=+val('sx'),date=val('sd');if(!title||!positive(xp)||!validDate(date))return alert('入力確認');S.special.push({id:uid(),title,xp,date,kind:['BOSS','REAL LIFE'][val('kind')],hp:100,status:'open',done:false});save()}function penalty(i){let q=S.quests[i];if(!q||!q.important||!q.consent||q.status!=='open'||q.date>=today()||S.penalties.some(p=>p.questId===q.id))return;if(!confirm('正当な事情がなく実行可能だったにもかかわらず意図的に放棄しましたか？'))return;let n=S.penalties.filter(p=>p.title===q.title&&p.char===q.char).length,used=S.penalties.filter(p=>p.date===today()).reduce((a,p)=>a+p.amount,0),c=S.characters[0],p=progress(c),amount=Math.max(0,Math.min(n===0?0:n===1?10:20,20-used,p.x));c.xp-=amount;S.penalties.push({questId:q.id,title:q.title,char:q.char,date:today(),amount});event('PENALTY','PLAYER',q.title+' −'+amount+' XP',-amount);if(!save())return;alert(amount?'−'+amount+' 経験値':'警告／減点なし')}
-function habit(){let n=val('habit').trim();if(!n||['__proto__','constructor','prototype'].includes(n))return;let h=S.streaks[n]||{count:0,last:''};if(h.last===today())return alert('記録済み');let y=new Date(Date.now()+32400000-86400000).toISOString().slice(0,10);S.streaks[n]={count:h.last===y?h.count+1:1,last:today()};save()}function achievement(){let n=val('ach').trim();if(n&&!S.achievements.some(a=>a.name===n)){S.achievements.push({name:n,date:today()});save()}}function titleAdd(){let n=val('title').trim();if(n&&!S.titles.includes(n)){S.titles.push(n);save()}}function equip(i){S.equippedTitle=S.titles[i];save()}function budgetSave(){let n=+val('budget');if(positive(n)){S.settings.dailyBudget=n;saveWithDraft('budget')}}function debtsSave(){let a=S.debts.map((d,i)=>val('debt'+i));if(a.some(v=>v!==''&&(!Number.isSafeInteger(+v)||+v<0)))return alert('残高を確認');S.debts.forEach((d,i)=>d.balance=a[i]===''?null:+a[i]);saveWithDraft('debt')}function transactionRow(x,i){
+async function finalize(){if(reviewDate>today())return alert('未来の日付です');let a=S.quests.filter(q=>q.date===reviewDate&&q.status==='pending'),b=S.special.filter(q=>q.reportDate===reviewDate&&q.status==='pending');if(!confirm('報告済みの任務を確定しますか？'))return;captureReview();let before=S.characters[0].level;for(let q of a){award(0,q.xp,q.skill);q.done=true;q.status='confirmed';event('QUEST',names[q.char],q.title,undefined,q.date)}for(let q of b){award(0,q.xp,q.kind==='BOSS'?'MENTAL':'DISCIPLINE');q.done=true;q.status='confirmed';event(q.kind,'PLAYER',q.title)}writeReviewNote();if(!await save())return;delete drafts[reviewDate];tone(660);let me=S.characters[0];if(me.level>before){tone(880);$('#levelmsg').textContent='プレイヤー レベル '+me.level;$('.levelup-medal').innerHTML=rankEmblem(rank(me.level),true);$('#levelup').showModal()}}async function manual(){let x=+val('mx');if(!positive(x)||!confirm('あなたの経験値を手動で加算しますか？'))return;award(0,x,skills[val('ms')]);await save()}async function specialAdd(){let title=val('st').trim(),xp=+val('sx'),date=val('sd');if(!title||!positive(xp)||!validDate(date))return alert('入力確認');S.special.push({id:uid(),title,xp,date,kind:['BOSS','REAL LIFE'][val('kind')],hp:100,status:'open',done:false});await save()}async function penalty(i){let q=S.quests[i];if(!q||!q.important||!q.consent||q.status!=='open'||q.date>=today()||S.penalties.some(p=>p.questId===q.id))return;if(!confirm('正当な事情がなく実行可能だったにもかかわらず意図的に放棄しましたか？'))return;let n=S.penalties.filter(p=>p.title===q.title&&p.char===q.char).length,used=S.penalties.filter(p=>p.date===today()).reduce((a,p)=>a+p.amount,0),c=S.characters[0],p=progress(c),amount=Math.max(0,Math.min(n===0?0:n===1?10:20,20-used,p.x));c.xp-=amount;S.penalties.push({questId:q.id,title:q.title,char:q.char,date:today(),amount});event('PENALTY','PLAYER',q.title+' −'+amount+' XP',-amount);if(!await save())return;alert(amount?'−'+amount+' 経験値':'警告／減点なし')}
+async function habit(){let n=val('habit').trim();if(!n||['__proto__','constructor','prototype'].includes(n))return;let h=S.streaks[n]||{count:0,last:''};if(h.last===today())return alert('記録済み');let y=new Date(Date.now()+32400000-86400000).toISOString().slice(0,10);S.streaks[n]={count:h.last===y?h.count+1:1,last:today()};await save()}async function achievement(){let n=val('ach').trim();if(n&&!S.achievements.some(a=>a.name===n)){S.achievements.push({name:n,date:today()});await save()}}async function titleAdd(){let n=val('title').trim();if(n&&!S.titles.includes(n)){S.titles.push(n);await save()}}async function equip(i){S.equippedTitle=S.titles[i];await save()}async function budgetSave(){let n=+val('budget');if(positive(n)){S.settings.dailyBudget=n;await saveWithDraft('budget')}}async function debtsSave(){let a=S.debts.map((d,i)=>val('debt'+i));if(a.some(v=>v!==''&&(!Number.isSafeInteger(+v)||+v<0)))return alert('残高を確認');S.debts.forEach((d,i)=>d.balance=a[i]===''?null:+a[i]);await saveWithDraft('debt')}function transactionRow(x,i){
  return `<div class="item"><div class="row transaction-title"><b>${esc(x.memo||x.category)}</b><b>${x.type==='income'?'+':'−'}${Number(x.amount).toLocaleString()}円</b></div><p>${esc(x.date)} · ${esc(x.category||'その他')} · ${esc(x.method||'その他')}</p><div class="transaction-actions">${btn('編集','editTransaction('+i+')')}<button type="button" class="danger-action" onclick="removeTransaction(${i})">削除</button></div></div>`
 }
 const expenseCategories=['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'];
@@ -797,19 +1303,19 @@ function editTransaction(i){
  $('#transactionEditBody').innerHTML=editableChoice('ettype','種類',['支出','収入'],x.type==='income'?'収入':'支出')+field('金額（円）','etamount','number',x.amount)+field('日付','etdate','date',x.date)+editableChoice('etcategory','分類',expenseCategories,x.category||'その他')+editableChoice('etmethod','支払い方法',paymentMethods,x.method||'その他')+field('内容','etmemo','text',x.memo||'');
  $('#transactionEdit').showModal();
 }
-function saveTransactionEdit(){
+async function saveTransactionEdit(){
  const x=S.transactions[selectedTransaction],amount=Number(val('etamount')),date=val('etdate');
  if(!x)return;if(!positive(amount)||!validDate(date))return alert('金額と日付を確認してください。');
  const category=val('etcategory'),method=val('etmethod'),type=val('ettype')==='収入'?'income':'expense';
  S.transactions[selectedTransaction]={...x,amount,date,category,method,type,memo:val('etmemo').trim()||category};
- if(save())$('#transactionEdit').close();
+ if(await save())$('#transactionEdit').close();
 }
-function removeTransaction(i){
+async function removeTransaction(i){
  const x=S.transactions[i];if(!x)return;
  if(!confirm((x.memo||x.category||'取引')+'（'+Number(x.amount).toLocaleString()+'円）を削除しますか？'))return;
- S.transactions.splice(i,1);save();
+ S.transactions.splice(i,1);await save();
 }
-function transaction(){let amount=+val('ta'),date=val('td'),category=['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'][val('tc')];if(!positive(amount)||!validDate(date))return alert('入力確認');S.transactions.push({amount,date,category,memo:val('tm').trim()||category,type:val('tt')==='0'?'expense':'income',method:['現金','メルカード','PayPayカード','三井住友カード','その他'][val('tp')]});saveWithDraft('transaction')}let weekOffset=0;
+async function transaction(){let amount=+val('ta'),date=val('td'),category=['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'][val('tc')];if(!positive(amount)||!validDate(date))return alert('入力確認');S.transactions.push({amount,date,category,memo:val('tm').trim()||category,type:val('tt')==='0'?'expense':'income',method:['現金','メルカード','PayPayカード','三井住友カード','その他'][val('tp')]});await saveWithDraft('transaction')}let weekOffset=0;
 function moveWeek(delta){if(delta!==-1&&delta!==1)return;weekOffset=Math.max(-520,Math.min(0,weekOffset+delta));render()}
 function weeklyProgress(){
  const current=today(),start=dayShift(current,-((new Date(current+'T00:00:00Z').getUTCDay()+6)%7)+weekOffset*7),end=dayShift(start,6);
@@ -824,7 +1330,7 @@ function weeklyProgress(){
  let plots=days.map((d,i)=>`<li class="week-column" data-count="${d.count}" data-future="${d.date>current?'yes':'no'}"${d.date===current?' aria-current="date"':''} aria-label="${short(d.date)} ${d.date>current?'これから':d.count+'件'}"><span class="week-rail" aria-hidden="true"><span class="week-block" style="--week-height:${d.count?Math.max(6,Math.round(70*d.count/max)):2}px;--week-delay:${i*35}ms"></span></span><span>${'月火水木金土日'[i]}</span><small>${d.date>current?'—':d.count}</small></li>`).join('');
  return `<div class="week-head"><button type="button" class="week-nav" aria-label="前の週" onclick="moveWeek(-1)"${weekOffset<=-520?' disabled':''}>‹</button><strong>${short(start)} ～ ${short(end)}</strong><button type="button" class="week-nav" aria-label="次の週" onclick="moveWeek(1)"${weekOffset===0?' disabled':''}>›</button></div><div class="week-metrics"><div><b>${total}</b>確定した任務</div><div><b>${active}</b>活動した日</div><div><b>${xp}</b>任務の経験値</div></div><ol class="week-chart" aria-label="曜日ごとの確定任務">${plots}</ol>`;
 }
-function report(){let m=val('month');if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)){$('#result').textContent='対象月を選んでください';return}let q=S.quests.filter(x=>x.date.startsWith(m)),t=S.transactions.filter(x=>x.date.startsWith(m)),sum=k=>t.filter(x=>x.type===k).reduce((a,x)=>a+Number(x.amount),0);let xp=q.filter(x=>x.status==='confirmed').reduce((a,x)=>a+x.xp,0);$('#result').textContent=`任務獲得 ${xp} 経験値 ／ 確定達成 ${q.filter(x=>x.done).length}/${q.length}件 ／ 収入 ${sum('income')}円 ／ 支出 ${sum('expense')}円 ／ 差引 ${sum('income')-sum('expense')}円`}function backup(){try{let raw=blocked?localStorage.getItem('idealSelfData'):JSON.stringify(S,null,2);if(raw===null)throw Error('書き出せるデータがありません');let u=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='ideal-self-'+(blocked?'recovery-':'backup-')+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}catch(e){alert('書き出し失敗：'+e.message)}}
+function report(){let m=val('month');if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)){$('#result').textContent='対象月を選んでください';return}let q=S.quests.filter(x=>x.date.startsWith(m)),t=S.transactions.filter(x=>x.date.startsWith(m)),sum=k=>t.filter(x=>x.type===k).reduce((a,x)=>a+Number(x.amount),0);let xp=q.filter(x=>x.status==='confirmed').reduce((a,x)=>a+x.xp,0);$('#result').textContent=`任務獲得 ${xp} 経験値 ／ 確定達成 ${q.filter(x=>x.done).length}/${q.length}件 ／ 収入 ${sum('income')}円 ／ 支出 ${sum('expense')}円 ／ 差引 ${sum('income')-sum('expense')}円`}
 function validateBackup(d){
  let record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
  if(!record(d))throw Error('データ形式が不正です');
@@ -837,19 +1343,6 @@ function validateBackup(d){
  if(s.debts.some(t=>typeof t.name!=='string'||(t.balance!=null&&(!Number.isSafeInteger(Number(t.balance))||Number(t.balance)<0))))throw Error('借入の形式が不正です');
  return s
 }
-async function restore(e){
- let input=e.target,file=input.files?.[0];input.value='';if(!file)return;
- try{
-  let candidate=validateBackup(JSON.parse(await file.text()));
-  if(!confirm('現在のデータを置き換えますか？\nバックアップ：クエスト '+candidate.quests.length+'件・取引 '+candidate.transactions.length+'件\n今のデータを残す場合は、先に「書き出す」を押してください。'))return;
-  let previous=S;S=candidate;
-  try{persist()}catch(err){S=previous;throw err}
-  blocked=false;rewardCount=S.achievements.length;titleCount=S.titles.length;
-  for(const key of Object.keys(drafts))delete drafts[key];
-  for(const key of Object.keys(formDrafts))delete formDrafts[key];
-  render();alert('バックアップを復元しました');
- }catch(e){alert('復元失敗：'+e.message)}
-}
 const skillLabels=['規律','知性','身体','魅力','美学','精神'];
 function radar(){let vals=skills.map(k=>Math.max(0,Number(S.skills[k])||0)),max=Math.max(100,...vals),point=(i,r)=>[150+Math.sin(i*Math.PI/3)*r,120-Math.cos(i*Math.PI/3)*r],poly=r=>skills.map((_,i)=>point(i,r).join(',')).join(' ');return `<svg viewBox="0 0 300 245" width="100%" role="img" aria-label="能力値レーダーチャート">${[25,50,75,100].map(r=>`<polygon points="${poly(r)}" fill="none" stroke="#514329"/>`).join('')}${skills.map((_,i)=>{let [x,y]=point(i,100),[a,b]=point(i,115);return `<line x1="150" y1="120" x2="${x}" y2="${y}" stroke="#514329"/><text x="${a}" y="${b+4}" text-anchor="middle" fill="#e6c978" font-size="11">${skillLabels[i]}</text>`}).join('')}<polygon points="${vals.map((v,i)=>point(i,100*v/max).join(',')).join(' ')}" fill="#d8b76555" stroke="#d8b765" stroke-width="2"/></svg><small>尺度：0–${max} 経験値（全能力共通）</small>`}
 const branches=[['習慣の基礎','自己統制','規律の達人'],['学習の基礎','論理的思考','知識の統合'],['身体の基礎','継続的鍛錬','身体管理の達人'],['対人の基礎','落ち着いた対話','信頼を築く力'],['身だしなみ','洗練された美学','独自のスタイル'],['感情の理解','柔軟な対応','精神的安定']];
@@ -859,9 +1352,9 @@ function photoSettings(i,small){let t=S.settings.photoAdjust?.[i]?.[small?'icon'
 function imageTools(i){return `<div class="imageTools"><label>本人画像を選択<input type="file" accept="image/*" onchange="setPortrait(${i},this)"></label>${S.settings.portraits?.[i]?btn('画像位置を調整',`editPhoto(${i})`)+btn('画像を解除',`clearPortrait(${i})`):''}</div>`}
 let editIndex=0,editMode='main';function editPhoto(i){editIndex=i;editMode='main';$('#photoDialog').showModal();loadPhotoEditor()}
 function loadPhotoEditor(){let t=photoSettings(editIndex,editMode==='icon');$('#photoMode').value=editMode;for(let k of ['x','y','z'])$('#photo'+k).value=t[k];previewPhoto()}
-function previewPhoto(){let src=S.settings.portraits[editIndex],x=+val('photox'),y=+val('photoy'),z=+val('photoz');$('#photoPreview').className=editMode==='icon'?'avatar previewIcon':'portrait';$('#photoPreview').innerHTML=`<img src="${src}" alt="" style="object-position:${x}% ${y}%;transform-origin:${x}% ${y}%;transform:scale(${z})">`}
-function savePhoto(){let a=S.settings.photoAdjust||{},b=a[editIndex]||{};b[editMode]={x:+val('photox'),y:+val('photoy'),z:+val('photoz')};a[editIndex]=b;S.settings.photoAdjust=a;if(save())$('#photoDialog').close()}
-async function setPortrait(i,input){try{let f=input.files[0];if(!f)return;let url=URL.createObjectURL(f),im=new Image();try{im.src=url;await im.decode();let c=document.createElement('canvas'),r=Math.min(1,640/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));c.getContext('2d').drawImage(im,0,0,c.width,c.height);let data=c.toDataURL('image/jpeg',.8);S.settings.portraits={...S.settings.portraits,[i]:data};save()}finally{URL.revokeObjectURL(url)}}catch(e){alert('画像を読み込めません：'+e.message)}}function clearPortrait(i){if(confirm('画像を解除しますか？')){delete S.settings.portraits[i];save()}}function roleModelMarker(){return '<div class="role-model-marker">'+rankEmblem(10)+'<div><b>レベル100（最高）</b><small>理想像・固定</small></div></div>'}
+function previewPhoto(){let src=S.settings.portraits?.[editIndex];if(typeof src!=='string'||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src)){$('#photoPreview').replaceChildren();return}let x=+val('photox'),y=+val('photoy'),z=+val('photoz');$('#photoPreview').className=editMode==='icon'?'avatar previewIcon':'portrait';$('#photoPreview').innerHTML=`<img src="${src}" alt="" style="object-position:${x}% ${y}%;transform-origin:${x}% ${y}%;transform:scale(${z})">`}
+async function savePhoto(){let a=S.settings.photoAdjust||{},b=a[editIndex]||{};b[editMode]={x:+val('photox'),y:+val('photoy'),z:+val('photoz')};a[editIndex]=b;S.settings.photoAdjust=a;if(await save())$('#photoDialog').close()}
+async function setPortrait(i,input){const mine=generation;try{let f=input.files[0];if(!f)return;let url=URL.createObjectURL(f),im=new Image();try{im.src=url;await im.decode();if(!appVisible()||busy||mine!==generation)return;let c=document.createElement('canvas'),r=Math.min(1,640/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));c.getContext('2d').drawImage(im,0,0,c.width,c.height);let data=c.toDataURL('image/jpeg',.8);S.settings.portraits={...S.settings.portraits,[i]:data};await save()}finally{URL.revokeObjectURL(url)}}catch(e){alert('画像を読み込めません：'+e.message)}}async function clearPortrait(i){if(confirm('画像を解除しますか？')){delete S.settings.portraits[i];await save()}}function roleModelMarker(){return '<div class="role-model-marker">'+rankEmblem(10)+'<div><b>レベル100（最高）</b><small>理想像・固定</small></div></div>'}
 function characterIntro(i){let a=[[],['G','気品・自制心','身だしなみと日々の規律を磨く'],['H','美学・信念','自分の価値観を行動で示す'],['W','冷静・実行力','小さな任務を確実に終える'],['L','論理・観察','根拠を持って考える'],['∞','自信・余裕','実力と他者への配慮を育てる']][i];let q=S.quests.filter(q=>q.char===i&&q.date===today());return `${portraitImage(i)}${imageTools(i)}<p>${a[2]}</p><small>このテーマで今日確定した任務 ${q.filter(x=>x.status==='confirmed').length}/${q.length}</small>`}
 const groupOpen={};function groupToggle(el){if(el.isConnected)groupOpen[el.dataset.group]=el.open}function groupsFor(date){
  const rows=nameLabels.map((n,i)=>{let a=S.quests.filter(q=>q.char===i&&q.date===date);if(!a.length)return '';const done=a.filter(q=>q.status!=='open').length,key=tab+'-'+date+'-'+i;
@@ -869,9 +1362,9 @@ const groupOpen={};function groupToggle(el){if(el.isConnected)groupOpen[el.datas
  return rows||'<p><small>この日のクエストはまだありません。</small></p>';
 }
 function questGroups(){const past=S.quests.filter(q=>q.date!==today()).sort((a,b)=>b.date.localeCompare(a.date));return groupsFor(today())+`<details class="dashboard-extra"><summary>過去・未来の任務</summary>${past.map(q=>questRow(q)).join('')||empty}</details>`}
-function finance(){let t=S.transactions.filter(x=>x.date.startsWith(today().slice(0,7))),sum=k=>t.filter(x=>x.type===k).reduce((a,x)=>a+Number(x.amount),0),income=sum('income'),expense=sum('expense'),known=S.debts.every(d=>d.balance!==null),debt=S.debts.reduce((a,d)=>a+(Number(d.balance)||0),0),base=S.settings.debtBaseline,groups={};t.filter(x=>x.type==='expense').forEach(x=>{let k=x.category||'その他';groups[k]=(groups[k]||0)+Number(x.amount)});return `<small>${today().slice(0,7)} · 登録済み取引のみ</small><p>収入 <b class="good">¥${income.toLocaleString()}</b>　支出 <b>¥${expense.toLocaleString()}</b></p><div class="metric">差引 ¥${(income-expense).toLocaleString()}</div>${Object.entries(groups).map(([k,v])=>`<p>${esc(k)} ¥${v.toLocaleString()}</p><div class="bar"><b style="width:${expense?100*v/expense:0}%"></b></div>`).join('')}<h3>返済進捗</h3>${known&&base>0?`<p>基準 ¥${base.toLocaleString()} → 現在 ¥${debt.toLocaleString()}</p><div class="bar"><b style="width:${Math.max(0,Math.min(100,100*(base-debt)/base))}%"></b></div><p>残高減少率 ${((base-debt)/base*100).toFixed(1)}%</p>`:'<p>全残高と返済基準を登録すると表示されます。</p>'}`}
-function baseline(){if(!S.debts.every(d=>d.balance!==null))return alert('全残高を入力・保存してください');let n=S.debts.reduce((a,d)=>a+Number(d.balance),0);if(n>0&&confirm('現在の合計残高を返済基準に設定しますか？')){S.settings.debtBaseline=n;save()}}
-let audioCtx;async function tone(f=550,force=false){if(!force&&!S.settings.sound)return;try{let A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error('音声非対応');audioCtx=audioCtx||new A();if(audioCtx.state!=='running')await audioCtx.resume();let seq=f===880?[523,659,784,1047]:f===660?[523,784]:[f];seq.forEach((hz,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+i*.13;o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.2)});return true}catch(e){if(force)alert('音声再生エラー：'+e.message);return false}}function toggleSound(){S.settings.sound=!S.settings.sound;if(S.settings.sound)tone(550);save()}function testSound(){tone(880,true)}
+function finance(){let t=S.transactions.filter(x=>x.date.startsWith(today().slice(0,7))),sum=k=>t.filter(x=>x.type===k).reduce((a,x)=>a+Number(x.amount),0),income=sum('income'),expense=sum('expense'),known=S.debts.every(d=>d.balance!==null),debt=S.debts.reduce((a,d)=>a+(Number(d.balance)||0),0),base=Number(S.settings.debtBaseline),groups=Object.create(null);t.filter(x=>x.type==='expense').forEach(x=>{let k=x.category||'その他';groups[k]=(groups[k]||0)+Number(x.amount)});return `<small>${today().slice(0,7)} · 登録済み取引のみ</small><p>収入 <b class="good">¥${income.toLocaleString()}</b>　支出 <b>¥${expense.toLocaleString()}</b></p><div class="metric">差引 ¥${(income-expense).toLocaleString()}</div>${Object.entries(groups).map(([k,v])=>`<p>${esc(k)} ¥${v.toLocaleString()}</p><div class="bar"><b style="width:${expense?100*v/expense:0}%"></b></div>`).join('')}<h3>返済進捗</h3>${known&&base>0?`<p>基準 ¥${base.toLocaleString()} → 現在 ¥${debt.toLocaleString()}</p><div class="bar"><b style="width:${Math.max(0,Math.min(100,100*(base-debt)/base))}%"></b></div><p>残高減少率 ${((base-debt)/base*100).toFixed(1)}%</p>`:'<p>全残高と返済基準を登録すると表示されます。</p>'}`}
+async function baseline(){if(!S.debts.every(d=>d.balance!==null))return alert('全残高を入力・保存してください');let n=S.debts.reduce((a,d)=>a+Number(d.balance),0);if(n>0&&confirm('現在の合計残高を返済基準に設定しますか？')){S.settings.debtBaseline=n;await save()}}
+let audioCtx;async function tone(f=550,force=false){if(!force&&!S.settings.sound)return;try{let A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error('音声非対応');audioCtx=audioCtx||new A();if(audioCtx.state!=='running')await audioCtx.resume();let seq=f===880?[523,659,784,1047]:f===660?[523,784]:[f];seq.forEach((hz,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+i*.13;o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.2)});return true}catch(e){if(force)alert('音声再生エラー：'+e.message);return false}}async function toggleSound(){S.settings.sound=!S.settings.sound;if(S.settings.sound)tone(550);await save()}function testSound(){tone(880,true)}
 function rewardNotice(){let a=S.achievements.slice(rewardCount),t=S.titles.slice(titleCount);rewardCount=S.achievements.length;titleCount=S.titles.length;if(!a.length&&!t.length)return;let el=document.createElement('div');el.className='rewardToast';el.textContent=[...a.map(x=>'実績解放：'+displayLabel(awardLabels,x.name)),...t.map(x=>'称号獲得：'+displayLabel(awardLabels,x))].join(' / ');document.body.append(el);setTimeout(()=>el.remove(),4500)}
 const reviewFields=['食事・身体','学業・自己研鑽','精神・気分','明日の改善点'];function reviewExtras(){let x=drafts[reviewDate]?.extras??S.reviews[reviewDate]?.extras??{};return reviewFields.map((k,i)=>`<label>${k}<textarea id="extra${i}">${esc(x[k]??'')}</textarea></label>`).join('')}function readExtras(){return Object.fromEntries(reviewFields.map((k,i)=>[k,$('#extra'+i)?.value??'']))}
 const drafts={};
@@ -882,9 +1375,9 @@ function activeStreak(h){return h.last===today()||h.last===dayShift(today(),-1)?
 function streakFor(i){let dates=new Set(S.quests.filter(q=>q.char===i&&q.status==='confirmed'&&q.date<=today()).map(q=>q.date));let d=dates.has(today())?today():dayShift(today(),-1),n=0;while(dates.has(d)){n++;d=dayShift(d,-1)}return n}
 function autoStreakView(){return nameLabels.map((n,i)=>`<div class="item">${n} · ${streakFor(i)}日</div>`).join('')+'<small>手本ごとに、プレイヤーが任務を1件以上確定した連続日数</small>'}
 function autoRewards(){let count=S.quests.filter(q=>q.status==='confirmed').length;let rules=[[count>=1,'FIRST STEP','始まりの一歩'],[count>=10,'TEN MISSIONS','実行者'],[count>=50,'FIFTY MISSIONS','不屈の挑戦者'],[S.characters[0].level>=10,'LEVEL 10','APPRENTICE'],[names.some((_,i)=>streakFor(i)>=7),'SEVEN DAYS','継続の証'],[skills.some(k=>S.skills[k]>=1000),'SKILL MASTER','技能の探究者']];for(let [ok,a,t] of rules){if(ok&&!S.achievements.some(x=>x.name===a)){S.achievements.push({name:a,date:today()});event('ACHIEVEMENT','PLAYER',a)}if(ok&&!S.titles.includes(t))S.titles.push(t)}S.characters.forEach(c=>{c.badges=Array.from(new Set([...(c.badges||[]),...ranks.slice(0,rank(c.highestLevel)+1)]))})}
-function bossView(q){if(q.kind!=='BOSS')return '';let hp=q.status==='confirmed'?0:q.hp??100,i=S.special.indexOf(q);return `<p class="gold">ボスの残り体力 ${hp}%</p><div class="bar bossbar"><b style="width:${hp}%"></b></div>${q.status==='open'?btn('進捗を設定',`bossProgress(${i})`):''}`}
-function bossProgress(i){let q=S.special[i],v=prompt('達成進捗（0〜100%）',String(100-(q.hp??100)));if(v===null||v.trim()===''||!Number.isInteger(+v)||+v<0||+v>100)return;q.hp=100-Number(v);save()}
-function bulkTx(){try{let a=JSON.parse(val('txbulk'));if(!Array.isArray(a)||!a.length)throw Error('配列が必要');let list=a.map(x=>{if(!positive(x.amount)||!validDate(x.date)||!['expense','income'].includes(x.type)||typeof x.category!=='string'||typeof x.method!=='string')throw Error('取引形式が不正');return {date:x.date,amount:x.amount,type:x.type,category:x.category,method:x.method,memo:String(x.memo||x.category)}});if(!confirm(list.length+'件を追加しますか？（同一取引も追加されます）'))return;S.transactions.push(...list);saveWithDraft('transactionCode')}catch(e){alert(e.message)}}
+function bossView(q){if(q.kind!=='BOSS')return '';let hp=q.status==='confirmed'?0:Math.max(0,Math.min(100,Number(q.hp??100)||0)),i=S.special.indexOf(q);return `<p class="gold">ボスの残り体力 ${hp}%</p><div class="bar bossbar"><b style="width:${hp}%"></b></div>${q.status==='open'?btn('進捗を設定',`bossProgress(${i})`):''}`}
+async function bossProgress(i){let q=S.special[i],v=prompt('達成進捗（0〜100%）',String(100-(q.hp??100)));if(v===null||v.trim()===''||!Number.isInteger(+v)||+v<0||+v>100)return;q.hp=100-Number(v);await save()}
+async function bulkTx(){try{let a=JSON.parse(val('txbulk'));if(!Array.isArray(a)||!a.length)throw Error('配列が必要');let list=a.map(x=>{if(!positive(x.amount)||!validDate(x.date)||!['expense','income'].includes(x.type)||typeof x.category!=='string'||typeof x.method!=='string')throw Error('取引形式が不正');return {date:x.date,amount:x.amount,type:x.type,category:x.category,method:x.method,memo:String(x.memo||x.category)}});if(!confirm(list.length+'件を追加しますか？（同一取引も追加されます）'))return;S.transactions.push(...list);await saveWithDraft('transactionCode')}catch(e){alert(e.message)}}
 let questMotionCurrent=null;
 function showQuestMotion(id){
  if(id===null||id===undefined)return;
@@ -912,7 +1405,7 @@ function startLaunch(){
  launchTimer=setTimeout(dismissLaunch,2000);
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!screen.hidden){e.preventDefault();dismissLaunch(true)}});
 }
-render();startLaunch();scheduleDayTick();
+void bootPreview();scheduleDayTick();
 document.addEventListener('input',rememberFormInput);
 document.addEventListener('change',rememberFormInput);
 window.addEventListener('focus',updateVisibleDay);
@@ -920,7 +1413,8 @@ window.addEventListener('pageshow',updateVisibleDay);
 document.addEventListener('visibilitychange',updateVisibleDay);
 document.addEventListener('close',updateVisibleDay,true);
 document.addEventListener('focusout',()=>setTimeout(updateVisibleDay,0));
-if('serviceWorker'  in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
 
 
