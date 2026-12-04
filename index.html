@@ -476,7 +476,21 @@ dialog::backdrop{background:#08090bd4}
 .home-utilities .home-help{margin:0;padding:0 3px}
 .home-utilities .home-help>summary{min-height:36px;font-size:11px}
 .home-utilities .home-help .guideSteps{margin-top:2px}
-.home-video-icon::before{content:"";display:inline-block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #c9ad80;vertical-align:middle}</style></head><body><div id="idealStartup" class="ideal-startup" hidden aria-label="起動画面"><div class="ideal-startup__center"><div class="ideal-startup__crest"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+.home-video-icon::before{content:"";display:inline-block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #c9ad80;vertical-align:middle}
+/* The badge roadmap is local to Home; the existing collection remains shared. */
+.home-badge-roadmap{margin:14px 0 12px}
+.home-badge-next{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center;padding:9px 11px;border:1px solid #766044;border-radius:12px;background:linear-gradient(135deg,#241e16,#1b1813);color:#f7e7c9}
+.home-badge-next .rank-emblem{width:36px}
+.home-badge-next__copy{min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
+.home-badge-next__copy>small{color:#e4c893;font-size:11px;letter-spacing:.06em}
+.home-badge-next__copy>strong{color:#f8ebd4;font-size:15px;line-height:1.2}
+.home-badge-next__copy>span{color:#d5c4a4;font-size:12px}
+.home-badge-list{margin-top:6px;border-bottom:1px solid #4a3a27}
+.home-badge-list>summary{display:list-item;min-height:44px;padding:12px 4px;color:#ead4ab;font-size:13px;font-weight:650;cursor:pointer}
+.home-badge-list>summary:focus-visible{outline:2px solid #e7c994;outline-offset:2px;border-radius:4px}
+.home-badge-list>.rank-collection{margin:0 0 10px}
+@media(max-width:360px){.home-badge-list .rank-tile{grid-template-columns:30px minmax(0,1fr);gap:5px}.home-badge-list .rank-emblem{width:30px}.home-badge-list .rank-tile small{word-break:keep-all;overflow-wrap:normal}}
+</style></head><body><div id="idealStartup" class="ideal-startup" hidden aria-label="起動画面"><div class="ideal-startup__center"><div class="ideal-startup__crest"><svg class="ideal-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
   <path class="ideal-brand-field" d="M40 3 69 20v40L40 77 11 60V20Z" fill="#121110" stroke="#e8c477" stroke-width="1.6"/>
   <path d="M40 8 64 22v36L40 72 16 58V22Z" fill="none" stroke="#a68243" stroke-width=".85"/>
   <path d="M12 33V21L40 4l27 16M12 55v5l28 16 28-16v-5" fill="none" stroke="#fff0ba" stroke-width="1.4"/>
@@ -490,7 +504,7 @@ dialog::backdrop{background:#08090bd4}
   <path d="M24 24h12v3h-3v26h3v3H24v-3h3V27h-3z" fill="#ffe6a4"/>
   <path d="M57 24 54 29H44v8h8l5 5v9l-5 5H39l3-5h9v-9h-8l-5-5v-8l5-5z" fill="#eac679"/>
   <path d="m40 12 2.5 3-2.5 3-2.5-3zm0 50 2.5 3-2.5 3-2.5-3z" fill="#fff0ba"/>
-</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.3.4</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
+</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.3.5</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
 <dialog id="questImport" class="work-dialog" aria-labelledby="questImportTitle"><h2 id="questImportTitle">一括登録の確認</h2><div id="questImportBody"></div><div class="work-actions"><button type="button" onclick="confirmBulk()">この内容で登録</button><button type="button" onclick="this.closest('dialog').close()">戻る</button></div></dialog>
 <dialog id="transactionEdit" class="work-dialog" aria-labelledby="transactionEditTitle"><h2 id="transactionEditTitle">取引を編集</h2><div id="transactionEditBody"></div><div class="work-actions"><button type="button" onclick="saveTransactionEdit()">変更を保存</button><button type="button" onclick="this.closest('dialog').close()">取り消し</button></div></dialog><dialog id="levelup" aria-labelledby="levelup-title"><h2 id="levelup-title">レベルアップ</h2><div class="levelup-medal"></div><div id="levelmsg"></div><button type="button" onclick="this.closest('dialog').close()">閉じる</button></dialog><dialog id="photoDialog"><h2>画像調整</h2><select id="photoMode" onchange="editMode=this.value;loadPhotoEditor()"><option value="main">大型画像</option><option value="icon">円形アイコン</option></select><div id="photoPreview"></div><label>横位置<input id="photox" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>縦位置<input id="photoy" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>拡大<input id="photoz" type="range" min="1" max="3" step=".05" oninput="previewPhoto()"></label><button onclick="savePhoto()">保存</button> <button onclick="this.closest('dialog').close()">取消</button></dialog><script>
 const $=s=>document.querySelector(s),today=()=>new Date(Date.now()+32400000).toISOString().slice(0,10),names=['PLAYER','GACKT','氷室京介','JOHN WICK','L','五条悟'],skills=['DISCIPLINE','INTELLIGENCE','PHYSICAL','CHARISMA','AESTHETIC','MENTAL'],ranks=['NOVICE','APPRENTICE','WARRIOR','ELITE','EXPERT','MASTER','GRAND MASTER','ASCENDANT','MYTHIC','IMMORTAL','LEGEND'],marks=['◇','⬡','⚔','✦','◆','♜','♛','⚡','★','☀','♚'],tabs=['STATUS','QUESTS','REVIEW','FINANCE'];const menuTabs=['CHARACTERS','SKILLS','SPECIAL','HISTORY','VIDEO'];
@@ -646,6 +660,14 @@ function homeVideo(){
  const inner=`<span class="home-video-icon" aria-hidden="true"></span><span class="home-video-copy"><small>今日の動画</small><b>${detail}</b></span><span class="home-video-arrow" aria-hidden="true">›</span>`;
  return v?`<a class="home-video" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`:`<button type="button" class="home-video" onclick="go('VIDEO')">${inner}</button>`;
 }
+function homeBadgeRoadmap(c){
+ const level=progress(c).l,current=rank(level),next=current+1;
+ const finalRank=next>=rankLabels.length,preview=finalRank?current:next;
+ const milestone=next*10,alreadyEarned=rank(c.highestLevel)>=next;
+ const eyebrow=finalRank?'最終バッジ':'次のバッジ';
+ const note=finalRank?'最終バッジに到達済み':`レベル ${milestone} で${alreadyEarned?'到達 · 獲得済み':`解放 · あと ${milestone-level} レベル`}`;
+ return `<div class="home-badge-roadmap"><div class="home-badge-next">${rankEmblem(preview)}<span class="home-badge-next__copy"><small>${eyebrow}</small><strong>${rankLabels[preview]}</strong><span>${note}</span></span></div><details class="home-badge-list"><summary>バッジ一覧</summary>${rankCollection(c)}</details></div>`;
+}
 function growthCompact(c){
  const p=progress(c),r=rank(p.l);
  return `<div class="home-progress"><div class="rank-hero"><button type="button" class="rank-turn" onclick="replayMedal(this)" aria-label="勲章を3Dで見る">${rankEmblem(r,true)}</button></div><div><span class="rank-name">${rankLabels[r]}</span><h2>レベル ${p.l}</h2><div class="bar"><b style="width:${p.l===100?100:100*p.x/p.n}%"></b></div><small>${p.l===100?'最高レベル':p.x+' / '+p.n+' 経験値'}</small></div></div>`;
@@ -654,7 +676,7 @@ function menuView(){
  const lines=[['CHARACTERS','理想像と自分の勲章'],['SKILLS','能力・習慣・実績'],['SPECIAL','節目に挑むときだけ'],['VIDEO','おすすめを1日1本'],['HISTORY','月の記録とバックアップ']];
  return `<section class="menu-page" aria-labelledby="app-menu-title"><h2 id="app-menu-title">メニュー</h2><div class="menu-list">${lines.map(([k,sub])=>`<button type="button" onclick="go('${k}')"><span>${tabLabels[k]}<small>${sub}</small></span></button>`).join('')}</div></section>`;
 }
-function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'||menuTabs.includes(tab)?'page':'false');$('#nav').innerHTML=tabs.map(t=>`<button type="button" class="${t===tab?'active':''}" aria-current="${t===tab?'page':'false'}" onclick="go('${t}')">${tabLabels[t]}</button>`).join('');$('#foot').innerHTML=`<div class="row gold"><b>レベル ${S.characters[0].level}</b><b>${S.characters[0].xp} 経験値</b></div>`;let o='',qs=S.quests.filter(q=>q.date===today());if(tab==='STATUS'){o=missionConsole(qs)+card('自分の成長',growthCompact(S.characters[0])+homeStreak())+'<div class="home-utilities">'+homeVideo()+'<details class="dashboard-extra home-help"><summary>使い方</summary>'+quickGuide()+'</details></div>'}if(tab==='MENU'){o=menuView()}if(tab==='VIDEO'){o=dailyVideoView()}if(tab==='CHARACTERS'){const me=S.characters[0];o=card('あなたの成長',player(me)+rankCollection(me))+card('理想像について','<p>5人は最高レベルの理想像です。どの人物を手本にした任務でも、経験値が入るのはプレイヤーだけです。</p>')+S.characters.slice(1).map((_c,i)=>card(nameLabels[i+1],roleModelMarker()+characterIntro(i+1))).join('')+card('あなたの経験値を手動で加算',field('追加する経験値','mx','number')+select('ms',skillLabels)+btn('手動加算','manual()'))}if(tab==='QUESTS'){
+function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'||menuTabs.includes(tab)?'page':'false');$('#nav').innerHTML=tabs.map(t=>`<button type="button" class="${t===tab?'active':''}" aria-current="${t===tab?'page':'false'}" onclick="go('${t}')">${tabLabels[t]}</button>`).join('');$('#foot').innerHTML=`<div class="row gold"><b>レベル ${S.characters[0].level}</b><b>${S.characters[0].xp} 経験値</b></div>`;let o='',qs=S.quests.filter(q=>q.date===today());if(tab==='STATUS'){o=missionConsole(qs)+card('自分の成長',growthCompact(S.characters[0])+homeBadgeRoadmap(S.characters[0])+homeStreak())+'<div class="home-utilities">'+homeVideo()+'<details class="dashboard-extra home-help"><summary>使い方</summary>'+quickGuide()+'</details></div>'}if(tab==='MENU'){o=menuView()}if(tab==='VIDEO'){o=dailyVideoView()}if(tab==='CHARACTERS'){const me=S.characters[0];o=card('あなたの成長',player(me)+rankCollection(me))+card('理想像について','<p>5人は最高レベルの理想像です。どの人物を手本にした任務でも、経験値が入るのはプレイヤーだけです。</p>')+S.characters.slice(1).map((_c,i)=>card(nameLabels[i+1],roleModelMarker()+characterIntro(i+1))).join('')+card('あなたの経験値を手動で加算',field('追加する経験値','mx','number')+select('ms',skillLabels)+btn('手動加算','manual()'))}if(tab==='QUESTS'){
  const paste=card('朝のコードを一括登録','<label>届いたコードをここに貼り付け<textarea id="bulk" placeholder="一括登録用テキスト" spellcheck="false"></textarea></label><p><small>登録前に内容を確認できます。すでにある任務は追加しません。</small></p>'+btn('一括登録','bulk()'));
  const log=card('クエスト一覧',questGroups());
  const custom='<details class="custom-quest"><summary>自分のクエストを追加（任意）</summary>'+card('自分で作りたいときだけ','<p>朝のコードだけで進めるなら、この欄は使わなくて大丈夫です。</p>'+field('任務名','qt')+field('経験値','qx','number')+field('日付','qd','date',today())+select('qc',nameLabels)+select('qsk',skillLabels)+'<label><input id="qi" type="checkbox">重要任務</label><label><input id="qa" type="checkbox">条件付きペナルティに同意</label>'+btn('登録','addQuest()'))+'</details>';
@@ -900,5 +922,6 @@ document.addEventListener('close',updateVisibleDay,true);
 document.addEventListener('focusout',()=>setTimeout(updateVisibleDay,0));
 if('serviceWorker'  in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
+
 
 
