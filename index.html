@@ -16,9 +16,11 @@
 .rank-name{color:#ffe3a0;font-size:13px;font-weight:700;letter-spacing:.04em;border:1px solid #8d743e;border-radius:999px;padding:4px 10px;background:#18150f}
 .rank-collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
 .rank-tile{display:grid;grid-template-columns:35px minmax(0,1fr);align-items:center;gap:6px;min-width:0;padding:6px;border:1px solid #685635;border-radius:10px;background:#201b12}
-.rank-tile[data-state="current"]{background:#2c2312;border:1.5px solid #f3cd70}
-.rank-tile[data-state="locked"]{border-color:#525963;background:#191a1e}
-.rank-tile[data-state="locked"] .rank-emblem{color:#9ea8b7}
+.rank-tile[data-state]{border-color:var(--tile-border);background:linear-gradient(145deg,var(--tile-tint),transparent 74%),#18191d}
+.rank-tile[data-state] .rank-core{fill:var(--tile-core)}
+.rank-tile[data-state="locked"] .rank-edge{stroke:currentColor;opacity:.48}
+.rank-tile[data-state="earned"]{border-color:var(--tile-border);box-shadow:inset 0 0 16px var(--tile-tint)}
+.rank-tile[data-state="current"]{background:linear-gradient(145deg,var(--tile-tint),transparent 82%),#282012;border-color:#f3cd70;box-shadow:inset 0 0 0 1px #f3cd7080}
 .rank-tile b,.rank-tile small{display:block;line-height:1.3;overflow-wrap:anywhere}
 .rank-tile b{color:#f8efe0;font-size:12px}.rank-tile small{color:#c6cbd2;font-size:10px;margin-top:2px}
 .rank-tile[data-state="current"] small{color:#ffdda0;font-weight:700}
@@ -539,6 +541,18 @@ dialog::backdrop{background:#08090bd4}
  .quest-xp-track b{animation:none}
 }
 
+.home-weight{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 4px 4px;color:#dad5ca;font-size:.78rem}
+.home-weight b{color:#f2e2c4;white-space:nowrap}
+.home-weight small{margin-inline-start:7px;color:#c5bfb2;white-space:nowrap}
+.review-weight-date{margin:.25rem 0 .55rem;color:#d1c9b9;font-size:.82rem}
+.review-weight-form{display:flex;align-items:end;gap:8px;flex-wrap:wrap}
+.review-weight-form label{flex:1 1 140px;min-width:0;margin:0}
+.review-weight-form input{display:block;margin-bottom:0}
+.review-weight-form button{flex:0 0 auto;margin:0;min-height:44px}
+.review-weight-history{margin-top:12px}
+.review-weight-history ul{list-style:none;padding:0;margin:.4rem 0 0}
+.review-weight-history li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:.85rem}
+
 </style></head><body>
 <section id="previewGate" aria-labelledby="previewTitle">
 <p class="gold">IDEAL SELF</p>
@@ -575,7 +589,7 @@ dialog::backdrop{background:#08090bd4}
   <path d="M24 24h12v3h-3v26h3v3H24v-3h3V27h-3z" fill="#ffe6a4"/>
   <path d="M57 24 54 29H44v8h8l5 5v9l-5 5H39l3-5h9v-9h-8l-5-5v-8l5-5z" fill="#eac679"/>
   <path d="m40 12 2.5 3-2.5 3-2.5-3zm0 50 2.5 3-2.5 3-2.5-3z" fill="#fff0ba"/>
-</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.4.1</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
+</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.4.2</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
 <dialog id="questImport" class="work-dialog" aria-labelledby="questImportTitle"><h2 id="questImportTitle">一括登録の確認</h2><div id="questImportBody"></div><div class="work-actions"><button type="button" onclick="confirmBulk()">この内容で登録</button><button type="button" onclick="this.closest('dialog').close()">戻る</button></div></dialog>
 <dialog id="transactionEdit" class="work-dialog" aria-labelledby="transactionEditTitle"><h2 id="transactionEditTitle">取引を編集</h2><div id="transactionEditBody"></div><div class="work-actions"><button type="button" onclick="saveTransactionEdit()">変更を保存</button><button type="button" onclick="this.closest('dialog').close()">取り消し</button></div></dialog><dialog id="levelup" aria-labelledby="levelup-title"><h2 id="levelup-title">レベルアップ</h2><div class="levelup-medal"></div><div id="levelmsg"></div><button type="button" onclick="this.closest('dialog').close()">閉じる</button></dialog><dialog id="photoDialog"><h2>画像調整</h2><select id="photoMode" onchange="editMode=this.value;loadPhotoEditor()"><option value="main">大型画像</option><option value="icon">円形アイコン</option></select><div id="photoPreview"></div><label>横位置<input id="photox" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>縦位置<input id="photoy" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>拡大<input id="photoz" type="range" min="1" max="3" step=".05" oninput="previewPhoto()"></label><button onclick="savePhoto()">保存</button> <button onclick="this.closest('dialog').close()">取消</button></dialog>
 <dialog class="work-dialog" id="previewRestoreDialog" aria-labelledby="previewRestoreTitle">
@@ -837,7 +851,7 @@ const displayLabel=(labels,k)=>Object.prototype.hasOwnProperty.call(labels,k)?la
 const displayName=n=>nameLabels[names.indexOf(n)]??nameLabels[oldNameLabels.indexOf(n)]??n;
 const displaySkill=k=>skillLabels[skills.indexOf(k)]??k;
 const displayDetail=e=>e.type==='ACHIEVEMENT'?displayLabel(awardLabels,e.detail):e.type==='XP'||e.type==='PENALTY'?String(e.detail??'').replace(/ XP$/,' 経験値'):e.detail;
-function fresh(){return {schemaVersion:4,characters:names.map(name=>({name,xp:0,level:1,badges:[]})),skills:Object.fromEntries(skills.map(s=>[s,0])),quests:[],special:[],transactions:[],debts:['メルカード','メルカリ借入','PayPayカード','三井住友カード'].map(name=>({name,balance:null})),events:[],streaks:{},titles:[],achievements:[],equippedTitle:'',settings:{dailyBudget:1000},penalties:[],reviews:{},created:today()}}
+function fresh(){return {schemaVersion:4,characters:names.map(name=>({name,xp:0,level:1,badges:[]})),skills:Object.fromEntries(skills.map(s=>[s,0])),weights:{},quests:[],special:[],transactions:[],debts:['メルカード','メルカリ借入','PayPayカード','三井住友カード'].map(name=>({name,balance:null})),events:[],streaks:{},titles:[],achievements:[],equippedTitle:'',settings:{dailyBudget:1000},penalties:[],reviews:{},created:today()}}
 function migrate(d){if(!d||!Array.isArray(d.characters)||d.characters.length!==6||!Array.isArray(d.quests)||d.characters.some(c=>!Number.isSafeInteger(c.xp)||c.xp<0))throw Error('データ形式が不正です');let s={...fresh(),...d};for(const k of ['quests','special','transactions','debts','events','titles','achievements','penalties'])if(!Array.isArray(s[k]))throw Error(k);s.settings={dailyBudget:1000,...s.settings};s.quests.forEach(q=>{if(!positive(q.xp)||!Number.isInteger(q.char)||!names[q.char]||!skills.includes(q.skill)||!validDate(q.date))throw Error('クエスト形式が不正です');q.id=q.id||uid();q.status=q.done||q.status==='confirmed'?'confirmed':q.status==='pending'?'pending':'open'});s.special.forEach(q=>{q.id=q.id||uid();q.status=q.done||q.status==='confirmed'?'confirmed':q.status==='pending'?'pending':'open'});s.schemaVersion=4;return s}
 const recordStore=createIdealRecordStore(validateBackup);
 const shell=$('#previewApp'), gate=$('#previewGate');
@@ -1092,6 +1106,7 @@ const formPanel={code:'QUESTS',quest:'QUESTS',transaction:'FINANCE',transactionC
 function rememberFormInput(e){
  const field=e.target;if(!field||!field.id||!field.closest?.('#app'))return;
  const id=field.id,key=Object.prototype.hasOwnProperty.call(formKeys,id)?formKeys[id]:/^debt\d+$/.test(id)?'debt':null;
+ if(id==='weightKg'&&tab==='REVIEW'){formDrafts['weight:'+reviewDate]={kg:field.value};return}
  if(!key||formPanel[key]!==tab)return;
  (formDrafts[key]??=Object.create(null))[id]=field.type==='checkbox'?field.checked:field.value;
 }
@@ -1124,14 +1139,14 @@ function scheduleDayTick(){
  const sinceJstMidnight=(Date.now()+32400000)%86400000;
  dayRefreshTimer=setTimeout(()=>{updateVisibleDay();scheduleDayTick()},86400000-sinceJstMidnight+100);
 }
-function go(t){captureReview();syncDay();tab=t;render();scrollTo(0,0)}function rank(l){return l===100?10:Math.floor(l/10)}const rankMetals=['#e9eefb','#ffd6ae','#faf0d9','#ffe2a0','#ffebad','#dce6ff','#ffe6a0','#e5dbff','#fff0b9','#fef7de','#ffdb78'];
+function go(t){captureReview();syncDay();tab=t;render();scrollTo(0,0)}function rank(l){return l===100?10:Math.floor(l/10)}const rankMetals=['#e0e9ff','#e1a574','#8ad3ad','#f1aa82','#8fbefa','#e9989c','#d9acec','#adabff','#7ed8de','#f5e3a1','#ffcc61'];
 const rankSymbols=["M32 20 44 32 32 44 20 32Z M32 27 37 32 32 37 27 32Z","M32 20 43 26 43 38 32 44 21 38 21 26Z M26 34 32 28 38 34","M20 24 32 29 44 24 44 31 32 37 20 31Z M22 36 32 41 42 36","M32 19 35 28 44 32 35 36 32 45 29 36 20 32 29 28Z","M24 21H40L45 29 32 45 19 29Z M19 29H45 M27 21 25 29 32 45 39 29 37 21","M23 23 32 19 41 23V33C41 38 37 42 32 45 27 42 23 38 23 33Z M27 32 31 36 37 28","M21 24 27 31 32 21 37 31 43 24 40 41H24Z M25 36H39","M33 19 22 34H31L30 45 42 29H33Z","M32 19 36 27 45 28 39 34 40 43 32 39 24 43 25 34 19 28 28 27Z","M32 20V16 M32 48V44 M20 32H16 M48 32H44 M23 23 20 20 M44 44 41 41 M23 41 20 44 M44 20 41 23 M32 24A8 8 0 1 0 32 40 8 8 0 0 0 32 24Z","M20 23 26 29 32 20 38 29 44 23 41 39H23Z M24 43H40 M32 29 35 33 32 37 29 33Z"];
 function rankEmblem(r,hero=false){
  return `<span class="rank-emblem ${hero?'rank-emblem--hero':'rank-emblem--mini'}" style="--rank-metal:${rankMetals[r]}" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path class="rank-shell" d="M32 2 53 9 61 24 58 44 45 57 32 62 19 57 6 44 3 24 11 9Z"/><path class="rank-edge" d="M32 6 50 12 57 25 54 42 43 53 32 57 21 53 10 42 7 25 14 12Z"/><circle class="rank-core" cx="32" cy="32" r="19"/><path class="rank-rays" d="M12 22l4-6m36 6-4-6M13 44l5 5m33-5-5 5M27 8l5-2 5 2M27 54l5 2 5-2"/><path class="rank-symbol" d="${rankSymbols[r]}"/></svg></span>`
 }
 function rankCollection(c){
  const current=rank(c.level),highest=rank(c.highestLevel);
- return `<div class="rank-collection" aria-label="バッジ一覧">${rankLabels.map((label,j)=>{const state=j===current?'current':j<=highest?'earned':'locked';return `<div class="rank-tile" data-state="${state}">${rankEmblem(j)}<div><b>${label}</b><small>レベル ${j?j*10:1} · ${state==='current'?'現在':state==='earned'?'獲得済み':'未獲得'}</small></div></div>`}).join('')}</div>`
+ return `<div class="rank-collection" aria-label="バッジ一覧">${rankLabels.map((label,j)=>{const state=j===current?'current':j<=highest?'earned':'locked';return `<div class="rank-tile" data-state="${state}" style="--tile-border:${rankMetals[j]}70;--tile-tint:${rankMetals[j]}1f;--tile-core:${rankMetals[j]}35">${rankEmblem(j)}<div><b>${label}</b><small>レベル ${j?j*10:1} · ${state==='current'?'現在':state==='earned'?'獲得済み':'未獲得'}</small></div></div>`}).join('')}</div>`
 }
 function player(c){let p=progress(c),r=rank(p.l);return `<div class="rank-hero"><button type="button" class="rank-turn" onclick="replayMedal(this)" aria-label="勲章を3Dで見る">${rankEmblem(r,true)}<span class="rank-turn-hint">勲章を回す</span></button></div><div class="row"><strong>${esc(displayName(c.name))}</strong><span class="rank-name">${rankLabels[r]}</span></div><h2 class="gold">レベル ${p.l}</h2><div>${c.xp} 経験値</div><div class="bar"><b style="width:${p.l===100?100:100*p.x/p.n}%"></b></div><small>${p.l===100?'最高レベル':p.x+' / '+p.n+' 経験値 · 残り '+(p.n-p.x)+' 経験値'}</small>`}function questRow(q,special=false){let i=(special?S.special:S.quests).indexOf(q);return `<div class="item" data-quest-id="${esc(q.id)}">${!special&&q.id===featuredTrial()?.id?'<span class="trial-tag">今日の試練</span>':''}<div class="row"><b>${esc(q.title)}</b><small>${esc(q.date)}</small></div><p>${special?esc(displayLabel(kindLabels,q.kind)):nameLabels[q.char]+' · '+esc(displaySkill(q.skill))} · ${Number(q.xp)||0} 経験値 · ${status(q)}</p>${q.status!=='confirmed'?`<label class="questcheck"><input type="checkbox" ${q.status==='pending'?'checked':''} onchange="mark(${i},${special})">${q.status==='pending'?'達成報告済み':'達成を報告'}</label>`:'<span class="good">経験値付与済み</span>'} ${q.status!=='confirmed'?`<button class="deleteSmall" onclick="removeQuest(${i},${special})">削除</button>`:''}</div>`}function stats(date){return nameLabels.map((n,i)=>{let a=S.quests.filter(q=>q.date===date&&q.char===i),b=a.filter(q=>q.status!=='open').length;return `<div class="item">${n}　${b}/${a.length}　${a.length?Math.round(b/a.length*100)+'%':'—'}</div>`}).join('')}
 function quickGuide(){
@@ -1226,7 +1241,7 @@ function menuView(){
  const lines=[['CHARACTERS','理想像と自分の勲章'],['SKILLS','能力・習慣・実績'],['SPECIAL','節目に挑むときだけ'],['VIDEO','おすすめを1日1本'],['HISTORY','月の記録とバックアップ']];
  return `<section class="menu-page" aria-labelledby="app-menu-title"><h2 id="app-menu-title">メニュー</h2><div class="menu-list">${lines.map(([k,sub])=>`<button type="button" onclick="go('${k}')"><span>${tabLabels[k]}<small>${sub}</small></span></button>`).join('')}</div></section>`;
 }
-function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'||menuTabs.includes(tab)?'page':'false');$('#nav').innerHTML=tabs.map(t=>`<button type="button" class="${t===tab?'active':''}" aria-current="${t===tab?'page':'false'}" onclick="go('${t}')">${tabLabels[t]}</button>`).join('');$('#foot').innerHTML=`<div class="row gold"><b>レベル ${S.characters[0].level}</b><b>${S.characters[0].xp} 経験値</b></div>`;let o='',qs=S.quests.filter(q=>q.date===today());if(tab==='STATUS'){o=missionConsole(qs)+card('自分の成長',growthCompact(S.characters[0])+homeBadgeRoadmap(S.characters[0])+homeStreak())+'<div class="home-utilities">'+homeVideo()+'<details class="dashboard-extra home-help"><summary>使い方</summary>'+quickGuide()+'</details></div>'}if(tab==='MENU'){o=menuView()}if(tab==='VIDEO'){o=dailyVideoView()}if(tab==='CHARACTERS'){const me=S.characters[0];o=card('あなたの成長',player(me)+rankCollection(me))+card('理想像について','<p>5人は最高レベルの理想像です。どの人物を手本にした任務でも、経験値が入るのはプレイヤーだけです。</p>')+S.characters.slice(1).map((_c,i)=>card(nameLabels[i+1],roleModelMarker()+characterIntro(i+1))).join('')+card('あなたの経験値を手動で加算',field('追加する経験値','mx','number')+select('ms',skillLabels)+btn('手動加算','manual()'))}if(tab==='QUESTS'){
+function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'||menuTabs.includes(tab)?'page':'false');$('#nav').innerHTML=tabs.map(t=>`<button type="button" class="${t===tab?'active':''}" aria-current="${t===tab?'page':'false'}" onclick="go('${t}')">${tabLabels[t]}</button>`).join('');$('#foot').innerHTML=`<div class="row gold"><b>レベル ${S.characters[0].level}</b><b>${S.characters[0].xp} 経験値</b></div>`;let o='',qs=S.quests.filter(q=>q.date===today());if(tab==='STATUS'){o=missionConsole(qs)+card('自分の成長',growthCompact(S.characters[0])+homeBadgeRoadmap(S.characters[0])+homeStreak())+'<div class="home-utilities">'+homeVideo()+homeLatestWeight()+'<details class="dashboard-extra home-help"><summary>使い方</summary>'+quickGuide()+'</details></div>'}if(tab==='MENU'){o=menuView()}if(tab==='VIDEO'){o=dailyVideoView()}if(tab==='CHARACTERS'){const me=S.characters[0];o=card('あなたの成長',player(me)+rankCollection(me))+card('理想像について','<p>5人は最高レベルの理想像です。どの人物を手本にした任務でも、経験値が入るのはプレイヤーだけです。</p>')+S.characters.slice(1).map((_c,i)=>card(nameLabels[i+1],roleModelMarker()+characterIntro(i+1))).join('')+card('あなたの経験値を手動で加算',field('追加する経験値','mx','number')+select('ms',skillLabels)+btn('手動加算','manual()'))}if(tab==='QUESTS'){
  const paste=card('朝のコードを一括登録','<label>届いたコードをここに貼り付け<textarea id="bulk" placeholder="一括登録用テキスト" spellcheck="false"></textarea></label><p><small>登録前に内容を確認できます。すでにある任務は追加しません。</small></p>'+btn('一括登録','bulk()'));
  const log=card('クエスト一覧',questGroups());
  const custom='<details class="custom-quest"><summary>自分のクエストを追加（任意）</summary>'+card('自分で作りたいときだけ','<p>朝のコードだけで進めるなら、この欄は使わなくて大丈夫です。</p>'+field('任務名','qt')+field('経験値','qx','number')+field('日付','qd','date',today())+select('qc',nameLabels)+select('qsk',skillLabels)+'<label><input id="qi" type="checkbox">重要任務</label><label><input id="qa" type="checkbox">条件付きペナルティに同意</label>'+btn('登録','addQuest()'))+'</details>';
@@ -1240,8 +1255,8 @@ function render(){sync();$('#appMenu').setAttribute('aria-current',tab==='MENU'|
  '<details class="review-tools"><summary>振り返りを書く（任意）</summary>'+
  field('自己評価（0〜100、任意）','score','number',drafts[reviewDate]?.score??S.reviews[reviewDate]?.score??'')+
  `<label>振り返り<textarea id="note">${esc(drafts[reviewDate]?.note??S.reviews[reviewDate]?.note??'')}</textarea></label>`+reviewExtras()+
- btn('振り返りを保存','saveReviewNote()')+'</details>');
-}if(tab==='SKILLS'){o=card('能力バランス',radar())+card('スキルツリー',tree())+skills.map(s=>card(displaySkill(s),`${Number(S.skills[s])||0} 経験値<div class="bar"><b style="width:${Math.min(100,(S.skills[s]||0)/10)}%"></b></div>`)).join('')+card('クエストの連続達成',autoStreakView())+card('習慣の連続記録',field('習慣名','habit')+btn('今日の達成','habit()')+Object.entries(S.streaks).map(([n,h])=>`<p>${esc(n)} · ${Number(activeStreak(h))||0}日</p>`).join(''))+card('実績',S.achievements.map(a=>`<p>${esc(displayLabel(awardLabels,a.name))} · ${esc(a.date)}</p>`).join('')+field('実績名','ach')+btn('実績登録','achievement()'))+card('称号',S.titles.map((t,i)=>`<p>${esc(displayLabel(awardLabels,t))} ${S.equippedTitle===t?'装備中':btn('装備',`equip(${i})`)}</p>`).join('')+field('称号','title')+btn('称号登録','titleAdd()'))}if(tab==='SPECIAL'){o=card('ボス戦・実生活の任務',select('kind',[kindLabels.BOSS,kindLabels['REAL LIFE']])+field('任務名','st')+field('期限','sd','date',today())+field('経験値','sx','number')+btn('登録','specialAdd()'))+card('特別任務一覧',S.special.map(q=>bossView(q)+questRow(q,true)).join('')||empty)+card('重要任務のペナルティ','<p>期限経過・事前同意・意図的放棄のみ。初回警告。同一任務の再発は別の実施日で確認。レベルを下げる減点は適用しません。</p>'+S.quests.map((q,i)=>q.important&&q.consent&&q.status==='open'&&q.date<today()&&!S.penalties.some(p=>p.questId===q.id)?`<p>${esc(q.title)} ${btn('判定',`penalty(${i})`)}</p>`:'').join(''))}if(tab==='FINANCE'){let food=S.transactions.filter(x=>x.date===today()&&x.type==='expense'&&(x.category==='食費'||(!x.category&&x.memo==='食費'))).reduce((a,x)=>a+Number(x.amount),0);o=card('今月の家計',finance())+card('今日の食費',`<h2 class="${food>S.settings.dailyBudget?'bad':'gold'}">${food} / ${Number(S.settings.dailyBudget)||0} 円</h2><p>${food>S.settings.dailyBudget?'超過 '+(food-S.settings.dailyBudget):'残り '+(S.settings.dailyBudget-food)} 円</p>`+field('食費上限','budget','number',S.settings.dailyBudget)+btn('保存','budgetSave()'))+card('借入残高',`<h2>${S.debts.every(d=>d.balance!==null)?S.debts.reduce((a,d)=>a+Number(d.balance),0).toLocaleString()+' 円':'未設定（確認済み小計 '+S.debts.reduce((a,d)=>a+(Number(d.balance)||0),0).toLocaleString()+' 円）'}</h2><p>確認済み ${S.debts.filter(d=>d.balance!==null).length}/${S.debts.length}</p>`+S.debts.map((d,i)=>field(esc(d.name),'debt'+i,'number',d.balance??'')).join('')+btn('残高保存','debtsSave()')+btn('返済基準を設定','baseline()'))+card('収入・支出を記録',select('tt',['支出','収入'])+field('金額','ta','number')+select('tc',['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'])+field('内容','tm')+select('tp',['現金','メルカード','PayPayカード','三井住友カード','その他'])+field('日付','td','date',today())+btn('記録','transaction()')+'<p>借入残高は明細を確認して手動更新してください。</p>')+card('取引の一括登録','<textarea id="txbulk" placeholder="取引の一括登録用テキストを貼り付け"></textarea>'+btn('一括登録','bulkTx()')+'<details><summary>入力形式を確認する</summary><p>日付・金額・収支の種類・分類・支払方法・メモを含む形式です。項目名は <code>date, amount, type, category, method, memo</code> のまま使ってください。</p></details>')+card('取引履歴',S.transactions.map((x,i)=>transactionRow(x,i)).reverse().join('')||empty)}if(tab==='HISTORY'){o=card('今週の成長',weeklyProgress())+card('連続記録',streakDetails())+card('月間レポート',field('対象月','month','month',today().slice(0,7))+btn('集計','report()')+'<div id="result"></div>')+card('設定',btn(S.settings.sound?'効果音を切る':'効果音を入れる','toggleSound()')+btn('効果音を試聴','testSound()'))+card('アプリのロック',mode==='unlocked'?'<p>暗号化は有効です。</p>'+btn('今すぐロック','action()'):'<p>必要なときだけ設定できます。先にバックアップを書き出してください。</p>'+btn('パスワードを設定','action()'))+card('バックアップ','<p>書き出したファイルは大切に保管してください。ロック設定後に書き出すファイルは暗号化されます。復元すると今の記録が置き換わります。</p>'+btn('書き出す','backup()')+'<button type="button" onclick="openPreviewRestore()">復元を開く</button>')+card('最近の記録',S.events.slice(0,100).map(e=>`<div class="item">${esc(e.date)} · ${esc(displayLabel(eventLabels,e.type))} · ${esc(displayName(e.who))}<p>${esc(displayDetail(e))}</p></div>`).join('')||empty)}$('#app').innerHTML=(menuTabs.includes(tab)?'<button type="button" class="menu-return" onclick="go(\'MENU\')">‹ メニューに戻る</button>':'')+o;restoreFormDrafts()}
+ btn('振り返りを保存','saveReviewNote()')+'</details>')+reviewWeightView();
+}if(tab==='SKILLS'){o=card('能力バランス',radar())+card('スキルツリー',tree())+skills.map(s=>card(displaySkill(s),`${Number(S.skills[s])||0} 経験値<div class="bar"><b style="width:${Math.min(100,(S.skills[s]||0)/10)}%"></b></div>`)).join('')+card('クエストの連続達成',autoStreakView())+card('習慣の連続記録',field('習慣名','habit')+btn('今日の達成','habit()')+Object.entries(S.streaks).map(([n,h])=>`<p>${esc(n)} · ${Number(activeStreak(h))||0}日</p>`).join(''))+card('実績',S.achievements.map(a=>`<p>${esc(displayLabel(awardLabels,a.name))} · ${esc(a.date)}</p>`).join('')+field('実績名','ach')+btn('実績登録','achievement()'))+card('称号',S.titles.map((t,i)=>`<p>${esc(displayLabel(awardLabels,t))} ${S.equippedTitle===t?'装備中':btn('装備',`equip(${i})`)}</p>`).join('')+field('称号','title')+btn('称号登録','titleAdd()'))}if(tab==='SPECIAL'){o=card('ボス戦・実生活の任務',select('kind',[kindLabels.BOSS,kindLabels['REAL LIFE']])+field('任務名','st')+field('期限','sd','date',today())+field('経験値','sx','number')+btn('登録','specialAdd()'))+card('特別任務一覧',S.special.map(q=>bossView(q)+questRow(q,true)).join('')||empty)+card('重要任務のペナルティ','<p>期限経過・事前同意・意図的放棄のみ。初回警告。同一任務の再発は別の実施日で確認。レベルを下げる減点は適用しません。</p>'+S.quests.map((q,i)=>q.important&&q.consent&&q.status==='open'&&q.date<today()&&!S.penalties.some(p=>p.questId===q.id)?`<p>${esc(q.title)} ${btn('判定',`penalty(${i})`)}</p>`:'').join(''))}if(tab==='FINANCE'){let food=S.transactions.filter(x=>x.date===today()&&x.type==='expense'&&(x.category==='食費'||(!x.category&&x.memo==='食費'))).reduce((a,x)=>a+Number(x.amount),0);o=card('今月の家計',finance())+card('今日の食費',`<h2 class="${food>S.settings.dailyBudget?'bad':'gold'}">${food} / ${Number(S.settings.dailyBudget)||0} 円</h2><p>${food>S.settings.dailyBudget?'超過 '+(food-S.settings.dailyBudget):'残り '+(S.settings.dailyBudget-food)} 円</p>`+field('食費上限','budget','number',S.settings.dailyBudget)+btn('保存','budgetSave()'))+card('借入残高',`<h2>${S.debts.every(d=>d.balance!==null)?S.debts.reduce((a,d)=>a+Number(d.balance),0).toLocaleString()+' 円':'未設定（確認済み小計 '+S.debts.reduce((a,d)=>a+(Number(d.balance)||0),0).toLocaleString()+' 円）'}</h2><p>確認済み ${S.debts.filter(d=>d.balance!==null).length}/${S.debts.length}</p>`+S.debts.map((d,i)=>field(esc(d.name),'debt'+i,'number',d.balance??'')).join('')+btn('残高保存','debtsSave()')+btn('返済基準を設定','baseline()'))+card('収入・支出を記録',select('tt',['支出','収入'])+field('金額','ta','number')+select('tc',['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'])+field('内容','tm')+select('tp',paymentMethods)+field('日付','td','date',today())+btn('記録','transaction()')+'<p>借入残高は明細を確認して手動更新してください。</p>')+card('取引の一括登録','<textarea id="txbulk" placeholder="取引の一括登録用テキストを貼り付け"></textarea>'+btn('一括登録','bulkTx()')+'<details><summary>入力形式を確認する</summary><p>日付・金額・収支の種類・分類・支払方法・メモを含む形式です。項目名は <code>date, amount, type, category, method, memo</code> のまま使ってください。</p></details>')+card('取引履歴',S.transactions.map((x,i)=>transactionRow(x,i)).reverse().join('')||empty)}if(tab==='HISTORY'){o=card('今週の成長',weeklyProgress())+card('連続記録',streakDetails())+card('月間レポート',field('対象月','month','month',today().slice(0,7))+btn('集計','report()')+'<div id="result"></div>')+card('設定',btn(S.settings.sound?'効果音を切る':'効果音を入れる','toggleSound()')+btn('効果音を試聴','testSound()'))+card('アプリのロック',mode==='unlocked'?'<p>暗号化は有効です。</p>'+btn('今すぐロック','action()'):'<p>必要なときだけ設定できます。先にバックアップを書き出してください。</p>'+btn('パスワードを設定','action()'))+card('バックアップ','<p>書き出したファイルは大切に保管してください。ロック設定後に書き出すファイルは暗号化されます。復元すると今の記録が置き換わります。</p>'+btn('書き出す','backup()')+'<button type="button" onclick="openPreviewRestore()">復元を開く</button>')+card('最近の記録',S.events.slice(0,100).map(e=>`<div class="item">${esc(e.date)} · ${esc(displayLabel(eventLabels,e.type))} · ${esc(displayName(e.who))}<p>${esc(displayDetail(e))}</p></div>`).join('')||empty)}$('#app').innerHTML=(menuTabs.includes(tab)?'<button type="button" class="menu-return" onclick="go(\'MENU\')">‹ メニューに戻る</button>':'')+o;restoreFormDrafts()}
 function make(q){let x={id:uid(),title:String(q.title||'').trim(),xp:Number(q.xp),char:Number(q.char),skill:q.skill,date:q.date||today(),important:!!q.important,consent:!!q.consent,done:false,status:'open'};if(!x.title||!positive(x.xp)||!Number.isInteger(x.char)||!names[x.char]||!skills.includes(x.skill)||!validDate(x.date)||x.important&&!x.consent)throw Error('入力内容を確認してください');return x}async function addQuest(){try{S.quests.push(make({title:val('qt'),xp:val('qx'),char:val('qc'),skill:skills[val('qsk')],date:val('qd'),important:$('#qi').checked,consent:$('#qa').checked}));await saveWithDraft('quest')}catch(e){alert(e.message)}}function dailyProgress(qs){
  const pending=qs.filter(q=>q.status==='pending'),done=qs.filter(q=>q.status==='confirmed'),open=qs.length-pending.length-done.length;
  return '<div class="daily-counts"><span><b>'+open+'</b>これから</span><span><b>'+pending.length+'</b>報告済み</span><span><b>'+done.length+'</b>確定済み</span></div><p><small>'+(pending.length?'夜に確定できる経験値：'+pending.reduce((sum,q)=>sum+q.xp,0):qs.length?'チェックした任務は、夜の振り返りで確定できます。':'まだ今日の任務はありません。届いたコードは下から登録できます。')+'</small></p>';
@@ -1349,7 +1364,7 @@ async function habit(){let n=val('habit').trim();if(!n||['__proto__','constructo
  return `<div class="item"><div class="row transaction-title"><b>${esc(x.memo||x.category)}</b><b>${x.type==='income'?'+':'−'}${Number(x.amount).toLocaleString()}円</b></div><p>${esc(x.date)} · ${esc(x.category||'その他')} · ${esc(x.method||'その他')}</p><div class="transaction-actions">${btn('編集','editTransaction('+i+')')}<button type="button" class="danger-action" onclick="removeTransaction(${i})">削除</button></div></div>`
 }
 const expenseCategories=['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'];
-const paymentMethods=['現金','メルカード','PayPayカード','三井住友カード','その他'];
+const paymentMethods=['現金','メルカード','メルカリ借入','PayPayカード','三井住友カード','その他'];
 let selectedTransaction=-1;
 function editableChoice(id,title,choices,selected){
  const options=[...new Set([...choices,selected].filter(Boolean))];
@@ -1372,7 +1387,7 @@ async function removeTransaction(i){
  if(!confirm((x.memo||x.category||'取引')+'（'+Number(x.amount).toLocaleString()+'円）を削除しますか？'))return;
  S.transactions.splice(i,1);await save();
 }
-async function transaction(){let amount=+val('ta'),date=val('td'),category=['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'][val('tc')];if(!positive(amount)||!validDate(date))return alert('入力確認');S.transactions.push({amount,date,category,memo:val('tm').trim()||category,type:val('tt')==='0'?'expense':'income',method:['現金','メルカード','PayPayカード','三井住友カード','その他'][val('tp')]});await saveWithDraft('transaction')}let weekOffset=0;
+async function transaction(){let amount=+val('ta'),date=val('td'),category=['食費','交通費','日用品','娯楽','学業・自己研鑽','交際費','衣服・美容','その他'][val('tc')];if(!positive(amount)||!validDate(date))return alert('入力確認');S.transactions.push({amount,date,category,memo:val('tm').trim()||category,type:val('tt')==='0'?'expense':'income',method:paymentMethods[val('tp')]});await saveWithDraft('transaction')}let weekOffset=0;
 function moveWeek(delta){if(delta!==-1&&delta!==1)return;weekOffset=Math.max(-520,Math.min(0,weekOffset+delta));render()}
 function weeklyProgress(){
  const current=today(),start=dayShift(current,-((new Date(current+'T00:00:00Z').getUTCDay()+6)%7)+weekOffset*7),end=dayShift(start,6);
@@ -1388,11 +1403,42 @@ function weeklyProgress(){
  return `<div class="week-head"><button type="button" class="week-nav" aria-label="前の週" onclick="moveWeek(-1)"${weekOffset<=-520?' disabled':''}>‹</button><strong>${short(start)} ～ ${short(end)}</strong><button type="button" class="week-nav" aria-label="次の週" onclick="moveWeek(1)"${weekOffset===0?' disabled':''}>›</button></div><div class="week-metrics"><div><b>${total}</b>確定した任務</div><div><b>${active}</b>活動した日</div><div><b>${xp}</b>任務の経験値</div></div><ol class="week-chart" aria-label="曜日ごとの確定任務">${plots}</ol>`;
 }
 function report(){let m=val('month');if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)){$('#result').textContent='対象月を選んでください';return}let q=S.quests.filter(x=>x.date.startsWith(m)),t=S.transactions.filter(x=>x.date.startsWith(m)),sum=k=>t.filter(x=>x.type===k).reduce((a,x)=>a+Number(x.amount),0);let xp=q.filter(x=>x.status==='confirmed').reduce((a,x)=>a+x.xp,0);$('#result').textContent=`任務獲得 ${xp} 経験値 ／ 確定達成 ${q.filter(x=>x.done).length}/${q.length}件 ／ 収入 ${sum('income')}円 ／ 支出 ${sum('expense')}円 ／ 差引 ${sum('income')-sum('expense')}円`}
+function weightKgIsValid(kg){
+ return typeof kg==='number'&&Number.isFinite(kg)&&kg>=1&&kg<=700&&Math.abs(kg*10-Math.round(kg*10))<1e-8;
+}
+function displayWeightKg(kg){return kg.toLocaleString('ja-JP',{minimumFractionDigits:1,maximumFractionDigits:1})+' kg'}
+function weightEntries(limit=7){
+ return Object.entries(S.weights??{}).filter(([date,kg])=>validDate(date)&&date<=today()&&weightKgIsValid(kg)).sort(([a],[b])=>b.localeCompare(a)).slice(0,limit);
+}
+function homeLatestWeight(){
+ const latest=weightEntries(1)[0];
+ return latest ? '<div class="home-weight"><span>最新の体重</span><span><b>'+displayWeightKg(latest[1])+'</b><small>'+esc(latest[0])+'</small></span></div>' : '';
+}
+function reviewWeightView(){
+ const saved=S.weights?.[reviewDate], draft=formDrafts['weight:'+reviewDate]?.kg, entries=weightEntries();
+ const history=entries.length?'<details class="review-weight-history"><summary>最近の記録（'+entries.length+'件）</summary><ul>'+entries.map(([date,kg])=>'<li><time datetime="'+esc(date)+'">'+esc(date)+'</time><b>'+displayWeightKg(kg)+'</b></li>').join('')+'</ul></details>':'';
+ const copy='<p class="review-weight-date">対象日：'+esc(reviewDate)+(weightKgIsValid(saved)?' · 記録済み':'')+'</p>';
+ if(reviewDate>today())return card('体重の記録',copy+'<p>未来の日付には記録できません。</p>'+history);
+ return card('体重の記録',copy+'<div class="review-weight-form"><label for="weightKg">体重（kg）<input id="weightKg" type="number" inputmode="decimal" min="1" max="700" step="0.1" placeholder="例：60.0" value="'+esc(draft??saved??'')+'"></label>'+btn('体重を保存','saveWeight()')+'</div>'+history);
+}
+async function saveWeight(){
+ if(!appVisible()||busy||tab!=='REVIEW'||!$('#weightKg'))return;
+ const date=reviewDate, input=$('#weightKg').value.trim(), kg=Number(input);
+ if(!validDate(date)||date>today())return alert('未来の日付には記録できません。');
+ if(!/^\d{1,3}(?:\.\d)?$/.test(input)||!weightKgIsValid(kg))return alert('体重は1〜700 kgの範囲で、小数第1位まで入力してください。');
+ const key='weight:'+date;
+ formDrafts[key]={kg:input};
+ captureReview();
+ (S.weights??={})[date]=kg;
+ if(await save())delete formDrafts[key];
+}
+
 function validateBackup(d){
  let record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
  if(!record(d))throw Error('データ形式が不正です');
  let schema=d.schemaVersion;if(schema!==undefined&&(!Number.isSafeInteger(schema)||schema<1||schema>4))throw Error('このバージョンでは復元できないバックアップです');
  let s=migrate(d);
+ if(!record(s.weights)||Object.entries(s.weights).some(([date,kg])=>!validDate(date)||!weightKgIsValid(kg)))throw Error('体重記録の形式が不正です');
  for(const k of ['skills','settings','reviews','streaks'])if(!record(s[k]))throw Error(k+' の形式が不正です');
  if(d.settings!==undefined&&!record(d.settings))throw Error('設定の形式が不正です');
  for(const k of ['special','transactions','debts','events','achievements','penalties'])if(!s[k].every(record))throw Error(k+' の形式が不正です');
