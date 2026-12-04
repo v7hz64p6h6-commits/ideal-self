@@ -495,6 +495,50 @@ dialog::backdrop{background:#08090bd4}
 #previewGate label{display:block;margin:.8rem 0}#previewGate input[type=password]{display:block;width:100%}
 #previewNotice{margin:.55rem auto;padding:0 1rem;max-width:70rem;display:flex;justify-content:space-between;gap:.6rem;align-items:center}
 #previewMessage{min-height:1.35em}#previewHint{overflow-wrap:anywhere}
+.quest-xp-stage{
+ position:fixed;inset:0;z-index:12000;display:grid;place-items:center;
+ pointer-events:none;overflow:hidden;padding:1.15rem;
+ color:#fff2d4;
+}
+.quest-xp-stage::before{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse at 50% 48%,#a87d393b 0%,#120e0ba6 48%,#0e0c0bee 100%);
+ animation:xp-stage-fade 1.7s ease both;
+}
+.quest-xp-stage::after{
+ content:"";position:absolute;inset:-40%;
+ background:linear-gradient(111deg,transparent 41%,#d1a66830 48%,#ffe5a891 50%,#d1a66835 51%,transparent 58%);
+ transform:translateX(-42%);mix-blend-mode:screen;
+ animation:xp-stage-light .82s cubic-bezier(.12,.58,.25,1) both;
+}
+@keyframes xp-stage-light{to{transform:translateX(46%);opacity:0}}
+@keyframes xp-stage-fade{0%,100%{opacity:0}12%,80%{opacity:1}}
+.quest-xp-card{
+ position:relative;z-index:1;width:min(100%,24rem);margin:auto;padding:1.15rem 1.3rem 1rem;
+ background:linear-gradient(155deg,#24201a,#131210 62%);border:1px solid #bd9b60;
+ border-radius:1.1rem;box-shadow:0 18px 72px #000a,0 0 38px #e5bf782d;text-align:center;
+ animation:xp-card-in 1.7s cubic-bezier(.22,.72,.3,1) both;
+}
+@keyframes xp-card-in{0%{opacity:0;transform:translateY(9px) scale(.97)}12%,84%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}
+.quest-xp-kicker{margin:0;color:#e0c18f;font-size:.79rem;letter-spacing:.12em;font-weight:700}
+.quest-xp-gain{margin:.17rem 0 .55rem;font-size:clamp(1.8rem,8vw,3.05rem);letter-spacing:-.035em;line-height:1.12;font-weight:750;font-variant-numeric:tabular-nums}
+.quest-xp-gain small{font-size:.82rem;letter-spacing:normal}
+.quest-xp-track{display:block;height:.57rem;overflow:hidden;border-radius:20px;background:#454039;border:1px solid #8d7750}
+.quest-xp-track i,.quest-xp-track b{position:absolute;left:0;height:100%;top:0;border-radius:20px}
+.quest-xp-track{position:relative}
+.quest-xp-track i{width:var(--xp-actual);background:#88734c}
+.quest-xp-track b{width:var(--xp-end);background:linear-gradient(90deg,#a57e3b,#f5d79b);box-shadow:0 0 15px #ffe4a276;animation:xp-meter-grow .75s cubic-bezier(.22,.72,.3,1) both .08s}
+@keyframes xp-meter-grow{from{width:var(--xp-start)}to{width:var(--xp-end)}}
+.quest-xp-totals{margin:.52rem 0 .15rem;color:#f3e2c2;font-size:.8rem}
+.quest-xp-note{margin:.2rem 0 0;color:#d7c2a0;font-size:.71rem}
+.quest-xp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){
+ .quest-xp-stage::before,.quest-xp-stage::after{display:none}
+ .quest-xp-stage{align-items:start;padding-top:max(4rem,calc(env(safe-area-inset-top) + 1.2rem))}
+ .quest-xp-card{animation:none;margin:0 auto}
+ .quest-xp-track b{animation:none}
+}
+
 </style></head><body>
 <section id="previewGate" aria-labelledby="previewTitle">
 <p class="gold">IDEAL SELF</p>
@@ -531,7 +575,7 @@ dialog::backdrop{background:#08090bd4}
   <path d="M24 24h12v3h-3v26h3v3H24v-3h3V27h-3z" fill="#ffe6a4"/>
   <path d="M57 24 54 29H44v8h8l5 5v9l-5 5H39l3-5h9v-9h-8l-5-5v-8l5-5z" fill="#eac679"/>
   <path d="m40 12 2.5 3-2.5 3-2.5-3zm0 50 2.5 3-2.5 3-2.5-3z" fill="#fff0ba"/>
-</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.4.0</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
+</svg><div><h1>IDEAL SELF</h1><small>自己成長の記録 · V4.4.1</small></div><button type="button" id="appMenu" class="app-menu" onclick="go('MENU')" aria-current="false">メニュー</button></div></header><nav id="nav" aria-label="メインメニュー"></nav><main id="app"></main><footer id="foot"></footer>
 <dialog id="questImport" class="work-dialog" aria-labelledby="questImportTitle"><h2 id="questImportTitle">一括登録の確認</h2><div id="questImportBody"></div><div class="work-actions"><button type="button" onclick="confirmBulk()">この内容で登録</button><button type="button" onclick="this.closest('dialog').close()">戻る</button></div></dialog>
 <dialog id="transactionEdit" class="work-dialog" aria-labelledby="transactionEditTitle"><h2 id="transactionEditTitle">取引を編集</h2><div id="transactionEditBody"></div><div class="work-actions"><button type="button" onclick="saveTransactionEdit()">変更を保存</button><button type="button" onclick="this.closest('dialog').close()">取り消し</button></div></dialog><dialog id="levelup" aria-labelledby="levelup-title"><h2 id="levelup-title">レベルアップ</h2><div class="levelup-medal"></div><div id="levelmsg"></div><button type="button" onclick="this.closest('dialog').close()">閉じる</button></dialog><dialog id="photoDialog"><h2>画像調整</h2><select id="photoMode" onchange="editMode=this.value;loadPhotoEditor()"><option value="main">大型画像</option><option value="icon">円形アイコン</option></select><div id="photoPreview"></div><label>横位置<input id="photox" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>縦位置<input id="photoy" type="range" min="0" max="100" oninput="previewPhoto()"></label><label>拡大<input id="photoz" type="range" min="1" max="3" step=".05" oninput="previewPhoto()"></label><button onclick="savePhoto()">保存</button> <button onclick="this.closest('dialog').close()">取消</button></dialog>
 <dialog class="work-dialog" id="previewRestoreDialog" aria-labelledby="previewRestoreTitle">
@@ -1282,7 +1326,20 @@ async function confirmBulk(){
  pendingQuestImport=[];pendingVideoImport=null;questImportText='';$('#questImport').close();
  alert((rows.length?rows.length+'件の任務を登録しました。':'')+(video?'動画を登録しました。':''));
 }
-async function mark(i,s){captureReview();let q=(s?S.special:S.quests)[i];if(!q||q.status==='confirmed')return;if(s&&q.kind==='BOSS'&&q.status==='open'&&(q.hp??100)>0)return alert('先に進捗を100%にしてください');if(q.status==='open'&&!s&&q.date>today())return alert('未来の任務です');q.status=q.status==='pending'?'open':'pending';q.reportDate=today();if(await save()){tone(440);if(q.status==='pending')showQuestMotion(q.id)}}async function removeQuest(i,s){captureReview();let a=s?S.special:S.quests;if(a[i]?.status!=='confirmed'&&confirm('削除しますか？')){a.splice(i,1);await save()}}async function saveReviewNote(){
+async function mark(i,s){
+ captureReview();
+ const q=(s?S.special:S.quests)[i];if(!q||q.status==='confirmed')return;
+ if(s&&q.kind==='BOSS'&&q.status==='open'&&(q.hp??100)>0)return alert('先に進捗を100%にしてください');
+ if(q.status==='open'&&!s&&q.date>today())return alert('未来の任務です');
+ const report= q.status!=='pending', date=s?today():q.date, before=report?questProjection(date):null;
+ q.status=report?'pending':'open';q.reportDate=today();
+ if(await save()){
+  tone(440);
+  if(report)showQuestMotion(q.id,q.xp,before,questProjection(date));
+  else questMotionCurrent?.clear();
+ }
+}
+async function removeQuest(i,s){captureReview();let a=s?S.special:S.quests;if(a[i]?.status!=='confirmed'&&confirm('削除しますか？')){a.splice(i,1);await save()}}async function saveReviewNote(){
  if(reviewDate>today())return alert('未来の日付です。');
  captureReview();writeReviewNote();if(await save()){delete drafts[reviewDate];alert('振り返りを保存しました。')}
 }
@@ -1378,19 +1435,35 @@ function autoRewards(){let count=S.quests.filter(q=>q.status==='confirmed').leng
 function bossView(q){if(q.kind!=='BOSS')return '';let hp=q.status==='confirmed'?0:Math.max(0,Math.min(100,Number(q.hp??100)||0)),i=S.special.indexOf(q);return `<p class="gold">ボスの残り体力 ${hp}%</p><div class="bar bossbar"><b style="width:${hp}%"></b></div>${q.status==='open'?btn('進捗を設定',`bossProgress(${i})`):''}`}
 async function bossProgress(i){let q=S.special[i],v=prompt('達成進捗（0〜100%）',String(100-(q.hp??100)));if(v===null||v.trim()===''||!Number.isInteger(+v)||+v<0||+v>100)return;q.hp=100-Number(v);await save()}
 async function bulkTx(){try{let a=JSON.parse(val('txbulk'));if(!Array.isArray(a)||!a.length)throw Error('配列が必要');let list=a.map(x=>{if(!positive(x.amount)||!validDate(x.date)||!['expense','income'].includes(x.type)||typeof x.category!=='string'||typeof x.method!=='string')throw Error('取引形式が不正');return {date:x.date,amount:x.amount,type:x.type,category:x.category,method:x.method,memo:String(x.memo||x.category)}});if(!confirm(list.length+'件を追加しますか？（同一取引も追加されます）'))return;S.transactions.push(...list);await saveWithDraft('transactionCode')}catch(e){alert(e.message)}}
+function questProjection(date){
+ const earned=S.characters[0].xp;
+ const pending=S.quests.filter(q=>q.date===date&&q.status==='pending')
+  .concat(S.special.filter(q=>q.reportDate===date&&q.status==='pending'))
+  .reduce((sum,q)=>sum+(positive(q.xp)?q.xp:0),0);
+ const total=Math.min(Number.MAX_SAFE_INTEGER,earned+pending);
+ return {earned,total,levelProgress:progress({xp:total})};
+}
 let questMotionCurrent=null;
-function showQuestMotion(id){
- if(id===null||id===undefined)return;
+function showQuestMotion(id,gain,before,after){
+ if(!positive(gain)||!before||!after||!appVisible())return;
  const row=Array.from(document.querySelectorAll('#app [data-quest-id]')).find(el=>el.dataset.questId===String(id));
- if(questMotionCurrent)questMotionCurrent.clear();
- const receipt=document.createElement('div');
- receipt.className='quest-motion-receipt';receipt.setAttribute('aria-hidden','true');
- receipt.innerHTML='<div class="quest-motion-panel"><span class="quest-motion-medal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="quest-motion-copy"><strong>達成を報告しました</strong><small>振り返りで経験値を確定</small></span></div>';
+ questMotionCurrent?.clear();
+ const stage=document.createElement('div'),live=document.createElement('p');
+ stage.className='quest-xp-stage';stage.setAttribute('aria-hidden','true');
+ live.className='quest-xp-sr';live.setAttribute('role','status');live.setAttribute('aria-live','polite');
+ const bp=before.levelProgress, ap=after.levelProgress, ep=progress({xp:after.earned});
+ const percent=p=>p.l===100?100:Math.min(100,Math.max(0,100*p.x/p.n));
+ const estimate=ap.l>ep.l?'確定後はレベル'+ap.l+'の見込み':'正式な加算は振り返りで確定';
+ stage.style.setProperty('--xp-start',(bp.l===ap.l?percent(bp):0)+'%');
+ stage.style.setProperty('--xp-end',percent(ap)+'%');
+ stage.style.setProperty('--xp-actual',(ep.l===ap.l?percent(ep):0)+'%');
+ stage.innerHTML='<section class="quest-xp-card"><p class="quest-xp-kicker">クエスト達成</p><p class="quest-xp-gain">＋'+gain.toLocaleString('ja-JP')+' <small>経験値（予定）</small></p><span class="quest-xp-track"><i></i><b></b></span><p class="quest-xp-totals">確定 '+after.earned.toLocaleString('ja-JP')+' → 見込み '+after.total.toLocaleString('ja-JP')+'</p><p class="quest-xp-note">'+estimate+'</p></section>';
  if(row){row.classList.remove('quest-motion-highlight');void row.offsetWidth;row.classList.add('quest-motion-highlight')}
- document.body.append(receipt);
- const effect={clear(){clearTimeout(timer);receipt.remove();row?.classList.remove('quest-motion-highlight');if(questMotionCurrent===effect)questMotionCurrent=null}};
+ document.body.append(stage,live);
+ const announce=setTimeout(()=>{live.textContent='クエスト達成。獲得予定 '+gain+' 経験値。確定 '+after.earned+'、見込み '+after.total+'。'},60);
+ const effect={clear(){clearTimeout(timer);clearTimeout(announce);stage.remove();live.remove();row?.classList.remove('quest-motion-highlight');if(questMotionCurrent===effect)questMotionCurrent=null}};
  questMotionCurrent=effect;
- const timer=setTimeout(()=>effect.clear(),1150);
+ const timer=setTimeout(()=>effect.clear(),matchMedia('(prefers-reduced-motion: reduce)').matches?1850:1720);
 }
 
 let launchTimer,launchExit;const launchPanels=['header.brand-masthead','#nav','#app','#foot'];
